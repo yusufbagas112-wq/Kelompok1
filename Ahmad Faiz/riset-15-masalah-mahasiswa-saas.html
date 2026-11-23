@@ -1,0 +1,535 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Riset: 15 Masalah Mahasiswa yang Bisa Diselesaikan dengan SaaS</title>
+<style>
+  :root{
+    --ink:#0b1b2b; --ink2:#1b3247; --muted:#5b7185; --line:#dde7ee;
+    --bg:#f4f8fb; --card:#ffffff; --teal:#0e9384; --teal-d:#07695f;
+    --blue:#2563eb; --amber:#d97706; --rose:#be123c; --violet:#7c3aed;
+    --shadow:0 10px 30px rgba(11,27,43,.07);
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--ink);
+    font-family:Inter,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;line-height:1.65;font-size:15px}
+  a{color:var(--teal-d);text-decoration:none}
+  a:hover{text-decoration:underline}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 22px}
+
+  /* Hero */
+  header.hero{background:linear-gradient(135deg,#071a2b 0%,#0d3047 55%,#0b5d5a 100%);color:#eaf6f7;padding:64px 0 54px;position:relative;overflow:hidden}
+  header.hero:after{content:"";position:absolute;right:-140px;top:-160px;width:520px;height:520px;border-radius:50%;
+    background:radial-gradient(circle,rgba(14,147,132,.35),transparent 65%)}
+  .eyebrow{display:inline-flex;gap:8px;align-items:center;font-size:12px;letter-spacing:.14em;text-transform:uppercase;
+    background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);padding:6px 12px;border-radius:99px}
+  h1{font-size:clamp(28px,4.6vw,46px);line-height:1.15;margin:20px 0 14px;max-width:900px;letter-spacing:-.02em}
+  h1 span{color:#5eead4}
+  .sub{font-size:17px;max-width:830px;color:#c6dde5;margin:0 0 26px}
+  .meta{display:flex;flex-wrap:wrap;gap:10px;font-size:12.5px}
+  .meta div{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);border-radius:8px;padding:7px 11px}
+
+  /* Sections */
+  section{padding:46px 0}
+  .section-head{display:flex;align-items:flex-end;justify-content:space-between;gap:18px;margin-bottom:22px;flex-wrap:wrap}
+  h2{font-size:26px;margin:0;letter-spacing:-.01em}
+  h2 .num{color:var(--teal);font-variant-numeric:tabular-nums;margin-right:8px}
+  .lead{color:var(--muted);max-width:820px;margin:8px 0 0}
+
+  /* Stats */
+  .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px}
+  .stat{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 18px 16px;box-shadow:var(--shadow)}
+  .stat b{display:block;font-size:30px;color:var(--teal-d);letter-spacing:-.03em;line-height:1.1}
+  .stat small{display:block;color:var(--muted);margin-top:7px;font-size:12.5px}
+  .stat .src{font-size:11px;color:#8497a6;margin-top:9px}
+
+  /* Method / callout */
+  .panel{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px 24px;box-shadow:var(--shadow)}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+  ul.clean{margin:10px 0 0;padding-left:20px}
+  ul.clean li{margin:6px 0}
+  .note{border-left:4px solid var(--amber);background:#fffbeb;padding:14px 16px;border-radius:0 10px 10px 0;color:#6b4a08;font-size:13.5px;margin-top:16px}
+
+  /* Controls */
+  .controls{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:18px}
+  .filters{display:flex;gap:7px;flex-wrap:wrap}
+  button.f{border:1px solid var(--line);background:#fff;color:var(--ink2);padding:7px 13px;border-radius:99px;font:inherit;font-size:12.5px;cursor:pointer;transition:.18s}
+  button.f:hover{border-color:var(--teal);color:var(--teal-d)}
+  button.f.on{background:var(--ink);border-color:var(--ink);color:#fff}
+  input.search{flex:1;min-width:220px;border:1px solid var(--line);border-radius:10px;padding:9px 13px;font:inherit;font-size:13.5px;background:#fff}
+
+  /* Cards */
+  .cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(345px,1fr));gap:16px;align-items:start}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);overflow:hidden;display:flex;flex-direction:column}
+  .card-top{padding:18px 20px 15px;border-bottom:1px solid var(--line);background:linear-gradient(180deg,#fbfdfe,#fff)}
+  .row{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}
+  .id{font-size:11px;font-weight:800;letter-spacing:.1em;color:var(--teal)}
+  .tag{font-size:10.5px;font-weight:700;padding:4px 9px;border-radius:99px;white-space:nowrap}
+  .t-akademik{background:#e0f2fe;color:#075985}.t-finansial{background:#dcfce7;color:#166534}
+  .t-karier{background:#ede9fe;color:#5b21b6}.t-kesehatan{background:#ffe4e6;color:#9f1239}
+  .t-hidup{background:#fef3c7;color:#92400e}
+  .card h3{font-size:17px;line-height:1.35;margin:10px 0 8px;letter-spacing:-.01em}
+  .card h3 span{color:var(--muted);font-weight:500;font-size:14px;display:block;margin-top:3px}
+  .score{display:flex;align-items:center;gap:8px;margin-top:12px;font-size:11.5px;color:var(--muted)}
+  .bar{height:6px;border-radius:99px;background:#e8eef3;flex:1;overflow:hidden}
+  .bar i{display:block;height:100%;background:linear-gradient(90deg,var(--teal),#34d399);border-radius:99px}
+  .score b{color:var(--teal-d);font-size:13px}
+  .card-body{padding:16px 20px 20px;display:flex;flex-direction:column;gap:13px;flex:1}
+  .block small{display:block;font-size:10.5px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#8aa0b0;margin-bottom:4px}
+  .block p{margin:0;font-size:13.2px;color:#33495c}
+  .block.evidence p{background:#f1f7fa;border-radius:9px;padding:10px 12px;color:#3b5366;font-size:12.6px}
+  .features{margin:0;padding-left:17px;font-size:12.7px;color:#33495c}
+  .features li{margin:3px 0}
+  .foot{border-top:1px dashed var(--line);padding-top:11px;display:flex;justify-content:space-between;gap:10px;font-size:11.8px;color:var(--muted)}
+  .foot em{font-style:normal;color:var(--ink2);font-weight:600}
+  sup a{font-size:10px;color:var(--blue)}
+
+  /* Matrix table */
+  .tablewrap{overflow-x:auto;background:#fff;border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow)}
+  table{border-collapse:collapse;width:100%;font-size:12.8px;min-width:760px}
+  th{background:#0e2940;color:#fff;text-align:left;padding:11px 13px;font-size:11.5px;letter-spacing:.04em;text-transform:uppercase}
+  td{padding:10px 13px;border-top:1px solid var(--line);color:#34495b;vertical-align:middle}
+  tbody tr:hover{background:#f8fcfd}
+  td.rank{font-weight:800;color:var(--teal-d)}
+  .pill{font-size:10.5px;padding:3px 8px;border-radius:99px;background:#eef4f8;color:#476174;font-weight:700}
+  .pill.hi{background:#dcfce7;color:#166534}.pill.mid{background:#fef3c7;color:#92400e}
+
+  /* Roadmap */
+  .road{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px}
+  .phase{background:#fff;border:1px solid var(--line);border-top:4px solid var(--teal);border-radius:14px;padding:18px;box-shadow:var(--shadow)}
+  .phase:nth-child(2){border-top-color:var(--blue)} .phase:nth-child(3){border-top-color:var(--violet)}
+  .phase b{font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--teal-d)}
+  .phase:nth-child(2) b{color:var(--blue)} .phase:nth-child(3) b{color:var(--violet)}
+  .phase p{font-size:13px;color:#44596b;margin:8px 0 0}
+
+  /* Sources */
+  .sources{columns:2;column-gap:30px;font-size:12.5px}
+  .sources div{break-inside:avoid;margin:0 0 11px;padding-left:26px;position:relative;color:#40576a}
+  .sources div span{position:absolute;left:0;top:0;font-weight:800;color:var(--teal)}
+  .sources div a{word-break:break-word;font-size:11.5px;display:block;color:#6b8496}
+
+  footer{background:#071a2b;color:#9fb8c6;padding:26px 0;font-size:12px;margin-top:20px}
+  footer b{color:#e6f5f6}
+
+  @media(max-width:720px){.grid2{grid-template-columns:1fr}.sources{columns:1}header.hero{padding:44px 0 38px}}
+  @media print{
+    body{background:#fff;font-size:11px}header.hero{background:#0b1b2b!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+    .controls{display:none}.card,.panel,.stat,.tablewrap{box-shadow:none;break-inside:avoid}
+    .cards{grid-template-columns:1fr 1fr}section{padding:20px 0}
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="eyebrow">◆ Laporan Riset Produk · Edisi Nov 2026</div>
+    <h1>15 Masalah Mahasiswa Indonesia<br>yang <span>Bisa Diselesaikan dengan SaaS</span></h1>
+    <p class="sub">Pemetaan pain point berbasis bukti dari jurnal, survei nasional, dan laporan institusi 2024–2026 — lengkap dengan konsep produk, fitur inti, model bisnis, dan skor prioritasnya.</p>
+    <div class="meta">
+      <div>🔍 20+ sumber tervalidasi</div>
+      <div>📊 Triangulasi data primer &amp; sekunder</div>
+      <div>🎯 Fokus: mahasiswa Indonesia (Gen Z)</div>
+      <div>🧭 Output: peluang produk SaaS</div>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+<section>
+  <div class="section-head">
+    <div><h2><span class="num">01</span>Ringkasan Eksekutif</h2>
+      <p class="lead">Lima sinyal paling kuat yang menjelaskan mengapa pasar SaaS mahasiswa Indonesia ripe untuk digarap.</p></div>
+  </div>
+  <div class="stats">
+    <div class="stat"><b>16,26%</b><small>Tingkat pengangguran usia 15–24 tahun (Nov 2025), vs 4,74% nasional — transisi kampus→kerja adalah masalah struktural.</small><div class="src">BPS / Jakarta Globe <a href="#r8">[8]</a></div></div>
+    <div class="stat"><b>86%</b><small>Mahasiswa Indonesia memakai AI untuk tugas akademik (Chegg Survey 2024) — tertinggi dunia, tapi kebijakan &amp; literasi masih abu-abu.</small><div class="src">UII / Chegg <a href="#r12">[12]</a></div></div>
+    <div class="stat"><b>66,46%</b><small>Indeks literasi keuangan vs 80,51% inklusi (SNLIK 2025): makin banyak akses finansial, pemahaman tertinggal.</small><div class="src">OJK / SNLIK <a href="#r5">[5]</a></div></div>
+    <div class="stat"><b>28%</b><small>Hanya 28% mahasiswa yang benar-benar mencari bantuan profesional, padahal 41% berniat — gap akses layanan mental.</small><div class="src">Syntax Idea <a href="#r3">[3]</a></div></div>
+    <div class="stat"><b>471</b><small>Skor EF EPI 2025 Indonesia (peringkat 80/123); skor *student* hanya 443 dan speaking 447.</small><div class="src">EF EPI 2025 <a href="#r13">[13]</a></div></div>
+    <div class="stat"><b>12,46%</b><small>Porsi biaya transportasi terhadap pengeluaran bulanan — di atas batas ideal Bank Dunia (10%).</small><div class="src">Kemenhub / Tempo <a href="#r6">[6]</a></div></div>
+  </div>
+  <div class="note"><b>Catatan metodologi:</b> riset sekunder (desk research) atas jurnal ilmiah, laporan lembaga pemerintah, dan survei industri 2024–2026. Angka di atas dipakai sebagai <em>bukti adanya masalah</em>, bukan estimasi TAM/pendapatan. Skor prioritas pada laporan ini adalah penilaian analitis penulis (dampak 40% + kemudahan eksekusi 30% + kemauan bayar 30%), bukan data empiris. Belum ada survei primer yang dijalankan dalam riset ini.</div>
+</section>
+
+<section>
+  <div class="panel grid2">
+    <div>
+      <h2 style="font-size:19px">Cara membaca laporan ini</h2>
+      <ul class="clean">
+        <li><b>Bukti</b> — data/sumber yang menunjukkan masalah nyata.</li>
+        <li><b>Peluang SaaS</b> — bentuk produk yang paling masuk akal.</li>
+        <li><b>Fitur inti</b> — MVP yang harus ada, bukan wishlist.</li>
+        <li><b>Model bisnis</b> — siapa yang bayar (mahasiswa / kampus / employer).</li>
+        <li><b>Skor prioritas</b> — 1–5 untuk membantu memilih ide pertama.</li>
+      </ul>
+    </div>
+    <div>
+      <h2 style="font-size:19px">Tiga temuan lintas masalah</h2>
+      <ul class="clean">
+        <li><b>Fragmentasi adalah musuh utama.</b> Informasi tersebar di SIAKAD, grup WA, LMS, job board, dan spreadsheet pribadi.</li>
+        <li><b>AI menciptakan masalah sekaligus solusi.</b> Plagiarisme patchwork naik, tapi AI juga jadi tutor, perencana, dan pelatih wawancara murah.</li>
+        <li><b>Pembeli sebenarnya sering bukan mahasiswa.</b> Untuk kategori mental, integritas, dan administrasi, model B2B2C (kampus bayar, mahasiswa pakai) jauh lebih realistis.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="katalog">
+  <div class="section-head">
+    <div><h2><span class="num">02</span>Katalog 15 Masalah &amp; Peluang SaaS</h2>
+      <p class="lead">Gunakan filter kategori atau kolom pencarian. Klik angka sumber untuk melihat referensi di bawah.</p></div>
+  </div>
+  <div class="controls">
+    <div class="filters" id="filters">
+      <button class="f on" data-cat="semua">Semua (15)</button>
+      <button class="f" data-cat="akademik">Akademik</button>
+      <button class="f" data-cat="finansial">Finansial</button>
+      <button class="f" data-cat="karier">Karier</button>
+      <button class="f" data-cat="kesehatan">Kesehatan</button>
+      <button class="f" data-cat="hidup">Kehidupan</button>
+    </div>
+    <input class="search" id="q" placeholder="Cari kata kunci, mis. skripsi, pinjol, magang…" aria-label="Cari masalah">
+  </div>
+
+  <div class="cards" id="cards">
+
+    <!-- 1 -->
+    <article class="card" data-cat="akademik" data-text="prokrastinasi manajemen waktu deadline jadwal tugas stres akademik planner">
+      <div class="card-top"><div class="row"><span class="id">MASALAH 01</span><span class="tag t-akademik">Akademik</span></div>
+        <h3>Prokrastinasi &amp; deadline yang menumpuk <span>"Tugasnya ada, tapi kapan mulai nggak jelas."</span></h3>
+        <div class="score">Prioritas <div class="bar"><i style="width:88%"></i></div><b>4,4</b></div>
+      </div>
+      <div class="card-body">
+        <div class="block evidence"><small>Bukti</small><p>Penelitian manajemen waktu–stres akademik menunjukkan beban tugas yang sulit dikelola memicu stres, gangguan tidur, dan penurunan performa; manajemen waktu punya hubungan negatif signifikan dengan stres (r = −0,349). <a href="#r1">[1]</a><a href="#r2">[2]</a></p></div>
+        <div class="block"><small>Peluang SaaS</small><p><b>Study Autopilot</b> — asisten deadline yang mengubah silabus, LMS, dan kalender menjadi rencana harian otomatis dengan estimasi durasi dan pengingat adaptif.</p></div>
+        <div class="block"><small>Fitur inti</small><ul class="features">
+          <li>Import tugas dari LMS/Google Calendar/WhatsApp</li><li>Pecah tugas besar jadi milestone harian</li><li>Focus timer + streaks, bukan sekadar to-do list</li><li>Peringatan "risiko deadline" berbasis beban kerja</li></ul></div>
+        <div class="foot"><span>Model: <em>B2C freemium, Rp29–59rb/bln</em></span><span>Dampak 5 · Mudah 5 · WTP 3</span></div>
+      </div>
+    </article>
+
+    <!-- 2 -->
+    <article class="card" data-cat="kesehatan" data-text="kesehatan mental stres kecemasan konseling psikolog stigma help seeking">
+      <div class="card-top"><div class="row"><span class="id">MASALAH 02</span><span class="tag t-kesehatan">Kesehatan</span></div>
+        <h3>Stres, kecemasan &amp; enggan ke konseling <span>"Aku nggak mau dianggap lemah."</span></h3>
+        <div class="score">Prioritas <div class="bar"><i style="width:82%"></i></div><b>4,1</b></div>
+      </div>
+      <div class="card-body">
+        <div class="block evidence"><small>Bukti</small><p>65% mahasiswa sering cemas tanpa sebab jelas, 64% tidur tidak teratur, hanya 27% merasa layanan kampus membantu, dan 82% merasa netral/tidak nyaman bicara dengan konselor. <a href="#r4">[4]</a> Studi 442 mahasiswa lintang kampus juga menemukan hambatan akses layanan mental. <a href="#r3">[3]</a></p></div>
+        <div class="block"><small>Peluang SaaS</small><p><b>Ruang Aman Digital</b> — platform skrining awal (DASS-10), konseling anonim via chat/video, dan rujukan ke psikolog kampus dengan elastisitas privasi.</p></div>
+        <div class="block"><small>Fitur inti</small><ul class="features">
+          <li>Check-in mood harian + deteksi dini risiko</li><li>Booking konselor dengan anonim opsional</li><li>Peer-support terarah ( Mental Health Agent )</li><li>Escalasi ke profesional + catatan rahasia</li></ul></div>
+        <div class="foot"><span>Model: <em>B2B2C — lisensi kampus</em></span><span>Dampak 5 · Mudah 3 · WTP 4</span></div>
+      </div>
+    </article>
+
+    <!-- 3 -->
+    <article class="card" data-cat="finansial" data-text="keuangan uang saku pinjol literasi konsumtif utang dompet anggaran">
+      <div class="card-top"><div class="row"><span class="id">MASALAH 03</span><span class="tag t-finansial">Finansial</span></div>
+        <h3>Uang saku habis &amp; godaan pinjol <span>"Gaji bulan depan belum ada, tagihan sudah nongkrong."</span></h3>
+        <div class="score">Prioritas <div class="bar"><i style="width:88%"></i></div><b>4,4</b></div>
+      </div>
+      <div class="card-body">
+        <div class="block evidence"><small>Bukti</small><p>SNLIK 2025: literasi 66,46% vs inklusi 80,51%. Satgas PASTI menutup 12.721 entitas keuangan ilegal (2017–Maret 2025), >10.000 di antaranya pinjol ilegal. Studi mahasiswa menunjukkan digital payment mendorong perilaku konsumtif. <a href="#r5">[5]</a><a href="#r6">[6]</a></p></div>
+        <div class="block"><small>Peluang SaaS</small><p><b>DompetKampus</b> — budgeting otomatis dari rekening/e-wallet + "Pinjol Radar" yang memverifikasi legalitas penyedia pinjaman sebelum klik.</p></div>
+        <div class="block"><small>Fitur inti</small><ul class="features">
+          <li>Aggregasi transaksi (multi-bank &amp; e-wallet)</li><li>Budget uang saku per kategori + ajakan nabung mikro</li><li>Cek izin OJK/LPS playground dan bunga efektif</li><li>Simulasi "kalau pinjam ini, gaji depan habis untuk apa"</li></ul></div>
+        <div class="foot"><span>Model: <em>B2C Rp19rb/bln + affiliate produk legal</em></span><span>Dampak 5 · Mudah 4 · WTP 4</span></div>
+      </div>
+    </article>
+
+    <!-- 4 -->
+    <article class="card" data-cat="karier" data-text="magang kerja first job lamaran rekrutmen karier fresh graduate">
+      <div class="card-top"><div class="row"><span class="id">MASALAH 04</span><span class="tag t-karier">Karier</span></div>
+        <h3>Magang &amp; first job yang terasa mustahil <span>"Sudah 100+ lamaran, masih belum dipanggil."</span></h3>
+        <div class="score">Prioritas <div class="bar"><i style="width:88%"></i></div><b>4,4</b></div>
+      </div>
+      <div class="card-body">
+        <div class="block evidence"><small>Bukti</small><p>Pengangguran usia 15–24 mencapai ~16% (tertinggi di Asia), sementara 46% perusahaan sulit menemukan pelamar yang memenuhi syarat. Studi PSM Sakernas 2024: magang memangkas waktu cari kerja pertama ~35–38 hari. <a href="#r8">[8]</a><a href="#r9">[9]</a><a href="#r10">[10]</a></p></div>
+        <div class="block"><small>Peluang SaaS</small><p><b>MagangMatch</b> — marketplace magang terverifikasi + ATS pribadi untuk mahasiswa: lacak lamaran, skor kecocokan, dan remote-friendly filter.</p></div>
+        <div class="block"><small>Fitur inti</small><ul class="features">
+          <li>Verifikasi company &amp; modul magang (anti-scam)</li><li>CV otomatis per lowongan (ATS-friendly)</li><li>Pipeline tracker: applied → interview → offer</li><li>Matching berbasis jurusan, lokasi, dan transport cost</li></ul></div>
+        <div class="foot"><span>Model: <em>Freemium + fee employer Rp399rb/lowongan</em></span><span>Dampak 5 · Mudah 4 · WTP 4</span></div>
+      </div>
+    </article>
+
+    <!-- 5 -->
+    <article class="card" data-cat="karier" data-text="skill gap soft skills kesiapan kerja wawancara kompetensi magang organisasi">
+      <div class="card-top"><div class="row"><span class="id">MASALAH 05</span><span class="tag t-karier">Karier</span></div>
+        <h3>Kesenjangan skill &amp; kesiapan kerja <span>"Gelar ada, tapi belum 'jadi' orang kerja."</span></h3>
+        <div class="score">Prioritas <div class="bar"><i style="width:88%"></i></div><b>4,4</b></div>
+      </div>
+      <div class="card-body">
+        <div class="block evidence"><small>Bukti</small><p>Studi 150 mahasiswa tingkat akhir Jakarta: magang, soft skills, dan organisasi berpengaruh positif pada kesiapan kerja, dengan soft skills paling dominan (β = 0,520; R² = 0,828). Kemnaker juga mencatat skills mismatch dan lemahnya soft skills di enam provinsi. <a href="#r11">[11]</a><a href="#r12">[12]</a></p></div>
+        <div class="block"><small>Peluang SaaS</small><p><b>WorkReady</b> — diagnostik skill 10 menit + jalur mikro-pelatihan dan simulasi wawancara AI dengan feedback yang bisa dibagikan ke dosen PA.</p></div>
+        <div class="block"><small>Fitur inti</small><ul class="features">
+          <li>Skill gap report per role target</li><li>Mock interview suara + skor STAR method</li><li>Micro-course 7 hari (komunikasi, problem solving)</li><li>Dashboard progress untuk kampus/mentor</li></ul></div>
+        <div class="foot"><span>Model: <em>B2C subscription + B2B career center</em></span><span>Dampak 5 · Mudah 4 · WTP 4</span></div>
+      </div>
+    </article>
+
+    <!-- 6 -->
+    <article class="card" data-cat="akademik" data-text="plagiarisme integritas akademik AI ChatGPT patchwork sitasi kejujuran">
+      <div class="card-top"><div class="row"><span class="id">MASALAH 06</span><span class="tag t-akademik">Akademik</span></div>
+        <h3>Plagiarisme "patchwork" era AI <span>"Nggak nyalin, tapi juga nggak jelas sumbernya."</span></h3>
+        <div class="score">Prioritas <div class="bar"><i style="width:74%"></i></div><b>3,7</b></div>
+      </div>
+      <div class="card-body">
+        <div class="block evidence"><small>Bukti</small><p>Survei Integritas Pendidikan KPK 2024: 43% responden menyebut plagiarisme masih terjadi di kampus, 98% kampus masih menemukan cheating. Studi UNJ menemukan pergeseran dari salin-teks ke <em>patchwork plagiarism</em> yang gagal dideteksi tools konvensional. <a href="#r14">[14]</a><a href="#r15">[15]</a></p></div>
+        <div class="block"><small>Peluang SaaS</small><p><b>Integrity Coach</b> — bukan sekadar detector, tapi pendamping menulis: verifikasi sitasi, log proses menulis, dan deklarasi penggunaan AI yang disepakati dosen.</p></div>
+        <div class="block"><small>Fitur inti</small><ul class="features">
+          <li>Cek referensi nyata vs halusinasi AI (DOI/crossref)</li><li>AI-use disclosure log per paragraf</li><li>Paraphrasing coach + map kesamaan sumber</li><li>Laporan integritas untuk dosen (bukan vonis otomatis)</li></ul></div>
+        <div class="foot"><span>Model: <em>B2B lisensi kampus / fakultas</em></span><span>Dampak 4 · Mudah 3 · WTP 4</span></div>
+      </div>
+    </article>
+
+    <!-- 7 -->
+    <article class="card" data-cat="akademik" data-text="skripsi tugas akhir bimbingan dosen riset masa studi longitudinal thesis">
+      <div class="card-top"><div class="row"><span class="id">MASALAH 07</span><span class="tag t-akademik">Akademik</span></div>
+        <h3>Skripsi mandek &amp; masa studi membengkak <span>"Bimbingan jadi bottleneck, progres nggak kelihatan."</span></h3>
+        <div class="score">Prioritas <div class="bar"><i style="width:88%"></i></div><b>4,4</b></div>
+      </div>
+      <div class="card-body">
+        <div class="block evidence"><small>Bukti</small><p>Penelitian Syiah Kuala terhadap mahasiswa dengan masa studi &gt;6 tahun menemukan stres akademik mengganggu penyelesaian tugas akhir. Studi UPI juga menunjukkan mahasiswa memakai ChatGPT karena "kesulitan dan kebingungan", bukan malas. <a href="#r1">[1]</a><a href="#r16">[16]</a></p></div>
+        <div class="block"><small>Peluang SaaS</small><p><b>ThesisOS</b> — workspace tugas akhir: kanban Bab 1–5, riwayat revisi dosen, dan matchmaking topik–pembimbing berbasis minat serta beban bimbingan.</p></div>
+        <div class="block"><small>Fitur inti</small><ul class="features">
+          <li>Timeline milestone &amp; deadline dosen</li><li>Arsip revisi + ringkasan "yang diminta dosen"</li><li>Matching pembimbing &amp; topik</li><li>Checklist etika riset &amp; format sitasi</li></ul></div>
+        <div class="foot"><span>Model: <em>B2C Rp79rb/semester + paket kampus</em></span><span>Dampak 5 · Mudah 4 · WTP 4</span></div>
+      </div>
+    </article>
+
+    <!-- 8 -->
+    <article class="card" data-cat="akademik" data-text="literatur referensi jurnal paywall riset sumber terpercaya ringkasan paper">
+      <div class="card-top"><div class="row"><span class="id">MASALAH 08</span><span class="tag t-akademik">Akademik</span></div>
+        <h3>Sumber riset yang mahal &amp; referensi fiktif <span>"Link jurnalnya 400 ribu, AI-nya ngarang DOI."</span></h3>
+        <div class="score">Prioritas <div class="bar"><i style="width:80%"></i></div><b>4,0</b></div>
+      </div>
+      <div class="card-body">
+        <div class="block evidence"><small>Bukti</small><p>Tinjauan literatur 15 artikel (2023–2025) mencatat masalah akurasi informasi dan <em>referensi fiktif</em> dari AI generatif, ditambah kesenjangan digital di Indonesia. <a href="#r17">[17]</a> Mahasiswa juga mengeluhkan struktur bahasa dan informasi terlalu umum dari ChatGPT. <a href="#r14">[14]</a></p></div>
+        <div class="block"><small>Peluang SaaS</small><p><b>Research Lens</b> — mesin pencari paper berbahasa Indonesia dengan verifikasi metadata, ringkasan "cocok untuk Bab 2", dan ekspor sitasi terverifikasi.</p></div>
+        <div class="block"><small>Fitur inti</small><ul class="features">
+          <li>Aggregasi open-access (DOAJ, Crossref, arXiv, repository kampus)</li><li>Verifikasi DOI + status "bisa diakses dari kampus Anda"</li><li>Ringkasan per bagian skripsi</li><li>Ekspor Zotero/Mendeley otomatis</li></ul></div>
+        <div class="foot"><span>Model: <em>B2C Rp39rb/bln + institutional index</em></span><span>Dampak 4 · Mudah 5 · WTP 3</span></div>
+      </div>
+    </article>
+
+    <!-- 9 -->
+    <article class="card" data-cat="akademik" data-text="bahasa Inggris speaking listening academic writing TOEFL IELTS EF EPI">
+      <div class="card-top"><div class="row"><span class="id">MASALAH 09</span><span class="tag t-akademik">Akademik</span></div>
+        <h3>Bahasa Inggris akademik &amp; rasa percaya diri <span>"Bisa baca paper, tapi takut ngobrol."</span></h3>
+        <div class="score">Prioritas <div class="bar"><i style="width:86%"></i></div><b>4,3</b></div>
+      </div>
+      <div class="card-body">
+        <div class="block evidence"><small>Bukti</small><p>EF EPI 2025: Indonesia #80/123 (skor 471, kategori rendah). Skor kelompok <em>student</em> 443 — lebih rendah dari rata-rata nasional — dengan speaking 447 dan listening 454 sebagai titik terlemah. <a href="#r13">[13]</a></p></div>
+        <div class="block"><small>Peluang SaaS</small><p><b>SpeakLab</b> — latihan berbicara harian 5 menit berbasis skenario kampus (presentasi, diskusi dosen, interview) dengan umpan balik AI yang memahami aksen Indonesia.</p></div>
+        <div class="block"><small>Fitur inti</small><ul class="features">
+          <li>Speaking drill kontekstual per jurusan</li><li>Transkrip + koreksi grammar &amp; pronunciation</li><li>Academic writing feedback (abstract, literature review)</li><li>Simulasi interview berbahasa Inggris</li></ul></div>
+        <div class="foot"><span>Model: <em>B2C Rp49rb/bln + paket kampus</em></span><span>Dampak 4 · Mudah 5 · WTP 4</span></div>
+      </div>
+    </article>
+
+    <!-- 10 -->
+    <article class="card" data-cat="akademik" data-text="administrasi kampus SIAKAD KRS transkrip surat birokrasi dokumen mahasiswa">
+      <div class="card-top"><div class="row"><span class="id">MASALAH 10</span><span class="tag t-akademik">Akademik</span></div>
+        <h3>Administrasi kampus yang berulang <span>"Surat keterangan lagi, antre lagi, tanda tangan lagi."</span></h3>
+        <div class="score">Prioritas <div class="bar"><i style="width:80%"></i></div><b>4,0</b></div>
+      </div>
+      <div class="card-body">
+        <div class="block evidence"><small>Bukti</small><p>Evaluasi digitalisasi administrasi menemukan hambatan teknis, aksesibilitas, dan pemahaman fitur yang memicu frustrasi mahasiswa. Keluhan umum: dokumen lambat, alur panjang, data tidak akurat. <a href="#r18">[18]</a><a href="#r19">[19]</a></p></div>
+        <div class="block"><small>Peluang SaaS</small><p><b>Admin Copilot</b> — lapisan tipis di atas SIAKAD kampus: chatbot mahasiswa untuk status KRS/tagihan/surat, plus otomatisasi dokumen bermeterai digital.</p></div>
+        <div class="block"><small>Fitur inti</small><ul class="features">
+          <li>Tanya-jawab administrasi via WhatsApp (RAG dari aturan kampus)</li><li>Generator surat &amp; template yang disetujui BAA</li><li>Notifikasi status persetujuan KRS real-time</li><li>Integrasi PDDikti/feeder via API</li></ul></div>
+        <div class="foot"><span>Model: <em>B2B SaaS: Rp1,5–5jt/bln per kampus</em></span><span>Dampak 4 · Mudah 3 · WTP 5</span></div>
+      </div>
+    </article>
+
+    <!-- 11 -->
+    <article class="card" data-cat="akademik" data-text="belajar mandiri tutor AI pemahaman materi kuliah personalisasi LMS flashcard">
+      <div class="card-top"><div class="row"><span class="id">MASALAH 11</span><span class="tag t-akademik">Akademik</span></div>
+        <h3>Materi kuliah tidak jadi pemahaman <span>"Slide-nya ada, tapi pas ujian tetap bingung."</span></h3>
+        <div class="score">Prioritas <div class="bar"><i style="width:88%"></i></div><b>4,4</b></div>
+      </div>
+      <div class="card-body">
+        <div class="block evidence"><small>Bukti</small><p>Studi integritas akademik mencatat interaksi <em>pasif</em> dengan AI menurunkan higher-order thinking; sebaliknya penggunaan kolaboratif dan terarah meningkatkan kemampuan analitis. Kampus masih berfokus pada "anti-plagiarisme", bukan literasi digital kritis. <a href="#r15">[15]</a><a href="#r17">[17]</a></p></div>
+        <div class="block"><small>Peluang SaaS</small><p><b>ClassMate AI</b> — tutor pribadi yang hanya "belajar" dari materi resmi kampus (RAG slides + rekaman kuliah), lalu menguji dengan soal Socratic, bukan memberi jawaban instan.</p></div>
+        <div class="block"><small>Fitur inti</small><ul class="features">
+          <li>Upload slide/PDF/recording → knowledge base per matkul</li><li>Tanya jawab dengan kutipan halaman sumber</li><li>Generator flashcard &amp; quiz adaptif</li><li>Mode "jangan kasih jawaban, kasih petunjuk"</li></ul></div>
+        <div class="foot"><span>Model: <em>B2C Rp39rb/bln + white-label kampus</em></span><span>Dampak 5 · Mudah 5 · WTP 3</span></div>
+      </div>
+    </article>
+
+    <!-- 12 -->
+    <article class="card" data-cat="akademik" data-text="tugas kelompok kolaborasi kerja tim free rider presentasi project management">
+      <div class="card-top"><div class="row"><span class="id">MASALAH 12</span><span class="tag t-akademik">Akademik</span></div>
+        <h3>Tugas kelompok &amp; "free rider" <span>"Kerjaan jatuh ke satu orang, nilai dibagi rata."</span></h3>
+        <div class="score">Prioritas <div class="bar"><i style="width:66%"></i></div><b>3,3</b></div>
+      </div>
+      <div class="card-body">
+        <div class="block evidence"><small>Bukti</small><p>Employer secara konsisten menuntut komunikasi dan kerja tim sebagai atribut utama lulusan; sementara itu pengalaman organisasi dan PjBL terbukti meningkatkan keterampilan tersebut — artinya kebiasaan kolaborasi dibentuk saat kuliah, bukan setelah lulus. <a href="#r20">[20]</a><a href="#r21">[21]</a></p></div>
+        <div class="block"><small>Peluang SaaS</small><p><b>GroupDeck</b> — workspace tugas kelompok dengan pembagian tugas, jejak kontribusi, dan rubrik penilaian diri yang bisa diekspor ke dosen.</p></div>
+        <div class="block"><small>Fitur inti</small><ul class="features">
+          <li>Kanban + log kontribusi per anggota</li><li>Dokumen bersama dengan riwayat versi</li><li>Peer-review anonim di akhir tugas</li><li>Rubrik ekspor untuk penilaian dosen</li></ul></div>
+        <div class="foot"><span>Model: <em>Freemium, paket kelas Rp15rb/mhs</em></span><span>Dampak 3 · Mudah 5 · WTP 2</span></div>
+      </div>
+    </article>
+
+    <!-- 13 -->
+    <article class="card" data-cat="hidup" data-text="kos rumah kontrakan mahasiswa rantau tempat tinggal biaya hidup sewa">
+      <div class="card-top"><div class="row"><span class="id">MASALAH 13</span><span class="tag t-hidup">Kehidupan</span></div>
+        <h3>Cari kos yang jujur &amp; sesuai budget <span>"Foto bagus, kenyataannya banjir dan 4 km dari kampus."</span></h3>
+        <div class="score">Prioritas <div class="bar"><i style="width:74%"></i></div><b>3,7</b></div>
+      </div>
+      <div class="card-body">
+        <div class="block evidence"><small>Bukti</small><p>Studi Unpatti: kos tidak terdata lengkap di Google Maps; mahasiswa memilih lokasi berdasarkan jarak, harga, dan biaya transportasi. Di Bandung, tempat tinggal rata-rata Rp725rb/bulan dan jadi 13,9% penentu biaya hidup mahasiswa rantau. <a href="#r7">[7]</a><a href="#r22">[22]</a></p></div>
+        <div class="block"><small>Peluang SaaS</small><p><b>KosKampus</b> — marketplace kos terverifikasi dengan <em>Commute Score</em>: total biaya sewa + transport bulanan dihitung otomatis dari jarak ke kampus.</p></div>
+        <div class="block"><small>Fitur inti</small><ul class="features">
+          <li>Verifikasi pemilik &amp; foto aktual (video walkthrough)</li><li>Kalkulator total biaya tinggal + ongkos</li><li>Ulasan anonim sesama mahasiswa</li><li>Kontrak digital &amp; pelaporan masalah</li></ul></div>
+        <div class="foot"><span>Model: <em>Fee iklan verified Rp99rb/kos + B2B</em></span><span>Dampak 4 · Mudah 4 · WTP 3</span></div>
+      </div>
+    </article>
+
+    <!-- 14 -->
+    <article class="card" data-cat="hidup" data-text="transportasi angkot ojol mobilitas kampus first mile last mile carpool rute">
+      <div class="card-top"><div class="row"><span class="id">MASALAH 14</span><span class="tag t-hidup">Kehidupan</span></div>
+        <h3>Mobilitas harian yang menggerus uang saku <span>"Ojol ke kampus tiap hari, akhir bulan boncos."</span></h3>
+        <div class="score">Prioritas <div class="bar"><i style="width:68%"></i></div><b>3,4</b></div>
+      </div>
+      <div class="card-body">
+        <div class="block evidence"><small>Bukti</small><p>Kemenhub: transportasi 12,46% dari biaya hidup (ideal &lt;10%), dengan biaya <em>first/last mile</em> sebagai penyebab utama. Mahasiswa Bandung mengeluhkan transportasi umum yang tidak inklusif dan terintegrasi. <a href="#r6">[6]</a><a href="#r23">[23]</a></p></div>
+        <div class="block"><small>Peluang SaaS</small><p><b>RuteKampus</b> — planner multimodal + carpool sebaya: gabungkan angkot/KRL/ojol, patungan, dan hitung tarif gabungan sebelum berangkat.</p></div>
+        <div class="block"><small>Fitur inti</small><ul class="features">
+          <li>Rute dengan estimasi waktu &amp; total tarif moda gabungan</li><li>Carpool match by kampus + jadwal kuliah</li><li>Pass bulanan digital / subsidi kampus</li><li>Laporan kemacetan &amp; titik aman real-time</li></ul></div>
+        <div class="foot"><span>Model: <em>B2B2C kontrak kampus / operator</em></span><span>Dampak 4 · Mudah 3 · WTP 3</span></div>
+      </div>
+    </article>
+
+    <!-- 15 -->
+    <article class="card" data-cat="finansial" data-text="beasiswa pendanaan bantuan dana kampus seleksi informasi deadline">
+      <div class="card-top"><div class="row"><span class="id">MASALAH 15</span><span class="tag t-finansial">Finansial</span></div>
+        <h3>Info beasiswa yang tersebar &amp; terlewat <span>"Tahu pendaftarannya setelah deadline lewat."</span></h3>
+        <div class="score">Prioritas <div class="bar"><i style="width:74%"></i></div><b>3,7</b></div>
+      </div>
+      <div class="card-body">
+        <div class="block evidence"><small>Bukti</small><p>Rata-rata subsidi pendidikan yang diterima mahasiswa berprestasi ≈ Rp5,1 juta/semester, namun informasi skema beasiswa masih tersebar di kampus, media sosial, dan situs penyedia — mirip pola fragmentasi administrasi dan lowongan kerja. <a href="#r22">[22]</a><a href="#r19">[19]</a><a href="#r9">[9]</a></p></div>
+        <div class="block"><small>Peluang SaaS</small><p><b>Beasiswa Radar</b> — mesin pencocokan beasiswa berbasis profil (IPK, jurusan, domisili, kebutuhan) dengan kalender deadline dan asisten draft esai.</p></div>
+        <div class="block"><small>Fitur inti</small><ul class="features">
+          <li>Profil sekali isi → skor kecocokan otomatis</li><li>Kalender deadline + pengingat berjenjang</li><li>Cek syarat tersembunyi &amp; dokumen yang kurang</li><li>Draft esai motivasi dengan batasan etika</li></ul></div>
+        <div class="foot"><span>Model: <em>Freemium + Rp39rb/bln premium matcher</em></span><span>Dampak 4 · Mudah 5 · WTP 2</span></div>
+      </div>
+    </article>
+
+  </div>
+</section>
+
+<section>
+  <div class="section-head">
+    <div><h2><span class="num">03</span>Matrix Prioritas</h2>
+      <p class="lead">Diurutkan dari skor tertinggi. "WTP" = kemauan bayar; skor maksimal 5.</p></div>
+  </div>
+  <div class="tablewrap">
+    <table>
+      <thead><tr><th>#</th><th>Masalah → Produk</th><th>Kategori</th><th>Dampak</th><th>Mudah</th><th>WTP</th><th>Skor</th><th>Rekomendasi</th></tr></thead>
+      <tbody>
+        <tr><td class="rank">1</td><td>Prokrastinasi → Study Autopilot</td><td>Akademik</td><td>5</td><td>5</td><td>3</td><td><b>4,4</b></td><td><span class="pill hi">MVP pertama</span></td></tr>
+        <tr><td class="rank">2</td><td>Keuangan &amp; pinjol → DompetKampus</td><td>Finansial</td><td>5</td><td>4</td><td>4</td><td><b>4,4</b></td><td><span class="pill hi">MVP pertama</span></td></tr>
+        <tr><td class="rank">3</td><td>Magang &amp; first job → MagangMatch</td><td>Karier</td><td>5</td><td>4</td><td>4</td><td><b>4,4</b></td><td><span class="pill hi">MVP pertama</span></td></tr>
+        <tr><td class="rank">4</td><td>Skill gap → WorkReady</td><td>Karier</td><td>5</td><td>4</td><td>4</td><td><b>4,4</b></td><td><span class="pill hi">MVP pertama</span></td></tr>
+        <tr><td class="rank">5</td><td>Skripsi mandek → ThesisOS</td><td>Akademik</td><td>5</td><td>4</td><td>4</td><td><b>4,4</b></td><td><span class="pill hi">MVP pertama</span></td></tr>
+        <tr><td class="rank">6</td><td>Pemahaman materi → ClassMate AI</td><td>Akademik</td><td>5</td><td>5</td><td>3</td><td><b>4,4</b></td><td><span class="pill hi">MVP pertama</span></td></tr>
+        <tr><td class="rank">7</td><td>Bahasa Inggris → SpeakLab</td><td>Akademik</td><td>4</td><td>5</td><td>4</td><td><b>4,3</b></td><td><span class="pill hi">Cepat diluncurkan</span></td></tr>
+        <tr><td class="rank">8</td><td>Kesehatan mental → Ruang Aman Digital</td><td>Kesehatan</td><td>5</td><td>3</td><td>4</td><td><b>4,1</b></td><td><span class="pill mid">Butuh mitra kampus</span></td></tr>
+        <tr><td class="rank">9</td><td>Referensi riset → Research Lens</td><td>Akademik</td><td>4</td><td>5</td><td>3</td><td><b>4,0</b></td><td><span class="pill hi">Cepat diluncurkan</span></td></tr>
+        <tr><td class="rank">10</td><td>Administrasi kampus → Admin Copilot</td><td>Akademik</td><td>4</td><td>3</td><td>5</td><td><b>4,0</b></td><td><span class="pill mid">Butuh mitra kampus</span></td></tr>
+        <tr><td class="rank">11</td><td>Plagiarisme AI → Integrity Coach</td><td>Akademik</td><td>4</td><td>3</td><td>4</td><td><b>3,7</b></td><td><span class="pill mid">Butuh mitra kampus</span></td></tr>
+        <tr><td class="rank">12</td><td>Kos rantau → KosKampus</td><td>Kehidupan</td><td>4</td><td>4</td><td>3</td><td><b>3,7</b></td><td><span class="pill mid">Pasar lokal</span></td></tr>
+        <tr><td class="rank">13</td><td>Beasiswa → Beasiswa Radar</td><td>Finansial</td><td>4</td><td>5</td><td>2</td><td><b>3,7</b></td><td><span class="pill">Fitur pendukung</span></td></tr>
+        <tr><td class="rank">14</td><td>Transportasi → RuteKampus</td><td>Kehidupan</td><td>4</td><td>3</td><td>3</td><td><b>3,4</b></td><td><span class="pill">Butuh operator</span></td></tr>
+        <tr><td class="rank">15</td><td>Tugas kelompok → GroupDeck</td><td>Akademik</td><td>3</td><td>5</td><td>2</td><td><b>3,3</b></td><td><span class="pill">Fitur pendukung</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section>
+  <div class="section-head"><div><h2><span class="num">04</span>Roadmap 90 Hari (jika mau eksekusi)</h2></div></div>
+  <div class="road">
+    <div class="phase"><b>Hari 1–30 · Validasi</b><p>Pilih <b>satu</b> persona (mis. mahasiswa tingkat akhir). Wawancara 20 mahasiswa + 5 dosen/PA. Uji "pain intensity" dengan pertanyaan: "Apa yang sudah kamu bayar untuk masalah ini?" Jangan bangun sebelum ada 3 orang mau bayar DP.</p></div>
+    <div class="phase"><b>Hari 31–60 · MVP tajam</b><p>Satu alur inti saja. Contoh Study Autopilot: import tugas → rencana harian → pengingat. Pakai WhatsApp/Telegram sebagai UI pertama agar tidak perlu akuisisi aplikasi. Target 100 aktiv mingguan.</p></div>
+    <div class="phase"><b>Hari 61–90 · Retensi &amp; channel</b><p>Ukur metrik D7 retention dan "tugas selesai tepat waktu". Distribusi lewat HIMA/BEM, dosen PA, dan konten TikTok "study with me". Baru lalu jual paket kampus (B2B2C) setelah ada bukti retensi.</p></div>
+  </div>
+  <div class="note"><b>Peringatan produk:</b> untuk kategori kesehatan mental, hindari diagnosis otomatis. Posisikan produk sebagai skrining + rujukan, dengan protokol eskalasi dan kerja sama psikolog berizin. Untuk kategori integritas akademik, jangan jual "alat menulis skripsi otomatis" — itu bertentangan dengan norma authorship di kampus (lihat <a href="#r24">[24]</a>).</div>
+</section>
+
+<section id="refs">
+  <div class="section-head"><div><h2><span class="num">05</span>Daftar Sumber</h2>
+    <p class="lead">Diakses dan ditelaah untuk riset ini. Sebagian angka merupakan kutipan sekunder di dalam jurnal; tetap disertakan untuk transparansi.</p></div></div>
+  <div class="panel sources">
+    <div id="r1"><span>[1]</span>Upaya Manajemen Waktu Dalam Mengatasi Stres Akademik Mahasiswa — Jurnal Ilmiah Mahasiswa Bimbingan dan Konseling (2017). <a href="https://www.scribd.com/document/553209410/2056-13582-1-PB">scribd.com/document/553209410</a></div>
+    <div id="r2"><span>[2]</span>Strategi Efektif Mengatasi Stres Akademik Melalui Manajemen Waktu — JIPP. <a href="https://jurnalcendekia.id/index.php/jipp/article/view/354">jurnalcendekia.id/index.php/jipp/article/view/354</a></div>
+    <div id="r3"><span>[3]</span>Fenomena Kesehatan Mental Mahasiswa 2025: Urgensi Help-Seeking Behavior — Syntax Idea 7(9). <a href="https://jurnal.syntax-idea.co.id/index.php/syntax-idea/article/download/13548/2697/23777">jurnal.syntax-idea.co.id/.../13548</a></div>
+    <div id="r4"><span>[4]</span>Faktor-faktor yang Berkaitan dengan Kesehatan Mental Mahasiswa — Jurnal ISO (2025). <a href="https://penerbitadm.pubmedia.id/index.php/iso/article/view/2534">penerbitadm.pubmedia.id/index.php/iso/article/view/2534</a></div>
+    <div id="r5"><span>[5]</span>Analisis Literasi Keuangan Digital Terhadap Pinjaman Online pada Mahasiswa — Jurnal Salam (2025), mengutip SNLIK OJK 2024/2025 &amp; Satgas PASTI. <a href="https://ejournal.radenintan.ac.id/index.php/salam/article/download/28251/9672/87724">ejournal.radenintan.ac.id/.../28251</a></div>
+    <div id="r6"><span>[6]</span>Mengapa Ongkos Transportasi di Indonesia Bikin Boncos — Tempo (8 Sep 2025), mengutip Kemenhub &amp; BPS. <a href="https://www.tempo.co/ekonomi/mahalnya-biaya-transportasi-di-indonesia-2067622">tempo.co/ekonomi/mahalnya-biaya-transportasi-di-indonesia-2067622</a></div>
+    <div id="r7"><span>[7]</span>Desain Aplikasi untuk Menentukan Lokasi Rumah Kos Bagi Mahasiswa — Jurnal Isometri 4(1), 2025. <a href="https://ojs3.unpatti.ac.id/index.php/isometri/article/download/19657/10542">ojs3.unpatti.ac.id/.../19657</a></div>
+    <div id="r8"><span>[8]</span>Gen Z Struggles to Land First Jobs Despite Falling Unemployment — Jakarta Globe (20 Feb 2026), BPS Nov 2025. <a href="https://jakartaglobe.id/news/gen-z-struggles-to-land-first-jobs-despite-falling-unemployment">jakartaglobe.id/news/gen-z-struggles-to-land-first-jobs...</a></div>
+    <div id="r9"><span>[9]</span>Pengaruh Reputasi Perusahaan dan E-Recruitment terhadap Minat Melamar — Jurnal Transaksi 17(2), 2025 (survei Populix 2024). <a href="https://ejournal.atmajaya.ac.id/index.php/transaksi/article/download/7741/3453/33888">ejournal.atmajaya.ac.id/.../7741</a></div>
+    <div id="r10"><span>[10]</span>Student Mobility Experience: Fast-track to the First Job? — Jurnal Ekonomi Indonesia 15(1), 2026 (Sakernas 2024 + PSM). <a href="http://jurnal.isei.or.id/index.php/isei/article/view/794">jurnal.isei.or.id/index.php/isei/article/view/794</a></div>
+    <div id="r11"><span>[11]</span>From Campus to Career: Internship, Skills, and Organizational Exposure — JMIEB 9(2), 2025. <a href="https://journal.untar.ac.id/index.php/jmieb/article/download/35388/21693">journal.untar.ac.id/.../35388</a></div>
+    <div id="r12"><span>[12]</span>Analisis dan Mitigasi Risiko Program Pemagangan Lulusan Perguruan Tinggi — Kemnaker (2025/2026). <a href="https://satudata.kemnaker.go.id/satudata-public/2025/04/files/publikasi/1769505239151_8.%2520Analisis%2520dan%2520Mitigasi%2520Risiko.pdf">satudata.kemnaker.go.id/.../Analisis dan Mitigasi Risiko.pdf</a></div>
+    <div id="r13"><span>[13]</span>EF English Proficiency Index 2025 — EF Education First (2,2 juta test-taker). <a href="https://www.ef.com/assetscdn/WIBIwq6RdJvcD9bc8RMd/cefcom-epi-site/reports/2025/ef-epi-2025-english.pdf">ef.com/.../ef-epi-2025-english.pdf</a></div>
+    <div id="r14"><span>[14]</span>Dinamika Perubahan Bentuk Plagiarisme di Kalangan Mahasiswa DKI Jakarta — Risenologi 10(2), 2025. <a href="https://journal.unj.ac.id/unj/index.php/risenologi/article/download/60585/22049">journal.unj.ac.id/.../60585</a></div>
+    <div id="r15"><span>[15]</span>Tantangan Integritas Akademik di Era AI — Jurnal KIBASP 9(1), 2025. <a href="https://journal.ipm2kpe.or.id/index.php/KIBASP/article/view/18187">journal.ipm2kpe.or.id/.../KIBASP/article/view/18187</a></div>
+    <div id="r16"><span>[16]</span>Analisis Pemanfaatan AI dalam Penulisan Karya Tulis Ilmiah Mahasiswa — UPI Repository (2025). <a href="https://repository.upi.edu/141317">repository.upi.edu/141317</a></div>
+    <div id="r17"><span>[17]</span>Studi Tinjauan Pustaka: Strategi &amp; Tantangan AI Generatif dalam Penulisan Akademik — JILI (2025). <a href="https://ojs.indopublishing.or.id/index.php/jili/article/view/234">ojs.indopublishing.or.id/.../jili/article/view/234</a></div>
+    <div id="r18"><span>[18]</span>Digitalisasi Layanan Administrasi Akademik: Evaluasi Pengalaman, Kendala, Kebutuhan Mahasiswa — JAMP 8(1), 2025. <a href="https://journal-fip.um.ac.id/index.php/jamp/article/download/5332/2327/13622">journal-fip.um.ac.id/.../5332</a></div>
+    <div id="r19"><span>[19]</span>5 Keluhan Pihak Kampus dan Mahasiswa tentang Pelayanan Administrasi — Suteki (2023). <a href="https://suteki.co.id/keluhan-pihak-kampus-dan-mahasiswa-tentang-pelayana-administrasi">suteki.co.id/keluhan-pihak-kampus-dan-mahasiswa...</a></div>
+    <div id="r20"><span>[20]</span>Harapan Pemberi Kerja di Era Kenormalan Baru — Jurnal Media Wahana Ekonomika 22(2), 2025. <a href="https://jurnal.univpgri-palembang.ac.id/index.php/Ekonomika/article/view/19325">jurnal.univpgri-palembang.ac.id/.../19325</a></div>
+    <div id="r21"><span>[21]</span>Transformasi Pendidikan Tinggi: Mengasah Soft Skills — JSSH 9(1), 2025. <a href="https://online-journal.unja.ac.id/JSSH/article/download/39000/22086">online-journal.unja.ac.id/JSSH/article/download/39000/22086</a></div>
+    <div id="r22"><span>[22]</span>Riset Biaya Hidup Mahasiswa Rantau di Bandung — Telkom University (2025). <a href="https://smb.telkomuniversity.ac.id/cerita-telutizen/penasaran-biaya-hidup-mahasiswa-rantau-di-bandung-ini-rinciannya">smb.telkomuniversity.ac.id/.../biaya-hidup-mahasiswa-rantau-di-bandung</a></div>
+    <div id="r23"><span>[23]</span>Mahasiswa Bersuara: Akses Transportasi Umum yang Terbatas Membebani Mahasiswa Bandung — Bandung Bergerak (2025). <a href="https://bandungbergerak.id/article/detail/1599656/mahasiswa-bersuara-bagaimana-akses-transportasi-umum-yang-terbatas-membebani-mahasiswa-bandung">bandungbergerak.id/article/detail/1599656</a></div>
+    <div id="r24"><span>[24]</span>Ask the Expert: Bolehkah Mengerjakan Skripsi dengan AI? — Universitas Islam Indonesia (2025). <a href="https://communication.uii.ac.id/ask-the-expert-bolehkah-mengerjakan-skripsi-dengan-ai">communication.uii.ac.id/ask-the-expert-bolehkah-mengerjakan-skripsi-dengan-ai</a></div>
+    <div id="r25"><span>[25]</span>Tim IKM FIK UM Teliti Need &amp; Demand Layanan Kesehatan Mental Mahasiswa — Universitas Negeri Malang (2025, n=442). <a href="https://fik.um.ac.id/tim-ikm-fik-um-teliti-need-and-demand-layanan-kesehatan-mental-mahasiswa-di-indonesia-sebagai-upaya-membangun-sistem-dukungan-kesehatan-mental-di-lingkungan-kampus">fik.um.ac.id/.../need-and-demand-layanan-kesehatan-mental...</a></div>
+    <div id="r26"><span>[26]</span>Youth Unemployment Problems &amp; Program Magang Nasional — CSIS Commentaries (Des 2025). <a href="https://s3-csis-web.s3.ap-southeast-1.amazonaws.com/doc/CSISCOM02125.pdf?download=1">s3-csis-web.s3.ap-southeast-1.amazonaws.com/doc/CSISCOM02125.pdf</a></div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap"><b>Riset Produk · 15 Masalah Mahasiswa yang Bisa Diselesaikan dengan SaaS</b><br>
+  Disusun sebagai laporan riset sekunder. Seluruh angka adalah konteks dari sumber yang dikutip dan dapat berubah mengikuti pembaruan data. Skor prioritas bersifat analitis dan bukan rekomendasi investasi.</div>
+</footer>
+
+<script>
+(function(){
+  const cards=[...document.querySelectorAll('#cards .card')];
+  const btns=[...document.querySelectorAll('#filters button')];
+  const q=document.getElementById('q');
+  let cat='semua';
+  function apply(){
+    const term=(q.value||'').trim().toLowerCase();
+    let n=0;
+    cards.forEach(c=>{
+      const okCat=(cat==='semua'||c.dataset.cat===cat);
+      const okText=!term||c.dataset.text.toLowerCase().includes(term)||c.textContent.toLowerCase().includes(term);
+      const show=okCat&&okText;
+      c.style.display=show?'flex':'none';
+      if(show)n++;
+    });
+    const empty=document.getElementById('empty');
+    if(n===0){
+      if(!empty){const d=document.createElement('div');d.id='empty';d.className='panel';d.textContent='Tidak ada masalah yang cocok dengan filter ini.';document.getElementById('cards').after(d);}
+    }else if(empty){empty.remove();}
+  }
+  btns.forEach(b=>b.addEventListener('click',()=>{
+    btns.forEach(x=>x.classList.remove('on'));b.classList.add('on');cat=b.dataset.cat;apply();
+  }));
+  q.addEventListener('input',apply);
+})();
+</script>
+</body>
+</html>
