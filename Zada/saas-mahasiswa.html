@@ -1,0 +1,260 @@
+<title>10 SaaS Mahasiswa</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Jost:wght@400;500;700&display=swap">
+<style>
+/* Layout: Bauhaus poster. Hard grid, 3px black rules, circle/square/triangle, no grey, no color. */
+:root{
+  --ink:#000; --paper:#fff;
+  --display:'Archivo Black','Arial Black',Impact,sans-serif;
+  --body:'Jost','Helvetica Neue',Arial,sans-serif;
+  --rule:3px solid var(--ink);
+}
+*{box-sizing:border-box}
+body{background:var(--paper);color:var(--ink);font-family:var(--body);font-size:15px;line-height:1.4;
+  padding-block:24px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.page{max-width:1180px;margin:0 auto;border:var(--rule)}
+a{color:inherit}
+a:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+
+/* header */
+.head{display:grid;grid-template-columns:1fr 280px;border-bottom:var(--rule)}
+.head-t{padding:28px 28px 24px;min-width:0}
+.eyebrow{font-weight:700;letter-spacing:.14em;text-transform:uppercase;font-size:12px}
+h1{font-family:var(--display);font-weight:400;font-size:clamp(40px,7vw,84px);line-height:.92;margin:10px 0 14px;text-transform:uppercase;text-wrap:balance}
+.lede{max-width:56ch;font-size:17px;margin:0}
+.head-g{border-left:var(--rule);background:var(--ink);display:flex;align-items:center;justify-content:center;min-height:200px}
+.head-g svg{width:100%;height:100%;display:block}
+
+/* cards */
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
+.card{padding:20px 22px 22px;border-right:var(--rule);border-bottom:var(--rule);display:flex;flex-direction:column;gap:10px;min-width:0}
+.top{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+.no{font-family:var(--display);font-size:46px;line-height:.85}
+.shape{width:34px;height:34px;flex:none}
+.card h2{font-family:var(--display);font-weight:400;font-size:21px;line-height:1.05;margin:0;text-transform:uppercase;text-wrap:balance}
+.lbl{font-weight:700;font-size:11px;letter-spacing:.14em;text-transform:uppercase;display:block;margin-bottom:2px}
+.card p{margin:0}
+.meta{margin-top:auto;border-top:var(--rule);padding-top:10px;display:grid;gap:6px}
+.score{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase}
+.pips{display:flex;gap:3px}
+.pips i{width:13px;height:13px;border:2px solid var(--ink);display:block}
+.pips i.on{background:var(--ink)}
+
+/* inverted card */
+.card.inv{background:var(--ink);color:var(--paper)}
+.card.inv .meta{border-top-color:var(--paper)}
+.card.inv .pips i{border-color:var(--paper)}
+.card.inv .pips i.on{background:var(--paper)}
+
+/* footer */
+.foot{display:grid;grid-template-columns:1.2fr 1fr 1fr}
+.foot>div{padding:22px 24px;border-right:var(--rule);min-width:0}
+.foot>div:last-child{border-right:0}
+.foot h3{font-family:var(--display);font-weight:400;text-transform:uppercase;font-size:18px;margin:0 0 8px}
+.foot ul{margin:0;padding-left:18px;display:grid;gap:5px}
+.foot .pick{background:var(--ink);color:var(--paper)}
+.small{font-size:13px}
+
+@media (max-width:820px){
+  .head{grid-template-columns:1fr}
+  .head-g{border-left:0;border-top:var(--rule);min-height:140px}
+  .foot{grid-template-columns:1fr}
+  .foot>div{border-right:0;border-bottom:var(--rule)}
+  .foot>div:last-child{border-bottom:0}
+}
+@media (max-width:420px){.card{border-right:0}}
+</style>
+
+<div class="page">
+
+<header class="head">
+  <div class="head-t">
+    <span class="eyebrow">Riset · Ide SaaS · November 2026</span>
+    <h1>10 masalah mahasiswa, 10 produk SaaS</h1>
+    <p class="lede">Dari sinyal data: 45% mahasiswa memperkirakan stres dan cemas jadi tantangan terbesar, 45,4% bilang prokrastinasi merusak nilai, dan 35% menyebut biaya hidup sebagai stresor. Tiap ide di bawah menjawab satu masalah nyata dan punya jalur uang yang jelas.</p>
+  </div>
+  <div class="head-g" aria-hidden="true">
+    <svg viewBox="0 0 280 240" preserveAspectRatio="xMidYMid slice">
+      <rect width="280" height="240" fill="#000"/>
+      <circle cx="90" cy="100" r="70" fill="#fff"/>
+      <rect x="140" y="40" width="110" height="110" fill="#000" stroke="#fff" stroke-width="6"/>
+      <polygon points="150,230 215,120 280,230" fill="#fff"/>
+      <rect x="0" y="196" width="130" height="10" fill="#fff"/>
+      <circle cx="90" cy="100" r="28" fill="#000"/>
+    </svg>
+  </div>
+</header>
+
+<main class="grid">
+
+<article class="card">
+  <div class="top"><span class="no">01</span>
+    <svg class="shape" viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="17" r="15" fill="#000"/></svg></div>
+  <h2>SkripsiTrack</h2>
+  <div><span class="lbl">Masalah</span><p>Skripsi molor: revisi tercecer di chat WhatsApp, jadwal bimbingan susah dikejar, tidak tahu posisi progres.</p></div>
+  <div><span class="lbl">Produk</span><p>Papan progres per bab, log revisi dosen, pengingat bimbingan, checklist syarat sidang.</p></div>
+  <div class="meta">
+    <p class="small"><b>Uang:</b> Rp29rb/bln mahasiswa. Paket prodi per jurusan.</p>
+    <div class="score"><span>Permintaan</span><span class="pips"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span></div>
+    <div class="score"><span>Mudah dibuat</span><span class="pips"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span></div>
+    <div class="score"><span>Potensi uang</span><span class="pips"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></span></div>
+  </div>
+</article>
+
+<article class="card inv">
+  <div class="top"><span class="no">02</span>
+    <svg class="shape" viewBox="0 0 34 34" aria-hidden="true"><rect x="2" y="2" width="30" height="30" fill="#fff"/></svg></div>
+  <h2>OrmawaDesk</h2>
+  <div><span class="lbl">Masalah</span><p>UKM dan BEM kelola anggota, kas, proposal dan LPJ lewat spreadsheet dan grup chat. Pengurus ganti tiap tahun, data hilang.</p></div>
+  <div><span class="lbl">Produk</span><p>Database anggota, iuran, template proposal dan LPJ, arsip yang diwariskan ke kepengurusan baru.</p></div>
+  <div class="meta">
+    <p class="small"><b>Uang:</b> Rp99rb/bln per organisasi. Lisensi kampus lebih besar.</p>
+    <div class="score"><span>Permintaan</span><span class="pips"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span></div>
+    <div class="score"><span>Mudah dibuat</span><span class="pips"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></span></div>
+    <div class="score"><span>Potensi uang</span><span class="pips"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span></div>
+  </div>
+</article>
+
+<article class="card">
+  <div class="top"><span class="no">03</span>
+    <svg class="shape" viewBox="0 0 34 34" aria-hidden="true"><polygon points="17,3 32,31 2,31" fill="#000"/></svg></div>
+  <h2>KelompokKu</h2>
+  <div><span class="lbl">Masalah</span><p>Tugas kelompok: satu orang mengerjakan semua, sisanya numpang nama. Dosen tidak bisa menilai kontribusi.</p></div>
+  <div><span class="lbl">Produk</span><p>Pembagian tugas, log kontribusi otomatis, laporan peran per anggota untuk dosen.</p></div>
+  <div class="meta">
+    <p class="small"><b>Uang:</b> gratis untuk mahasiswa. Dosen dan kampus bayar untuk laporan.</p>
+    <div class="score"><span>Permintaan</span><span class="pips"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span></div>
+    <div class="score"><span>Mudah dibuat</span><span class="pips"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span></div>
+    <div class="score"><span>Potensi uang</span><span class="pips"><i class="on"></i><i class="on"></i><i></i><i></i><i></i></span></div>
+  </div>
+</article>
+
+<article class="card">
+  <div class="top"><span class="no">04</span>
+    <svg class="shape" viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="17" r="14" fill="none" stroke="#000" stroke-width="4"/></svg></div>
+  <h2>DeadlineRadar</h2>
+  <div><span class="lbl">Masalah</span><p>Prokrastinasi dan tugas terlewat. Deadline tersebar di LMS kampus, Google Classroom, email dan grup chat.</p></div>
+  <div><span class="lbl">Produk</span><p>Satu kalender gabungan, pengingat bertahap, estimasi jam kerja per tugas.</p></div>
+  <div class="meta">
+    <p class="small"><b>Uang:</b> freemium. Pro Rp15rb/bln untuk sinkron otomatis.</p>
+    <div class="score"><span>Permintaan</span><span class="pips"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span></div>
+    <div class="score"><span>Mudah dibuat</span><span class="pips"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></span></div>
+    <div class="score"><span>Potensi uang</span><span class="pips"><i class="on"></i><i class="on"></i><i></i><i></i><i></i></span></div>
+  </div>
+</article>
+
+<article class="card inv">
+  <div class="top"><span class="no">05</span>
+    <svg class="shape" viewBox="0 0 34 34" aria-hidden="true"><polygon points="17,3 32,31 2,31" fill="#fff"/></svg></div>
+  <h2>CatatanJadiKuis</h2>
+  <div><span class="lbl">Masalah</span><p>Catatan kuliah menumpuk, belajar mepet UTS. Tidak ada waktu merangkum dan membuat soal latihan.</p></div>
+  <div><span class="lbl">Produk</span><p>Unggah slide atau catatan, dapat ringkasan, flashcard dan kuis latihan dengan jadwal ulang.</p></div>
+  <div class="meta">
+    <p class="small"><b>Uang:</b> Rp19rb/bln. Tiket musiman saat UTS dan UAS.</p>
+    <div class="score"><span>Permintaan</span><span class="pips"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span></div>
+    <div class="score"><span>Mudah dibuat</span><span class="pips"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span></div>
+    <div class="score"><span>Potensi uang</span><span class="pips"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></span></div>
+  </div>
+</article>
+
+<article class="card">
+  <div class="top"><span class="no">06</span>
+    <svg class="shape" viewBox="0 0 34 34" aria-hidden="true"><rect x="3" y="3" width="28" height="28" fill="none" stroke="#000" stroke-width="4"/></svg></div>
+  <h2>UangBulanan</h2>
+  <div><span class="lbl">Masalah</span><p>Uang kiriman habis sebelum akhir bulan. Mahasiswa pascasarjana global dilaporkan khawatir uangnya tak cukup untuk kebutuhan dasar.</p></div>
+  <div><span class="lbl">Produk</span><p>Anggaran per minggu untuk anak kos, catat jajan cepat, patungan dan tagih teman.</p></div>
+  <div class="meta">
+    <p class="small"><b>Uang:</b> freemium. Komisi dari kemitraan promo kampus.</p>
+    <div class="score"><span>Permintaan</span><span class="pips"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span></div>
+    <div class="score"><span>Mudah dibuat</span><span class="pips"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span></div>
+    <div class="score"><span>Potensi uang</span><span class="pips"><i class="on"></i><i class="on"></i><i></i><i></i><i></i></span></div>
+  </div>
+</article>
+
+<article class="card">
+  <div class="top"><span class="no">07</span>
+    <svg class="shape" viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="17" r="15" fill="#000"/><circle cx="17" cy="17" r="6" fill="#fff"/></svg></div>
+  <h2>TidurTenang</h2>
+  <div><span class="lbl">Masalah</span><p>Kurang tidur dan stres jadi keluhan kesehatan mental paling sering di mahasiswa Indonesia. Konselor kampus kewalahan.</p></div>
+  <div><span class="lbl">Produk</span><p>Cek harian 1 menit, pola tidur, latihan singkat, dan eskalasi ke konselor kampus saat skor memburuk.</p></div>
+  <div class="meta">
+    <p class="small"><b>Uang:</b> dibayar kampus per mahasiswa per tahun. Perlu hati-hati soal data sensitif.</p>
+    <div class="score"><span>Permintaan</span><span class="pips"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span></div>
+    <div class="score"><span>Mudah dibuat</span><span class="pips"><i class="on"></i><i class="on"></i><i></i><i></i><i></i></span></div>
+    <div class="score"><span>Potensi uang</span><span class="pips"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span></div>
+  </div>
+</article>
+
+<article class="card inv">
+  <div class="top"><span class="no">08</span>
+    <svg class="shape" viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="17" r="15" fill="#fff"/></svg></div>
+  <h2>BeasiswaRadar</h2>
+  <div><span class="lbl">Masalah</span><p>Beasiswa banyak tapi infonya tersebar, syarat berbeda-beda, dan tenggat sering terlewat.</p></div>
+  <div><span class="lbl">Produk</span><p>Pencocokan profil ke beasiswa, checklist berkas per program, pengingat tenggat.</p></div>
+  <div class="meta">
+    <p class="small"><b>Uang:</b> freemium. Penyedia beasiswa bayar untuk listing dan jangkauan.</p>
+    <div class="score"><span>Permintaan</span><span class="pips"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span></div>
+    <div class="score"><span>Mudah dibuat</span><span class="pips"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span></div>
+    <div class="score"><span>Potensi uang</span><span class="pips"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></span></div>
+  </div>
+</article>
+
+<article class="card">
+  <div class="top"><span class="no">09</span>
+    <svg class="shape" viewBox="0 0 34 34" aria-hidden="true"><polygon points="17,3 32,31 2,31" fill="none" stroke="#000" stroke-width="4"/></svg></div>
+  <h2>MagangKit</h2>
+  <div><span class="lbl">Masalah</span><p>Lulusan bingung memulai karier. Melamar magang tanpa CV rapi, tanpa pelacak lamaran, dan tanpa latihan wawancara.</p></div>
+  <div><span class="lbl">Produk</span><p>Pembuat CV lolos ATS, pelacak lamaran, simulasi wawancara dengan umpan balik.</p></div>
+  <div class="meta">
+    <p class="small"><b>Uang:</b> Rp25rb/bln. Perusahaan bayar untuk akses kandidat.</p>
+    <div class="score"><span>Permintaan</span><span class="pips"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span></div>
+    <div class="score"><span>Mudah dibuat</span><span class="pips"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span></div>
+    <div class="score"><span>Potensi uang</span><span class="pips"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></span></div>
+  </div>
+</article>
+
+<article class="card">
+  <div class="top"><span class="no">10</span>
+    <svg class="shape" viewBox="0 0 34 34" aria-hidden="true"><rect x="2" y="2" width="30" height="30" fill="#000"/><circle cx="17" cy="17" r="8" fill="#fff"/></svg></div>
+  <h2>SitasiCepat</h2>
+  <div><span class="lbl">Masalah</span><p>Daftar pustaka memakan waktu dan sering salah format. Dosen menolak karena gaya sitasi tidak konsisten.</p></div>
+  <div><span class="lbl">Produk</span><p>Simpan referensi, format otomatis APA, IEEE dan gaya kampus, cek sitasi yang hilang di naskah.</p></div>
+  <div class="meta">
+    <p class="small"><b>Uang:</b> Rp12rb/bln. Paket perpustakaan kampus.</p>
+    <div class="score"><span>Permintaan</span><span class="pips"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></span></div>
+    <div class="score"><span>Mudah dibuat</span><span class="pips"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span></div>
+    <div class="score"><span>Potensi uang</span><span class="pips"><i class="on"></i><i class="on"></i><i></i><i></i><i></i></span></div>
+  </div>
+</article>
+
+</main>
+
+<footer class="foot">
+  <div class="pick">
+    <h3>Mulai dari mana</h3>
+    <ul>
+      <li><b>OrmawaDesk (02):</b> pembeli jelas, bayar berulang, saingan lokal sedikit.</li>
+      <li><b>CatatanJadiKuis (05):</b> paling cepat jadi, bisa diuji ke teman sekelas dalam 2 minggu.</li>
+      <li><b>DeadlineRadar (04):</b> pintu masuk gratis yang membawa pengguna ke produk lain.</li>
+    </ul>
+  </div>
+  <div>
+    <h3>Cara menjual</h3>
+    <ul class="small">
+      <li>Mahasiswa bayar kecil, churn tinggi. Murah dan musiman.</li>
+      <li>Organisasi dan kampus bayar besar dan stabil, tapi siklus jual lama.</li>
+      <li>Kombinasi: mahasiswa sebagai pintu masuk, kampus sebagai uang.</li>
+    </ul>
+  </div>
+  <div>
+    <h3>Catatan data</h3>
+    <p class="small">Skor, harga dan model uang adalah hipotesis saya, belum diuji ke pengguna. Angka masalah berasal dari survei kecil atau luar negeri, dan data skripsi serta tugas kelompok belum ditemukan. Validasi dulu dengan 20 wawancara.</p>
+    <p class="small">Sumber:
+      <a href="https://www.campussafetymagazine.com/?p=168549">Campus Safety</a>,
+      <a href="https://www.goodnewsfromindonesia.id/kkn-inspiratif/kesehatan/hasil-survei-kurang-tidur-mahasiswa-menjadi-tren-apa-penyebab-dan-dampaknya">GNFI</a>,
+      <a href="https://timelycare.com/wp-content/uploads/2024/02/Student-Success-Survey-2024.pdf">TimelyCare</a>,
+      <a href="https://www.touchnet.com/trends/reports/student-financial-experience-report-2025">TouchNet</a>.</p>
+  </div>
+</footer>
+
+</div>
