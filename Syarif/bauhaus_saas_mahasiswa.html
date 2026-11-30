@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BAUHAUS 10: STUDENT PAIN POINTS TO SAAS OPPORTUNITIES</title>
+  <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
+  <style>
+    @media print {
+      body { background: white !important; color: black !important; padding: 0 !important; }
+      .no-print { display: none !important; }
+      .page-break { page-break-after: always; }
+    }
+    .bauhaus-grid {
+      background-size: 24px 24px;
+      background-image: 
+        linear-gradient(to right, rgba(0, 0, 0, 0.05) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(0, 0, 0, 0.05) 1px, transparent 1px);
+    }
+  </style>
+</head>
+<body class="bg-white text-black font-sans antialiased p-4 sm:p-8 selection:bg-black selection:text-white">
+
+  <!-- TOP BAUHAUS HEADER STRIP -->
+  <div class="border-4 border-black p-4 sm:p-6 mb-6">
+    <div class="flex flex-col md:flex-row justify-between items-start md:items-end gap-4 border-b-2 border-black pb-4">
+      <div>
+        <div class="inline-block bg-black text-white text-xs font-mono font-black uppercase px-2 py-0.5 tracking-widest mb-2">
+          MANIFESTO // 2026 RESEARCH EDITION
+        </div>
+        <h1 class="text-3xl sm:text-5xl font-black uppercase tracking-tighter leading-none">
+          10 STUDENT PAIN POINTS<br class="hidden sm:inline"> &times; SAAS SOLUTIONS
+        </h1>
+      </div>
+      <div class="text-right font-mono text-xs uppercase tracking-wider space-y-0.5">
+        <p class="font-bold">DESIGN: BAUHAUS RADICAL B&amp;W</p>
+        <p>FORM FOLLOWS FUNCTION</p>
+        <p class="border-t border-black pt-1 mt-1">HIGH WTP &bull; COMMERCIAL GRADE</p>
+      </div>
+    </div>
+
+    <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 pt-4 text-xs font-mono uppercase font-bold text-center">
+      <div class="border border-black p-2 bg-neutral-100">10 VALIDATED PROBLEMS</div>
+      <div class="border border-black p-2">CLEAR MONETIZATION</div>
+      <div class="border border-black p-2 bg-neutral-100">DEFENSIBLE MOAT</div>
+      <div class="border border-black p-2">ZERO FLUFF &bull; 100% UTILITY</div>
+    </div>
+  </div>
+
+  <!-- FILTER CONTROLS (NO PRINT) -->
+  <div class="no-print flex flex-wrap items-center gap-2 mb-6 text-xs font-mono uppercase">
+    <span class="font-bold mr-2">FILTER CLUSTER:</span>
+    <button onclick="filterCluster('all')" id="btn-all" class="cluster-btn border-2 border-black bg-black text-white px-3 py-1 font-bold">ALL (10)</button>
+    <button onclick="filterCluster('akademik')" id="btn-akademik" class="cluster-btn border-2 border-black bg-white text-black px-3 py-1 font-bold hover:bg-neutral-200">AKADEMIK (4)</button>
+    <button onclick="filterCluster('operasional')" id="btn-operasional" class="cluster-btn border-2 border-black bg-white text-black px-3 py-1 font-bold hover:bg-neutral-200">ORGANISASI &amp; SOSIAL (3)</button>
+    <button onclick="filterCluster('p2p')" id="btn-p2p" class="cluster-btn border-2 border-black bg-white text-black px-3 py-1 font-bold hover:bg-neutral-200">LIFESTYLE &amp; P2P (3)</button>
+    <button onclick="window.print()" class="ml-auto border-2 border-black bg-white text-black px-3 py-1 font-bold hover:bg-black hover:text-white transition-colors">
+      &#x2399; PRINT / EXPORT PDF
+    </button>
+  </div>
+
+  <!-- THE 10 SAAS CARDS (GRID) -->
+  <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+
+    <!-- 01 -->
+    <div class="card-item border-2 border-black flex flex-col justify-between" data-cluster="akademik">
+      <div class="p-4 sm:p-5">
+        <div class="flex justify-between items-center border-b-2 border-black pb-2 mb-3">
+          <span class="bg-black text-white text-sm font-mono font-black px-2 py-0.5">01 // AKADEMIK</span>
+          <span class="text-xs font-mono font-bold uppercase tracking-wider">WTP: TINGGI &bull; B2C</span>
+        </div>
+        <h2 class="text-xl sm:text-2xl font-black uppercase tracking-tight mb-2">
+          FORMATKELAR (DocuThesis)
+        </h2>
+        <div class="space-y-3 text-xs leading-relaxed">
+          <div class="border-l-2 border-black pl-2">
+            <span class="font-mono font-black uppercase block text-[10px] text-neutral-600">PAIN POINT</span>
+            <p>Penyusunan skripsi memicu frustrasi saat verifikasi format perpustakaan: margin beda tiap bab, penomoran romawi vs arab di Word sering loncat, serta style sitasi (APA/IEEE) yang berantakan.</p>
+          </div>
+          <div class="border-l-2 border-black pl-2">
+            <span class="font-mono font-black uppercase block text-[10px] text-neutral-600">SAAS SOLUTION</span>
+            <p>Google Docs / Word add-on &amp; web-engine yang mengubah naskah mentah menjadi 100% patuh pedoman skripsi fakultas spesifik (per kampus) + citation hygiene guard sekali klik.</p>
+          </div>
+          <div class="border-l-2 border-black pl-2">
+            <span class="font-mono font-black uppercase block text-[10px] text-neutral-600">MODEL BISNIS &amp; HARGA</span>
+            <p class="font-semibold">Pay-per-export (Rp 25.000 / skripsi siap sidang) atau Pass Skripsi 3 Bulan (Rp 69.000 unlimited re-format).</p>
+          </div>
+        </div>
+      </div>
+      <div class="border-t-2 border-black bg-neutral-100 px-4 py-2 text-[11px] font-mono flex justify-between">
+        <span class="font-bold">MOAT:</span> Database template lokal tiap universitas.
+      </div>
+    </div>
+
+    <!-- 02 -->
+    <div class="card-item border-2 border-black flex flex-col justify-between" data-cluster="operasional">
+      <div class="p-4 sm:p-5">
+        <div class="flex justify-between items-center border-b-2 border-black pb-2 mb-3">
+          <span class="bg-black text-white text-sm font-mono font-black px-2 py-0.5">02 // ORGANISASI</span>
+          <span class="text-xs font-mono font-bold uppercase tracking-wider">WTP: TINGGI &bull; B2B KAMPUS</span>
+        </div>
+        <h2 class="text-xl sm:text-2xl font-black uppercase tracking-tight mb-2">
+          PANITIAOS (EventKampus)
+        </h2>
+        <div class="space-y-3 text-xs leading-relaxed">
+          <div class="border-l-2 border-black pl-2">
+            <span class="font-mono font-black uppercase block text-[10px] text-neutral-600">PAIN POINT</span>
+            <p>Setiap event HIMA/BEM pusing mencari kontak sponsorship perusahaan, sistem ticketing berantakan, serta pembuatan Lembar Pertanggungjawaban (LPJ/SPJ) nota keuangan yang rawan revisi rektorat.</p>
+          </div>
+          <div class="border-l-2 border-black pl-2">
+            <span class="font-mono font-black uppercase block text-[10px] text-neutral-600">SAAS SOLUTION</span>
+            <p>Sistem all-in-one kepanitiaan: Pipeline sponsorship terverifikasi + e-ticket QR scanner via WhatsApp + generator LPJ otomatis dengan OCR scan struk pembelanjaan.</p>
+          </div>
+          <div class="border-l-2 border-black pl-2">
+            <span class="font-mono font-black uppercase block text-[10px] text-neutral-600">MODEL BISNIS &amp; HARGA</span>
+            <p class="font-semibold">Fee per event (Rp 150.000 / event) + 2.5% take rate ticketing + subscription database kontak sponsor aktif.</p>
+          </div>
+        </div>
+      </div>
+      <div class="border-t-2 border-black bg-neutral-100 px-4 py-2 text-[11px] font-mono flex justify-between">
+        <span class="font-bold">MOAT:</span> Network sponsorship &amp; template LPJ rektorat.
+      </div>
+    </div>
+
+    <!-- 03 -->
+    <div class="card-item border-2 border-black flex flex-col justify-between" data-cluster="akademik">
+      <div class="p-4 sm:p-5">
+        <div class="flex justify-between items-center border-b-2 border-black pb-2 mb-3">
+          <span class="bg-black text-white text-sm font-mono font-black px-2 py-0.5">03 // AKADEMIK</span>
+          <span class="text-xs font-mono font-bold uppercase tracking-wider">WTP: SEDANG-TINGGI &bull; B2C</span>
+        </div>
+        <h2 class="text-xl sm:text-2xl font-black uppercase tracking-tight mb-2">
+          ADILTEAM (CollabProof)
+        </h2>
+        <div class="space-y-3 text-xs leading-relaxed">
+          <div class="border-l-2 border-black pl-2">
+            <span class="font-mono font-black uppercase block text-[10px] text-neutral-600">PAIN POINT</span>
+            <p>Fenomena 'free rider' (anggota kelompok numpang nama) bikin gesekan pertemanan dan tidak adil saat dosen memberi nilai pukul rata untuk satu kelompok.</p>
+          </div>
+          <div class="border-l-2 border-black pl-2">
+            <span class="font-mono font-black uppercase block text-[10px] text-neutral-600">SAAS SOLUTION</span>
+            <p>Project tracker khusus tugas kuliah dengan milestone per anak, audit commit kontribusi, dan auto-export "Contribution Proof Certificate" untuk dilampirkan ke dosen pengampu.</p>
+          </div>
+          <div class="border-l-2 border-black pl-2">
+            <span class="font-mono font-black uppercase block text-[10px] text-neutral-600">MODEL BISNIS &amp; HARGA</span>
+            <p class="font-semibold">Freemium (maks 3 anggota gratis), Pro Group Pass Rp 12.000/proyek matkul atau Rp 35.000/semester pass.</p>
+          </div>
+        </div>
+      </div>
+      <div class="border-t-2 border-black bg-neutral-100 px-4 py-2 text-[11px] font-mono flex justify-between">
+        <span class="font-bold">MOAT:</span> Laporan audit objektif yang dipercaya dosen.
+      </div>
+    </div>
+
+    <!-- 04 -->
+    <div class="card-item border-2 border-black flex flex-col justify-between" data-cluster="akademik">
+      <div class="p-4 sm:p-5">
+        <div class="flex justify-between items-center border-b-2 border-black pb-2 mb-3">
+          <span class="bg-black text-white text-sm font-mono font-black px-2 py-0.5">04 // AKADEMIK</span>
+          <span class="text-xs font-mono font-bold uppercase tracking-wider">WTP: TINGGI &bull; B2C</span>
+        </div>
+        <h2 class="text-xl sm:text-2xl font-black uppercase tracking-tight mb-2">
+          BIMBINGANLOG (RevisiKu)
+        </h2>
+        <div class="space-y-3 text-xs leading-relaxed">
+          <div class="border-l-2 border-black pl-2">
+            <span class="font-mono font-black uppercase block text-[10px] text-neutral-600">PAIN POINT</span>
+            <p>Mahasiswa panik menghadapi dosen pembimbing: chat WA sering diabaikan karena etika salah, lupa catatan revisi minggu lalu, dan dospem sering inkonsisten dengan arah revisi sebelumnya.</p>
+          </div>
+          <div class="border-l-2 border-black pl-2">
+            <span class="font-mono font-black uppercase block text-[10px] text-neutral-600">SAAS SOLUTION</span>
+            <p>Micro-CRM mahasiswa-dosen: Voice-note-to-bullet-points transcriber hasil bimbingan, generator template chat WA/email beretika tinggi, dan changelog revisi skripsi transparan.</p>
+          </div>
+          <div class="border-l-2 border-black pl-2">
+            <span class="font-mono font-black uppercase block text-[10px] text-neutral-600">MODEL BISNIS &amp; HARGA</span>
+            <p class="font-semibold">Langganan Rp 19.000 / bulan selama fase pengerjaan tugas akhir / tesis.</p>
+          </div>
+        </div>
+      </div>
+      <div class="border-t-2 border-black bg-neutral-100 px-4 py-2 text-[11px] font-mono flex justify-between">
+        <span class="font-bold">MOAT:</span> Formula prompt etika komunikasi dospem &amp; audit log.
+      </div>
+    </div>
+
+    <!-- 05 -->
+    <div class="card-item border-2 border-black flex flex-col justify-between" data-cluster="p2p">
+      <div class="p-4 sm:p-5">
+        <div class="flex justify-between items-center border-b-2 border-black pb-2 mb-3">
+          <span class="bg-black text-white text-sm font-mono font-black px-2 py-0.5">05 // LIFESTYLE</span>
+          <span class="text-xs font-mono font-bold uppercase tracking-wider">WTP: TINGGI &bull; B2C / MARKETPLACE</span>
+        </div>
+        <h2 class="text-xl sm:text-2xl font-black uppercase tracking-tight mb-2">
+          KOSTMATE (RoomieOS)
+        </h2>
+        <div class="space-y-3 text-xs leading-relaxed">
+          <div class="border-l-2 border-black pl-2">
+            <span class="font-mono font-black uppercase block text-[10px] text-neutral-600">PAIN POINT</span>
+            <p>Mencari teman sekamar (roommate) untuk ngontrak/kost bareng sering berakhir drama karena beda kebiasaan (jam tidur, merokok, kebersihan), plus ribut bagi tagihan listrik/wifi.</p>
+          </div>
+          <div class="border-l-2 border-black pl-2">
+            <span class="font-mono font-black uppercase block text-[10px] text-neutral-600">SAAS SOLUTION</span>
+            <p>Platform matching roommate berbasis lifestyle quiz + verifikasi identitas mahasiswa + shared expense ledger terintegrasi reminder tagihan otomatis ke WhatsApp grup.</p>
+          </div>
+          <div class="border-l-2 border-black pl-2">
+            <span class="font-mono font-black uppercase block text-[10px] text-neutral-600">MODEL BISNIS &amp; HARGA</span>
+            <p class="font-semibold">Rp 35.000 one-time matchmaking fee + komisi referral dari pemilik kostan / kontrakan mitra.</p>
+          </div>
+        </div>
+      </div>
+      <div class="border-t-2 border-black bg-neutral-100 px-4 py-2 text-[11px] font-mono flex justify-between">
+        <span class="font-bold">MOAT:</span> Data kompatibilitas gaya hidup &amp; identitas kampus.
+      </div>
+    </div>
+
+    <!-- 06 -->
+    <div class="card-item border-2 border-black flex flex-col justify-between" data-cluster="akademik">
+      <div class="p-4 sm:p-5">
+        <div class="flex justify-between items-center border-b-2 border-black pb-2 mb-3">
+          <span class="bg-black text-white text-sm font-mono font-black px-2 py-0.5">06 // KARIR &amp; MAGANG</span>
+          <span class="text-xs font-mono font-bold uppercase tracking-wider">WTP: SANGAT TINGGI &bull; B2C</span>
+        </div>
+        <h2 class="text-xl sm:text-2xl font-black uppercase tracking-tight mb-2">
+          TASKTORESUME (PortoGrad)
+        </h2>
+        <div class="space-y-3 text-xs leading-relaxed">
+          <div class="border-l-2 border-black pl-2">
+            <span class="font-mono font-black uppercase block text-[10px] text-neutral-600">PAIN POINT</span>
+            <p>Mahasiswa punya segudang tugas kuliah dan projek praktikum, tetapi bingung bagaimana menerjemahkannya menjadi resume standar ATS dan case study portofolio untuk magang/MSIB.</p>
+          </div>
+          <div class="border-l-2 border-black pl-2">
+            <span class="font-mono font-black uppercase block text-[10px] text-neutral-600">SAAS SOLUTION</span>
+            <p>AI parser yang mengekstrak laporan tugas kuliah menjadi STAR-method bullet points untuk CV ATS, serta auto-generate landing page portofolio interaktif siap kirim ke recruiter.</p>
+          </div>
+          <div class="border-l-2 border-black pl-2">
+            <span class="font-mono font-black uppercase block text-[10px] text-neutral-600">MODEL BISNIS &amp; HARGA</span>
+            <p class="font-semibold">Freemium (1 resume ATS gratis), Unlimited Resume + Portfolio Hosting Rp 29.000 / kuartal.</p>
+          </div>
+        </div>
+      </div>
+      <div class="border-t-2 border-black bg-neutral-100 px-4 py-2 text-[11px] font-mono flex justify-between">
+        <span class="font-bold">MOAT:</span> Database kata kunci kompetensi magang &amp; kampus.
+      </div>
+    </div>
+
+    <!-- 07 -->
+    <div class="card-item border-2 border-black flex flex-col justify-between" data-cluster="p2p">
+      <div class="p-4 sm:p-5">
+        <div class="flex justify-between items-center border-b-2 border-black pb-2 mb-3">
+          <span class="bg-black text-white text-sm font-mono font-black px-2 py-0.5">07 // RESOURCE P2P</span>
+          <span class="text-xs font-mono font-bold uppercase tracking-wider">WTP: TINGGI &bull; MARKETPLACE</span>
+        </div>
+        <h2 class="text-xl sm:text-2xl font-black uppercase tracking-tight mb-2">
+          CAMPUSGEAR (SewaAlat)
+        </h2>
+        <div class="space-y-3 text-xs leading-relaxed">
+          <div class="border-l-2 border-black pl-2">
+            <span class="font-mono font-black uppercase block text-[10px] text-neutral-600">PAIN POINT</span>
+            <p>Mahasiswa seni, teknik, kedokteran, atau film butuh alat praktikum mahal (kamera, lensa, osiloskop, stetoskop, manekin) hanya untuk 1 matkul, tapi rental umum mahal &amp; minta jaminan KTP rumit.</p>
+          </div>
+          <div class="border-l-2 border-black pl-2">
+            <span class="font-mono font-black uppercase block text-[10px] text-neutral-600">SAAS SOLUTION</span>
+            <p>Marketplace sewa alat peer-to-peer terverifikasi intra-kampus berjaminan Kartu Tanda Mahasiswa (KTM) aktif dan escrow payment otomatis tanpa deposit tunai yang mencekik.</p>
+          </div>
+          <div class="border-l-2 border-black pl-2">
+            <span class="font-mono font-black uppercase block text-[10px] text-neutral-600">MODEL BISNIS &amp; HARGA</span>
+            <p class="font-semibold">Platform take rate 10% dari setiap transaksi sewa + opsi asuransi micro-damage Rp 5.000.</p>
+          </div>
+        </div>
+      </div>
+      <div class="border-t-2 border-black bg-neutral-100 px-4 py-2 text-[11px] font-mono flex justify-between">
+        <span class="font-bold">MOAT:</span> Jaminan identitas civitas akademika &amp; trust intra-kampus.
+      </div>
+    </div>
+
+    <!-- 08 -->
+    <div class="card-item border-2 border-black flex flex-col justify-between" data-cluster="operasional">
+      <div class="p-4 sm:p-5">
+        <div class="flex justify-between items-center border-b-2 border-black pb-2 mb-3">
+          <span class="bg-black text-white text-sm font-mono font-black px-2 py-0.5">08 // STRATEGI AKADEMIK</span>
+          <span class="text-xs font-mono font-bold uppercase tracking-wider">WTP: SEDANG &bull; MUSIMAN</span>
+        </div>
+        <h2 class="text-xl sm:text-2xl font-black uppercase tracking-tight mb-2">
+          GRADESTRATEGIST (KRSync)
+        </h2>
+        <div class="space-y-3 text-xs leading-relaxed">
+          <div class="border-l-2 border-black pl-2">
+            <span class="font-mono font-black uppercase block text-[10px] text-neutral-600">PAIN POINT</span>
+            <p>Perang KRS membingungkan: mahasiswa salah hitung kombinasi SKS, tidak tahu simulasi nilai minimal agar tetap Cumlaude, atau terjebak kelas dosen dengan reputasi penilaian pelit.</p>
+          </div>
+          <div class="border-l-2 border-black pl-2">
+            <span class="font-mono font-black uppercase block text-[10px] text-neutral-600">SAAS SOLUTION</span>
+            <p>What-if GPA simulator: Upload transkrip akademik, simulasi skenario nilai target, serta rekomendasi kombinasi beban matkul ideal per semester + crowdsourced review dosen.</p>
+          </div>
+          <div class="border-l-2 border-black pl-2">
+            <span class="font-mono font-black uppercase block text-[10px] text-neutral-600">MODEL BISNIS &amp; HARGA</span>
+            <p class="font-semibold">Akses fitur simulasi penuh Rp 15.000 per masa KRS (dibayar 2x setahun saat pendaftaran matkul).</p>
+          </div>
+        </div>
+      </div>
+      <div class="border-t-2 border-black bg-neutral-100 px-4 py-2 text-[11px] font-mono flex justify-between">
+        <span class="font-bold">MOAT:</span> Algoritma kurikulum prodi &amp; rating dosen anonim.
+      </div>
+    </div>
+
+    <!-- 09 -->
+    <div class="card-item border-2 border-black flex flex-col justify-between" data-cluster="p2p">
+      <div class="p-4 sm:p-5">
+        <div class="flex justify-between items-center border-b-2 border-black pb-2 mb-3">
+          <span class="bg-black text-white text-sm font-mono font-black px-2 py-0.5">09 // LOGISTIK MIKRO</span>
+          <span class="text-xs font-mono font-bold uppercase tracking-wider">WTP: FREKUENSI TINGGI &bull; P2P</span>
+        </div>
+        <h2 class="text-xl sm:text-2xl font-black uppercase tracking-tight mb-2">
+          CAMPUSDROP (TitipKantin)
+        </h2>
+        <div class="space-y-3 text-xs leading-relaxed">
+          <div class="border-l-2 border-black pl-2">
+            <span class="font-mono font-black uppercase block text-[10px] text-neutral-600">PAIN POINT</span>
+            <p>Ongkir ojek online mahal untuk jarak dekat antar-fakultas, sedangkan mahasiswa butuh makan siang di kelas atau buru-buru print berkas 10 menit sebelum jam kuliah dimulai.</p>
+          </div>
+          <div class="border-l-2 border-black pl-2">
+            <span class="font-mono font-black uppercase block text-[10px] text-neutral-600">SAAS SOLUTION</span>
+            <p>Platform micro-errand intra-kampus: Mahasiswa yang sedang menuju kantin/fotokopi bisa membuka slot 'jastip searah' ke gedung tujuan dengan ongkos titip flat mikro (Rp 3.000 - Rp 5.000).</p>
+          </div>
+          <div class="border-l-2 border-black pl-2">
+            <span class="font-mono font-black uppercase block text-[10px] text-neutral-600">MODEL BISNIS &amp; HARGA</span>
+            <p class="font-semibold">Take rate Rp 500 per pesanan titip + withdraw fee saldo e-wallet.</p>
+          </div>
+        </div>
+      </div>
+      <div class="border-t-2 border-black bg-neutral-100 px-4 py-2 text-[11px] font-mono flex justify-between">
+        <span class="font-bold">MOAT:</span> Kepadatan mobilitas mahasiswa &amp; zero shipping overhead.
+      </div>
+    </div>
+
+    <!-- 10 -->
+    <div class="card-item border-2 border-black flex flex-col justify-between" data-cluster="operasional">
+      <div class="p-4 sm:p-5">
+        <div class="flex justify-between items-center border-b-2 border-black pb-2 mb-3">
+          <span class="bg-black text-white text-sm font-mono font-black px-2 py-0.5">10 // PEER STUDY</span>
+          <span class="text-xs font-mono font-bold uppercase tracking-wider">WTP: TINGGI &bull; REVENUE SHARE</span>
+        </div>
+        <h2 class="text-xl sm:text-2xl font-black uppercase tracking-tight mb-2">
+          STUDYSWAP (CatatanA+)
+        </h2>
+        <div class="space-y-3 text-xs leading-relaxed">
+          <div class="border-l-2 border-black pl-2">
+            <span class="font-mono font-black uppercase block text-[10px] text-neutral-600">PAIN POINT</span>
+            <p>Slide kuliah dosen seringkali abstrak dan minim penjelasan. Mahasiswa membutuhkan rangkuman catatan ujian dari kakak tingkat peraih nilai A serta sesi bimbingan 1-on-1 kilat jelang UTS/UAS.</p>
+          </div>
+          <div class="border-l-2 border-black pl-2">
+            <span class="font-mono font-black uppercase block text-[10px] text-neutral-600">SAAS SOLUTION</span>
+            <p>Marketplace kurasi rangkuman ujian per matkul per jurusan + platform booking micro-tutoring peer-to-peer dengan jaminan kesesuaian silabus dosen pengampu.</p>
+          </div>
+          <div class="border-l-2 border-black pl-2">
+            <span class="font-mono font-black uppercase block text-[10px] text-neutral-600">MODEL BISNIS &amp; HARGA</span>
+            <p class="font-semibold">Harga catatan Rp 10.000 - Rp 25.000 (platform potong 20%) + sesi les Rp 40.000/jam (potong 15%).</p>
+          </div>
+        </div>
+      </div>
+      <div class="border-t-2 border-black bg-neutral-100 px-4 py-2 text-[11px] font-mono flex justify-between">
+        <span class="font-bold">MOAT:</span> Arsip catatan hiper-lokal sesuai karakter soal dosen.
+      </div>
+    </div>
+
+  </div>
+
+  <!-- BAUHAUS FOOTER METRICS & EXECUTION MATRIX -->
+  <div class="border-4 border-black p-4 sm:p-6 mt-6">
+    <div class="border-b-2 border-black pb-3 mb-4 flex flex-col sm:flex-row justify-between items-start sm:items-center">
+      <h3 class="font-black font-mono uppercase text-sm tracking-wider">STRATEGIC GO-TO-MARKET RECOMMENDATION</h3>
+      <span class="text-xs font-mono font-bold">START FAST &bull; LOW CAC CHANNELS</span>
+    </div>
+
+    <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 text-xs">
+      <div class="border border-black p-3 bg-neutral-50">
+        <span class="font-mono font-black uppercase block mb-1">TIER 1 (LAUNCH FIRST):</span>
+        <p class="font-semibold mb-1">#01 FormatKelar &amp; #04 BimbinganLog</p>
+        <p class="text-neutral-700">Pain point paling emosional (panik skripsi/dosen), WTP instan, tidak butuh efek jaringan (langsung berguna untuk 1 user).</p>
+      </div>
+      <div class="border border-black p-3">
+        <span class="font-mono font-black uppercase block mb-1">TIER 2 (VIRAL LOOP):</span>
+        <p class="font-semibold mb-1">#03 AdilTeam &amp; #02 PanitiaOS</p>
+        <p class="text-neutral-700">Memiliki viral loop alami (1 user mengundang 4-10 teman sekelompok/sepanitia), pertumbuhan pengguna organik nol rupiah.</p>
+      </div>
+      <div class="border border-black p-3 bg-neutral-50">
+        <span class="font-mono font-black uppercase block mb-1">TIER 3 (NETWORK EFFECT):</span>
+        <p class="font-semibold mb-1">#07 CampusGear &amp; #10 StudySwap</p>
+        <p class="text-neutral-700">Marketplace dua sisi yang menciptakan defensibility sangat tinggi sekali terpasang di satu ekosistem kampus.</p>
+      </div>
+    </div>
+
+    <div class="border-t-2 border-black mt-4 pt-3 flex justify-between items-center text-[11px] font-mono">
+      <span>COMPILED FOR STUDENT ENTREPRENEURS &bull; ZERO DEBT BOOTSTRAP MODEL</span>
+      <span class="font-bold">END OF BRIEF</span>
+    </div>
+  </div>
+
+  <script>
+    function filterCluster(cluster) {
+      const items = document.querySelectorAll('.card-item');
+      const buttons = document.querySelectorAll('.cluster-btn');
+      
+      buttons.forEach(btn => {
+        btn.classList.remove('bg-black', 'text-white');
+        btn.classList.add('bg-white', 'text-black');
+      });
+
+      const activeBtn = document.getElementById('btn-' + cluster);
+      if (activeBtn) {
+        activeBtn.classList.remove('bg-white', 'text-black');
+        activeBtn.classList.add('bg-black', 'text-white');
+      }
+
+      items.forEach(item => {
+        if (cluster === 'all' || item.getAttribute('data-cluster') === cluster) {
+          item.style.display = 'flex';
+        } else {
+          item.style.display = 'none';
+        }
+      });
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PPT: 10 IDE SAAS MAHASISWA // BAUHAUS RADICAL B&W</title>
+  <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
+  <style>
+    @media print {
+      body { background: white !important; color: black !important; padding: 0 !important; }
+      .no-print { display: none !important; }
+      .slide-container { display: block !important; page-break-after: always; width: 100% !important; height: 100vh !important; }
+    }
+    .slide-aspect {
+      aspect-ratio: 16 / 9;
+    }
+  </style>
+</head>
+<body class="bg-neutral-900 text-black font-sans antialiased min-h-screen flex flex-col justify-between p-2 sm:p-6 selection:bg-black selection:text-white">
+
+  <!-- TOP BAR / CONTROLS (NO PRINT) -->
+  <header class="no-print max-w-6xl mx-auto w-full flex flex-wrap justify-between items-center gap-3 bg-white border-4 border-black p-3 mb-4 text-xs font-mono uppercase">
+    <div class="flex items-center gap-2">
+      <span class="bg-black text-white px-2 py-0.5 font-bold">PPT DECK</span>
+      <span class="font-bold tracking-wider">10 SAAS MAHASISWA &bull; EXECUTIVE SUMMARY</span>
+    </div>
+    <div class="flex items-center gap-2">
+      <span id="slide-indicator" class="font-bold border border-black px-2 py-0.5">SLIDE 01 / 12</span>
+      <button onclick="prevSlide()" class="border-2 border-black px-3 py-1 font-bold hover:bg-black hover:text-white">&larr; PREV</button>
+      <button onclick="nextSlide()" class="border-2 border-black px-3 py-1 font-bold hover:bg-black hover:text-white">NEXT &rarr;</button>
+      <button onclick="toggleFullscreen()" class="border-2 border-black bg-neutral-100 px-3 py-1 font-bold hover:bg-black hover:text-white">&#x26F6; FULLSCREEN</button>
+      <button onclick="window.print()" class="border-2 border-black bg-black text-white px-3 py-1 font-bold hover:bg-neutral-800">&#x2399; PRINT / PDF</button>
+    </div>
+  </header>
+
+  <!-- PRESENTATION STAGE -->
+  <main class="max-w-6xl mx-auto w-full flex-1 flex items-center justify-center">
+
+    <!-- SLIDE 01: TITLE -->
+    <div class="slide-container slide-aspect w-full bg-white border-4 border-black p-6 sm:p-12 flex flex-col justify-between shadow-2xl" id="slide-1">
+      <div class="border-b-4 border-black pb-4 flex justify-between items-start">
+        <span class="bg-black text-white text-xs font-mono font-black uppercase px-2 py-0.5 tracking-widest">
+          RESEARCH BRIEF // 2026 EDITION
+        </span>
+        <span class="font-mono text-xs uppercase font-bold tracking-widest text-right">
+          BAUHAUS RADICAL B&amp;W<br>FORM FOLLOWS FUNCTION
+        </span>
+      </div>
+      <div class="my-auto space-y-4">
+        <h1 class="text-4xl sm:text-7xl font-black uppercase tracking-tighter leading-none">
+          10 IDE SAAS<br>BERBASIS MASALAH<br>MAHASISWA
+        </h1>
+        <p class="text-sm sm:text-xl font-bold uppercase tracking-tight text-neutral-800 border-l-4 border-black pl-3 max-w-2xl">
+          Riset Permasalahan Nyata, Solusi Produk Fungsional, Validasi Willingness to Pay, dan Parit Bisnis.
+        </p>
+      </div>
+      <div class="border-t-2 border-black pt-3 flex justify-between text-xs font-mono font-bold uppercase">
+        <span>SOLO FOUNDER &bull; ZERO DEBT BOOTSTRAP MODEL</span>
+        <span>SLIDE [ 01 / 12 ]</span>
+      </div>
+    </div>
+
+    <!-- SLIDE 02: #01 FORMATKELAR -->
+    <div class="slide-container slide-aspect w-full bg-white border-4 border-black p-6 sm:p-10 flex flex-col justify-between shadow-2xl hidden" id="slide-2">
+      <div class="border-b-2 border-black pb-3 flex justify-between items-center">
+        <div>
+          <span class="bg-black text-white text-xs font-mono font-black uppercase px-2 py-0.5">01 // AKADEMIK &amp; SKRIPSI</span>
+          <h2 class="text-2xl sm:text-4xl font-black uppercase tracking-tight mt-1">FORMATKELAR (DocuThesis)</h2>
+        </div>
+        <span class="text-xl sm:text-3xl font-mono font-black">02</span>
+      </div>
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 my-auto">
+        <div class="border-2 border-black p-4 flex flex-col justify-between bg-neutral-50">
+          <div class="bg-black text-white text-xs font-mono font-bold px-2 py-0.5 mb-2 inline-block">PAIN POINT UTAMA</div>
+          <p class="text-xs sm:text-sm leading-snug">Format pedoman skripsi tiap kampus spesifik (margin, romawi/arab, APA/IEEE). Sangat rawan ditolak verifikasi perpus &amp; sidang.</p>
+        </div>
+        <div class="border-2 border-black p-4 flex flex-col justify-between">
+          <div class="bg-black text-white text-xs font-mono font-bold px-2 py-0.5 mb-2 inline-block">SOLUSI SAAS</div>
+          <p class="text-xs sm:text-sm leading-snug">Add-on Word/Docs &amp; Web engine yang auto-format dokumen mentah jadi 100% presisi sesuai pedoman fakultas target + citation guard.</p>
+        </div>
+        <div class="border-2 border-black p-4 flex flex-col justify-between bg-neutral-50">
+          <div class="bg-black text-white text-xs font-mono font-bold px-2 py-0.5 mb-2 inline-block">MONETISASI &amp; WTP</div>
+          <p class="text-xs sm:text-sm leading-snug font-semibold">Pay-per-export Rp 25.000 / skripsi siap sidang atau Pass 3 Bulan Rp 69.000. Urgensi deadline tinggi = WTP instan.</p>
+        </div>
+      </div>
+      <div class="border-t-2 border-black pt-2 bg-neutral-100 p-2 text-xs font-mono flex justify-between">
+        <span><strong>MOAT:</strong> Database ratusan template lokal fakultas di Indonesia yang tidak bisa diselesaikan AI global.</span>
+        <span class="font-bold">[ 02 / 12 ]</span>
+      </div>
+    </div>
+
+    <!-- SLIDE 03: #02 PANITIAOS -->
+    <div class="slide-container slide-aspect w-full bg-white border-4 border-black p-6 sm:p-10 flex flex-col justify-between shadow-2xl hidden" id="slide-3">
+      <div class="border-b-2 border-black pb-3 flex justify-between items-center">
+        <div>
+          <span class="bg-black text-white text-xs font-mono font-black uppercase px-2 py-0.5">02 // ORGANISASI &amp; EVENT</span>
+          <h2 class="text-2xl sm:text-4xl font-black uppercase tracking-tight mt-1">PANITIAOS (EventKampus)</h2>
+        </div>
+        <span class="text-xl sm:text-3xl font-mono font-black">03</span>
+      </div>
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 my-auto">
+        <div class="border-2 border-black p-4 flex flex-col justify-between bg-neutral-50">
+          <div class="bg-black text-white text-xs font-mono font-bold px-2 py-0.5 mb-2 inline-block">PAIN POINT UTAMA</div>
+          <p class="text-xs sm:text-sm leading-snug">Panitia BEM/HIMA pusing mencari kontak sponsor aktif, ticketing manual GForm, dan bikin LPJ/SPJ nota kwitansi rawan revisi rektorat.</p>
+        </div>
+        <div class="border-2 border-black p-4 flex flex-col justify-between">
+          <div class="bg-black text-white text-xs font-mono font-bold px-2 py-0.5 mb-2 inline-block">SOLUSI SAAS</div>
+          <p class="text-xs sm:text-sm leading-snug">Workspace terpadu: Database sponsor aktif terverifikasi + e-ticket QR scan via WhatsApp + generator LPJ via OCR scan struk.</p>
+        </div>
+        <div class="border-2 border-black p-4 flex flex-col justify-between bg-neutral-50">
+          <div class="bg-black text-white text-xs font-mono font-bold px-2 py-0.5 mb-2 inline-block">MONETISASI &amp; WTP</div>
+          <p class="text-xs sm:text-sm leading-snug font-semibold">Fee per event Rp 150.000 + 2.5% take rate tiket + langganan DB sponsor. Dibayar menggunakan kas organisasi (B2B kampus).</p>
+        </div>
+      </div>
+      <div class="border-t-2 border-black pt-2 bg-neutral-100 p-2 text-xs font-mono flex justify-between">
+        <span><strong>MOAT:</strong> Network sponsorship aktif &amp; kesesuaian format standar LPJ rektorat.</span>
+        <span class="font-bold">[ 03 / 12 ]</span>
+      </div>
+    </div>
+
+    <!-- SLIDE 04: #03 ADILTEAM -->
+    <div class="slide-container slide-aspect w-full bg-white border-4 border-black p-6 sm:p-10 flex flex-col justify-between shadow-2xl hidden" id="slide-4">
+      <div class="border-b-2 border-black pb-3 flex justify-between items-center">
+        <div>
+          <span class="bg-black text-white text-xs font-mono font-black uppercase px-2 py-0.5">03 // AKADEMIK &amp; KOLABORASI</span>
+          <h2 class="text-2xl sm:text-4xl font-black uppercase tracking-tight mt-1">ADILTEAM (CollabProof)</h2>
+        </div>
+        <span class="text-xl sm:text-3xl font-mono font-black">04</span>
+      </div>
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 my-auto">
+        <div class="border-2 border-black p-4 flex flex-col justify-between bg-neutral-50">
+          <div class="bg-black text-white text-xs font-mono font-bold px-2 py-0.5 mb-2 inline-block">PAIN POINT UTAMA</div>
+          <p class="text-xs sm:text-sm leading-snug">Fenomena free rider (anggota titip nama tanpa kerja nyata) merugikan rekan sekelompok, sementara dosen memberi nilai pukul rata.</p>
+        </div>
+        <div class="border-2 border-black p-4 flex flex-col justify-between">
+          <div class="bg-black text-white text-xs font-mono font-bold px-2 py-0.5 mb-2 inline-block">SOLUSI SAAS</div>
+          <p class="text-xs sm:text-sm leading-snug">Micro-project tracker tugas kuliah: rekam commit/kontribusi aktual tiap anggota &amp; auto-generate Contribution Proof Certificate ke dosen.</p>
+        </div>
+        <div class="border-2 border-black p-4 flex flex-col justify-between bg-neutral-50">
+          <div class="bg-black text-white text-xs font-mono font-bold px-2 py-0.5 mb-2 inline-block">MONETISASI &amp; WTP</div>
+          <p class="text-xs sm:text-sm leading-snug font-semibold">Freemium (&le;3 anggota gratis), Pro Group Pass Rp 12.000/proyek matkul atau Rp 35.000/semester pass. Sangat murah per kepala.</p>
+        </div>
+      </div>
+      <div class="border-t-2 border-black pt-2 bg-neutral-100 p-2 text-xs font-mono flex justify-between">
+        <span><strong>MOAT:</strong> Laporan audit kontribusi objektif yang dipercaya dan diakui dosen pengampu.</span>
+        <span class="font-bold">[ 04 / 12 ]</span>
+      </div>
+    </div>
+
+    <!-- SLIDE 05: #04 BIMBINGANLOG -->
+    <div class="slide-container slide-aspect w-full bg-white border-4 border-black p-6 sm:p-10 flex flex-col justify-between shadow-2xl hidden" id="slide-5">
+      <div class="border-b-2 border-black pb-3 flex justify-between items-center">
+        <div>
+          <span class="bg-black text-white text-xs font-mono font-black uppercase px-2 py-0.5">04 // AKADEMIK &amp; BIMBINGAN</span>
+          <h2 class="text-2xl sm:text-4xl font-black uppercase tracking-tight mt-1">BIMBINGANLOG (RevisiKu)</h2>
+        </div>
+        <span class="text-xl sm:text-3xl font-mono font-black">05</span>
+      </div>
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 my-auto">
+        <div class="border-2 border-black p-4 flex flex-col justify-between bg-neutral-50">
+          <div class="bg-black text-white text-xs font-mono font-bold px-2 py-0.5 mb-2 inline-block">PAIN POINT UTAMA</div>
+          <p class="text-xs sm:text-sm leading-snug">Anxiety chat dospem (takut salah etika), dospem lupa revisi minggu lalu, dan mahasiswa lupa arahan lisan saat bimbingan tatap muka.</p>
+        </div>
+        <div class="border-2 border-black p-4 flex flex-col justify-between">
+          <div class="bg-black text-white text-xs font-mono font-bold px-2 py-0.5 mb-2 inline-block">SOLUSI SAAS</div>
+          <p class="text-xs sm:text-sm leading-snug">Micro-CRM bimbingan: Voice note transcriber ke checklist revisi, generator draf chat WA/email etis, dan change-log revisi bab transparan.</p>
+        </div>
+        <div class="border-2 border-black p-4 flex flex-col justify-between bg-neutral-50">
+          <div class="bg-black text-white text-xs font-mono font-bold px-2 py-0.5 mb-2 inline-block">MONETISASI &amp; WTP</div>
+          <p class="text-xs sm:text-sm leading-snug font-semibold">Langganan Rp 19.000 / bulan selama masa tugas akhir. Meredakan beban mental mahasiswa skripsi secara instan.</p>
+        </div>
+      </div>
+      <div class="border-t-2 border-black pt-2 bg-neutral-100 p-2 text-xs font-mono flex justify-between">
+        <span><strong>MOAT:</strong> Formula prompt etika komunikasi dosen &amp; tracking log bimbingan histori dospem.</span>
+        <span class="font-bold">[ 05 / 12 ]</span>
+      </div>
+    </div>
+
+    <!-- SLIDE 06: #05 KOSTMATE -->
+    <div class="slide-container slide-aspect w-full bg-white border-4 border-black p-6 sm:p-10 flex flex-col justify-between shadow-2xl hidden" id="slide-6">
+      <div class="border-b-2 border-black pb-3 flex justify-between items-center">
+        <div>
+          <span class="bg-black text-white text-xs font-mono font-black uppercase px-2 py-0.5">05 // LIFESTYLE &amp; TEMPAT TINGGAL</span>
+          <h2 class="text-2xl sm:text-4xl font-black uppercase tracking-tight mt-1">KOSTMATE (RoomieOS)</h2>
+        </div>
+        <span class="text-xl sm:text-3xl font-mono font-black">06</span>
+      </div>
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 my-auto">
+        <div class="border-2 border-black p-4 flex flex-col justify-between bg-neutral-50">
+          <div class="bg-black text-white text-xs font-mono font-bold px-2 py-0.5 mb-2 inline-block">PAIN POINT UTAMA</div>
+          <p class="text-xs sm:text-sm leading-snug">Salah pilih teman sekamar/kontrakan berujung konflik kebiasaan (tidur, rokok, kebersihan), plus ribut bagi tagihan listrik &amp; wifi.</p>
+        </div>
+        <div class="border-2 border-black p-4 flex flex-col justify-between">
+          <div class="bg-black text-white text-xs font-mono font-bold px-2 py-0.5 mb-2 inline-block">SOLUSI SAAS</div>
+          <p class="text-xs sm:text-sm leading-snug">Platform matching roommate berbasis kuis gaya hidup + verifikasi KTM + shared expense ledger dengan reminder otomatis ke grup WA.</p>
+        </div>
+        <div class="border-2 border-black p-4 flex flex-col justify-between bg-neutral-50">
+          <div class="bg-black text-white text-xs font-mono font-bold px-2 py-0.5 mb-2 inline-block">MONETISASI &amp; WTP</div>
+          <p class="text-xs sm:text-sm leading-snug font-semibold">Rp 35.000 one-time matchmaking fee + komisi referral listing pemilik kost/kontrakan mitra. Solusi anti-drama anak rantau.</p>
+        </div>
+      </div>
+      <div class="border-t-2 border-black pt-2 bg-neutral-100 p-2 text-xs font-mono flex justify-between">
+        <span><strong>MOAT:</strong> Data kompatibilitas gaya hidup &amp; trust network intra-kampus.</span>
+        <span class="font-bold">[ 06 / 12 ]</span>
+      </div>
+    </div>
+
+    <!-- SLIDE 07: #06 TASKTORESUME -->
+    <div class="slide-container slide-aspect w-full bg-white border-4 border-black p-6 sm:p-10 flex flex-col justify-between shadow-2xl hidden" id="slide-7">
+      <div class="border-b-2 border-black pb-3 flex justify-between items-center">
+        <div>
+          <span class="bg-black text-white text-xs font-mono font-black uppercase px-2 py-0.5">06 // KARIR &amp; MAGANG</span>
+          <h2 class="text-2xl sm:text-4xl font-black uppercase tracking-tight mt-1">TASKTORESUME (PortoGrad)</h2>
+        </div>
+        <span class="text-xl sm:text-3xl font-mono font-black">07</span>
+      </div>
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 my-auto">
+        <div class="border-2 border-black p-4 flex flex-col justify-between bg-neutral-50">
+          <div class="bg-black text-white text-xs font-mono font-bold px-2 py-0.5 mb-2 inline-block">PAIN POINT UTAMA</div>
+          <p class="text-xs sm:text-sm leading-snug">Mahasiswa punya banyak tugas &amp; laporan praktikum tapi CV magang kosong; bingung cara konversi tugas jadi resume standar ATS.</p>
+        </div>
+        <div class="border-2 border-black p-4 flex flex-col justify-between">
+          <div class="bg-black text-white text-xs font-mono font-bold px-2 py-0.5 mb-2 inline-block">SOLUSI SAAS</div>
+          <p class="text-xs sm:text-sm leading-snug">AI parser yang mengubah laporan praktikum/tugas matkul jadi STAR-method bullet points untuk CV ATS + landing page portofolio proyek.</p>
+        </div>
+        <div class="border-2 border-black p-4 flex flex-col justify-between bg-neutral-50">
+          <div class="bg-black text-white text-xs font-mono font-bold px-2 py-0.5 mb-2 inline-block">MONETISASI &amp; WTP</div>
+          <p class="text-xs sm:text-sm leading-snug font-semibold">Freemium (1 resume gratis), Unlimited Export + Web Portfolio Rp 29.000 / kuartal. Kebutuhan mutlak pelamar MSIB.</p>
+        </div>
+      </div>
+      <div class="border-t-2 border-black pt-2 bg-neutral-100 p-2 text-xs font-mono flex justify-between">
+        <span><strong>MOAT:</strong> Database kata kunci kompetensi magang industri &amp; integrasi kurikulum kampus.</span>
+        <span class="font-bold">[ 07 / 12 ]</span>
+      </div>
+    </div>
+
+    <!-- SLIDE 08: #07 CAMPUSGEAR -->
+    <div class="slide-container slide-aspect w-full bg-white border-4 border-black p-6 sm:p-10 flex flex-col justify-between shadow-2xl hidden" id="slide-8">
+      <div class="border-b-2 border-black pb-3 flex justify-between items-center">
+        <div>
+          <span class="bg-black text-white text-xs font-mono font-black uppercase px-2 py-0.5">07 // RESOURCE &amp; SHARING P2P</span>
+          <h2 class="text-2xl sm:text-4xl font-black uppercase tracking-tight mt-1">CAMPUSGEAR (SewaAlat P2P)</h2>
+        </div>
+        <span class="text-xl sm:text-3xl font-mono font-black">08</span>
+      </div>
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 my-auto">
+        <div class="border-2 border-black p-4 flex flex-col justify-between bg-neutral-50">
+          <div class="bg-black text-white text-xs font-mono font-bold px-2 py-0.5 mb-2 inline-block">PAIN POINT UTAMA</div>
+          <p class="text-xs sm:text-sm leading-snug">Mahasiswa DKV/Teknik butuh kamera/alat lab mahal hanya untuk 1 semester. Rental umum mahal &amp; butuh deposit uang jaminan tinggi.</p>
+        </div>
+        <div class="border-2 border-black p-4 flex flex-col justify-between">
+          <div class="bg-black text-white text-xs font-mono font-bold px-2 py-0.5 mb-2 inline-block">SOLUSI SAAS</div>
+          <p class="text-xs sm:text-sm leading-snug">Marketplace sewa alat peer-to-peer terverifikasi intra-kampus berjaminan KTM aktif dan sistem escrow tanpa deposit uang tunai.</p>
+        </div>
+        <div class="border-2 border-black p-4 flex flex-col justify-between bg-neutral-50">
+          <div class="bg-black text-white text-xs font-mono font-bold px-2 py-0.5 mb-2 inline-block">MONETISASI &amp; WTP</div>
+          <p class="text-xs sm:text-sm leading-snug font-semibold">Take-rate 10% per transaksi sewa + asuransi micro-damage Rp 5.000. Pemilik dapat passive income, penyewa hemat 80%.</p>
+        </div>
+      </div>
+      <div class="border-t-2 border-black pt-2 bg-neutral-100 p-2 text-xs font-mono flex justify-between">
+        <span><strong>MOAT:</strong> Jaminan KTM civitas akademika &amp; kedekatan geografis intra-kampus.</span>
+        <span class="font-bold">[ 08 / 12 ]</span>
+      </div>
+    </div>
+
+    <!-- SLIDE 09: #08 GRADESTRATEGIST -->
+    <div class="slide-container slide-aspect w-full bg-white border-4 border-black p-6 sm:p-10 flex flex-col justify-between shadow-2xl hidden" id="slide-9">
+      <div class="border-b-2 border-black pb-3 flex justify-between items-center">
+        <div>
+          <span class="bg-black text-white text-xs font-mono font-black uppercase px-2 py-0.5">08 // STRATEGI AKADEMIK</span>
+          <h2 class="text-2xl sm:text-4xl font-black uppercase tracking-tight mt-1">GRADESTRATEGIST (KRSync)</h2>
+        </div>
+        <span class="text-xl sm:text-3xl font-mono font-black">09</span>
+      </div>
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 my-auto">
+        <div class="border-2 border-black p-4 flex flex-col justify-between bg-neutral-50">
+          <div class="bg-black text-white text-xs font-mono font-bold px-2 py-0.5 mb-2 inline-block">PAIN POINT UTAMA</div>
+          <p class="text-xs sm:text-sm leading-snug">Perang KRS buta: salah ambil kombinasi SKS, tidak tahu simulasi nilai minimal agar tetap Cumlaude, atau dapat dosen pelit nilai.</p>
+        </div>
+        <div class="border-2 border-black p-4 flex flex-col justify-between">
+          <div class="bg-black text-white text-xs font-mono font-bold px-2 py-0.5 mb-2 inline-block">SOLUSI SAAS</div>
+          <p class="text-xs sm:text-sm leading-snug">What-if GPA simulator: Upload transkrip, simulasi skenario nilai target, serta database crowdsourced review karakter dosen pengampu.</p>
+        </div>
+        <div class="border-2 border-black p-4 flex flex-col justify-between bg-neutral-50">
+          <div class="bg-black text-white text-xs font-mono font-bold px-2 py-0.5 mb-2 inline-block">MONETISASI &amp; WTP</div>
+          <p class="text-xs sm:text-sm leading-snug font-semibold">Akses simulasi penuh Rp 15.000 per masa KRS (dibayar 2x setahun saat periode pemilihan matkul semester).</p>
+        </div>
+      </div>
+      <div class="border-t-2 border-black pt-2 bg-neutral-100 p-2 text-xs font-mono flex justify-between">
+        <span><strong>MOAT:</strong> Algoritma kurikulum prodi &amp; database rating dosen lokal kampus.</span>
+        <span class="font-bold">[ 09 / 12 ]</span>
+      </div>
+    </div>
+
+    <!-- SLIDE 10: #09 CAMPUSDROP -->
+    <div class="slide-container slide-aspect w-full bg-white border-4 border-black p-6 sm:p-10 flex flex-col justify-between shadow-2xl hidden" id="slide-10">
+      <div class="border-b-2 border-black pb-3 flex justify-between items-center">
+        <div>
+          <span class="bg-black text-white text-xs font-mono font-black uppercase px-2 py-0.5">09 // LOGISTIK MIKRO INTRA-KAMPUS</span>
+          <h2 class="text-2xl sm:text-4xl font-black uppercase tracking-tight mt-1">CAMPUSDROP (TitipKantin)</h2>
+        </div>
+        <span class="text-xl sm:text-3xl font-mono font-black">10</span>
+      </div>
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 my-auto">
+        <div class="border-2 border-black p-4 flex flex-col justify-between bg-neutral-50">
+          <div class="bg-black text-white text-xs font-mono font-bold px-2 py-0.5 mb-2 inline-block">PAIN POINT UTAMA</div>
+          <p class="text-xs sm:text-sm leading-snug">Ongkir ojol mahal untuk jarak 300m, sementara waktu istirahat mepet dan butuh makan siang atau print berkas tugas kilat.</p>
+        </div>
+        <div class="border-2 border-black p-4 flex flex-col justify-between">
+          <div class="bg-black text-white text-xs font-mono font-bold px-2 py-0.5 mb-2 inline-block">SOLUSI SAAS</div>
+          <p class="text-xs sm:text-sm leading-snug">Platform micro-errand intra-kampus: Mahasiswa yang jalan ke kantin/fotokopi buka slot jastip searah dengan ongkos flat Rp 3k - Rp 5k.</p>
+        </div>
+        <div class="border-2 border-black p-4 flex flex-col justify-between bg-neutral-50">
+          <div class="bg-black text-white text-xs font-mono font-bold px-2 py-0.5 mb-2 inline-block">MONETISASI &amp; WTP</div>
+          <p class="text-xs sm:text-sm leading-snug font-semibold">Take-rate platform Rp 500 per pesanan + withdraw fee saldo e-wallet. Volume transaksi harian tinggi.</p>
+        </div>
+      </div>
+      <div class="border-t-2 border-black pt-2 bg-neutral-100 p-2 text-xs font-mono flex justify-between">
+        <span><strong>MOAT:</strong> Kepadatan rute jalan kaki mahasiswa &amp; zero shipping overhead.</span>
+        <span class="font-bold">[ 10 / 12 ]</span>
+      </div>
+    </div>
+
+    <!-- SLIDE 11: #10 STUDYSWAP -->
+    <div class="slide-container slide-aspect w-full bg-white border-4 border-black p-6 sm:p-10 flex flex-col justify-between shadow-2xl hidden" id="slide-11">
+      <div class="border-b-2 border-black pb-3 flex justify-between items-center">
+        <div>
+          <span class="bg-black text-white text-xs font-mono font-black uppercase px-2 py-0.5">10 // PEER STUDY &amp; TUTORING</span>
+          <h2 class="text-2xl sm:text-4xl font-black uppercase tracking-tight mt-1">STUDYSWAP (CatatanA+)</h2>
+        </div>
+        <span class="text-xl sm:text-3xl font-mono font-black">11</span>
+      </div>
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 my-auto">
+        <div class="border-2 border-black p-4 flex flex-col justify-between bg-neutral-50">
+          <div class="bg-black text-white text-xs font-mono font-bold px-2 py-0.5 mb-2 inline-block">PAIN POINT UTAMA</div>
+          <p class="text-xs sm:text-sm leading-snug">Slide kuliah dosen abstrak dan minim penjelasan; mahasiswa butuh rangkuman peraih nilai A serta bimbingan 1-on-1 jelang UTS/UAS.</p>
+        </div>
+        <div class="border-2 border-black p-4 flex flex-col justify-between">
+          <div class="bg-black text-white text-xs font-mono font-bold px-2 py-0.5 mb-2 inline-block">SOLUSI SAAS</div>
+          <p class="text-xs sm:text-sm leading-snug">Marketplace kurasi rangkuman ujian per matkul per jurusan + booking micro-tutoring peer-to-peer sesuai silabus dosen.</p>
+        </div>
+        <div class="border-2 border-black p-4 flex flex-col justify-between bg-neutral-50">
+          <div class="bg-black text-white text-xs font-mono font-bold px-2 py-0.5 mb-2 inline-block">MONETISASI &amp; WTP</div>
+          <p class="text-xs sm:text-sm leading-snug font-semibold">Catatan Rp 10.000 - Rp 25.000 (cut 20%) + sesi les Rp 40.000/jam (cut 15%). Lonjakan pendapatan di masa ujian.</p>
+        </div>
+      </div>
+      <div class="border-t-2 border-black pt-2 bg-neutral-100 p-2 text-xs font-mono flex justify-between">
+        <span><strong>MOAT:</strong> Materi ujian hiper-lokal yang cocok dengan karakter soal dosen spesifik.</span>
+        <span class="font-bold">[ 11 / 12 ]</span>
+      </div>
+    </div>
+
+    <!-- SLIDE 12: GTM & ROADMAP -->
+    <div class="slide-container slide-aspect w-full bg-white border-4 border-black p-6 sm:p-10 flex flex-col justify-between shadow-2xl hidden" id="slide-12">
+      <div class="border-b-2 border-black pb-3 flex justify-between items-center">
+        <div>
+          <span class="bg-black text-white text-xs font-mono font-black uppercase px-2 py-0.5">11 // STRATEGI EKSEKUSI &amp; GTM</span>
+          <h2 class="text-2xl sm:text-4xl font-black uppercase tracking-tight mt-1">ROADMAP EKSEKUSI &amp; GTM</h2>
+        </div>
+        <span class="text-xl sm:text-3xl font-mono font-black">12</span>
+      </div>
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 my-auto">
+        <div class="border-2 border-black p-4 flex flex-col justify-between bg-neutral-50">
+          <div class="bg-black text-white text-xs font-mono font-bold px-2 py-0.5 mb-2 inline-block">TIER 1 (LAUNCH FIRST)</div>
+          <p class="text-xs sm:text-sm leading-snug"><strong>#01 FormatKelar &amp; #04 BimbinganLog:</strong> WTP instan, tidak ada problem chicken-and-egg, langsung bernilai sejak user pertama. Bangun akhir pekan ini!</p>
+        </div>
+        <div class="border-2 border-black p-4 flex flex-col justify-between">
+          <div class="bg-black text-white text-xs font-mono font-bold px-2 py-0.5 mb-2 inline-block">TIER 2 (VIRAL LOOP)</div>
+          <p class="text-xs sm:text-sm leading-snug"><strong>#03 AdilTeam &amp; #02 PanitiaOS:</strong> Satu user mengundang 3-10 teman sekelompok/seorganisasi secara organik. Pertumbuhan zero CAC channel.</p>
+        </div>
+        <div class="border-2 border-black p-4 flex flex-col justify-between bg-neutral-50">
+          <div class="bg-black text-white text-xs font-mono font-bold px-2 py-0.5 mb-2 inline-block">TIER 3 (MARKETPLACE)</div>
+          <p class="text-xs sm:text-sm leading-snug"><strong>#07 CampusGear &amp; #10 StudySwap:</strong> Parit bisnis terkuat begitu likuiditas 2 sisi terbentuk di 1 kampus awal.</p>
+        </div>
+      </div>
+      <div class="border-t-2 border-black pt-2 bg-neutral-100 p-2 text-xs font-mono flex justify-between">
+        <span><strong>KUNCI MONETISASI:</strong> Wajib QRIS instan, micro-pricing Rp 10k - Rp 35k (seharga es boba), &amp; selesaikan rasa sakit mendesak.</span>
+        <span class="font-bold">[ 12 / 12 ]</span>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- JUMP THUMBNAILS (NO PRINT) -->
+  <footer class="no-print max-w-6xl mx-auto w-full mt-4 flex flex-wrap justify-center gap-1.5 font-mono text-xs">
+    <button onclick="goToSlide(1)" class="thumb-btn border border-black bg-black text-white px-2.5 py-1 font-bold">01</button>
+    <button onclick="goToSlide(2)" class="thumb-btn border border-black bg-white text-black px-2.5 py-1 font-bold hover:bg-neutral-200">02</button>
+    <button onclick="goToSlide(3)" class="thumb-btn border border-black bg-white text-black px-2.5 py-1 font-bold hover:bg-neutral-200">03</button>
+    <button onclick="goToSlide(4)" class="thumb-btn border border-black bg-white text-black px-2.5 py-1 font-bold hover:bg-neutral-200">04</button>
+    <button onclick="goToSlide(5)" class="thumb-btn border border-black bg-white text-black px-2.5 py-1 font-bold hover:bg-neutral-200">05</button>
+    <button onclick="goToSlide(6)" class="thumb-btn border border-black bg-white text-black px-2.5 py-1 font-bold hover:bg-neutral-200">06</button>
+    <button onclick="goToSlide(7)" class="thumb-btn border border-black bg-white text-black px-2.5 py-1 font-bold hover:bg-neutral-200">07</button>
+    <button onclick="goToSlide(8)" class="thumb-btn border border-black bg-white text-black px-2.5 py-1 font-bold hover:bg-neutral-200">08</button>
+    <button onclick="goToSlide(9)" class="thumb-btn border border-black bg-white text-black px-2.5 py-1 font-bold hover:bg-neutral-200">09</button>
+    <button onclick="goToSlide(10)" class="thumb-btn border border-black bg-white text-black px-2.5 py-1 font-bold hover:bg-neutral-200">10</button>
+    <button onclick="goToSlide(11)" class="thumb-btn border border-black bg-white text-black px-2.5 py-1 font-bold hover:bg-neutral-200">11</button>
+    <button onclick="goToSlide(12)" class="thumb-btn border border-black bg-white text-black px-2.5 py-1 font-bold hover:bg-neutral-200">12</button>
+  </footer>
+
+  <script>
+    let currentSlide = 1;
+    const totalSlides = 12;
+
+    function updateView() {
+      for (let i = 1; i <= totalSlides; i++) {
+        const slide = document.getElementById('slide-' + i);
+        if (slide) {
+          if (i === currentSlide) {
+            slide.classList.remove('hidden');
+          } else {
+            slide.classList.add('hidden');
+          }
+        }
+      }
+
+      document.getElementById('slide-indicator').innerText = `SLIDE ${String(currentSlide).padStart(2, '0')} / ${totalSlides}`;
+
+      const buttons = document.querySelectorAll('.thumb-btn');
+      buttons.forEach((btn, idx) => {
+        if (idx + 1 === currentSlide) {
+          btn.classList.remove('bg-white', 'text-black');
+          btn.classList.add('bg-black', 'text-white');
+        } else {
+          btn.classList.remove('bg-black', 'text-white');
+          btn.classList.add('bg-white', 'text-black');
+        }
+      });
+    }
+
+    function nextSlide() {
+      if (currentSlide < totalSlides) {
+        currentSlide++;
+        updateView();
+      }
+    }
+
+    function prevSlide() {
+      if (currentSlide > 1) {
+        currentSlide--;
+        updateView();
+      }
+    }
+
+    function goToSlide(n) {
+      if (n >= 1 && n <= totalSlides) {
+        currentSlide = n;
+        updateView();
+      }
+    }
+
+    function toggleFullscreen() {
+      if (!document.fullscreenElement) {
+        document.documentElement.requestFullscreen().catch(err => alert(err.message));
+      } else {
+        if (document.exitFullscreen) {
+          document.exitFullscreen();
+        }
+      }
+    }
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight' || e.key === 'Space') {
+        nextSlide();
+      } else if (e.key === 'ArrowLeft') {
+        prevSlide();
+      }
+    });
+
+    updateView();
+  </script>
+</body>
+</html>
