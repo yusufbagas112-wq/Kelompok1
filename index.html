@@ -1,0 +1,1619 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>10 SaaS Opportunities for University Students — Bauhaus Executive Report & Deck</title>
+  <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700;800&display=swap');
+
+    :root {
+      --b-black: #111111;
+      --b-white: #FFFFFF;
+      --b-bg: #F4F4F0;
+      --b-red: #D02F20;
+      --b-blue: #1E4D9B;
+      --b-yellow: #EAB308;
+    }
+
+    body {
+      font-family: 'Space Grotesk', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background-color: var(--b-bg);
+      color: var(--b-black);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .b-border {
+      border: 3px solid var(--b-black);
+    }
+    .b-border-2 {
+      border: 2px solid var(--b-black);
+    }
+    .b-shadow {
+      box-shadow: 6px 6px 0px var(--b-black);
+    }
+    .b-shadow-sm {
+      box-shadow: 4px 4px 0px var(--b-black);
+    }
+    .b-shadow-red {
+      box-shadow: 5px 5px 0px var(--b-red);
+    }
+    .b-shadow-blue {
+      box-shadow: 5px 5px 0px var(--b-blue);
+    }
+    .b-shadow-yellow {
+      box-shadow: 5px 5px 0px var(--b-yellow);
+    }
+
+    .bauhaus-triangle {
+      width: 0;
+      height: 0;
+      border-left: 10px solid transparent;
+      border-right: 10px solid transparent;
+      border-bottom: 17px solid var(--b-yellow);
+    }
+
+    .slide {
+      display: none;
+      opacity: 0;
+      transition: opacity 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .slide.active {
+      display: flex;
+      opacity: 1;
+    }
+
+    @media print {
+      header, footer, #viewControls {
+        display: none !important;
+      }
+      #onePageView {
+        display: block !important;
+      }
+      #slideDeckView {
+        display: none !important;
+      }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col justify-between p-3 md:p-6 lg:p-8">
+
+  <!-- TOP GLOBAL CONTROLLER BAR -->
+  <header class="w-full max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between pb-4 border-b-4 border-[#111111] gap-3">
+    <!-- Brand & Bauhaus Geometric Identity -->
+    <div class="flex items-center gap-3">
+      <div class="flex items-center gap-1.5" aria-hidden="true">
+        <span class="inline-block w-4 h-4 rounded-full bg-[#D02F20] b-border-2"></span>
+        <span class="inline-block w-4 h-4 bg-[#1E4D9B] b-border-2"></span>
+        <span class="inline-block bauhaus-triangle"></span>
+      </div>
+      <div class="font-black text-sm md:text-base uppercase tracking-wider">
+        BAUHAUS REPORT <span class="text-[#D02F20]">·</span> 10 STUDENT SAAS
+      </div>
+    </div>
+
+    <!-- Mode Switcher & Slide Controls -->
+    <div class="flex items-center flex-wrap gap-2" id="viewControls">
+      <!-- Toggle Tabs -->
+      <div class="flex b-border bg-white p-0.5">
+        <button id="btnTabOnePage" onclick="switchView('onepage')" class="px-3 py-1 font-black text-xs uppercase bg-[#111111] text-white transition cursor-pointer">
+          📄 One-Page Summary (A–F)
+        </button>
+        <button id="btnTabDeck" onclick="switchView('deck')" class="px-3 py-1 font-black text-xs uppercase text-gray-700 hover:text-black transition cursor-pointer">
+          📑 Slide Deck (16 Slides)
+        </button>
+      </div>
+
+      <!-- Slide Nav Buttons (Visible in Deck Mode) -->
+      <div id="deckNavControls" class="hidden items-center gap-1.5">
+        <span id="slideCounter" class="font-black text-xs tabular-nums px-2.5 py-1 bg-white b-border b-shadow-sm">
+          01 / 16
+        </span>
+        <button id="prevBtn" onclick="prevSlide()" class="px-2.5 py-1 font-black text-xs uppercase bg-white b-border hover:bg-[#1E4D9B] hover:text-white transition active:translate-x-0.5 active:translate-y-0.5 cursor-pointer">
+          &larr; Prev
+        </button>
+        <button id="nextBtn" onclick="nextSlide()" class="px-2.5 py-1 font-black text-xs uppercase bg-[#111111] text-white b-border hover:bg-[#D02F20] transition active:translate-x-0.5 active:translate-y-0.5 cursor-pointer">
+          Next &rarr;
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ========================================================================= -->
+  <!-- VIEW 1: ONE-PAGE EXECUTIVE SUMMARY (STRUCTURE A TO F)                    -->
+  <!-- ========================================================================= -->
+  <main id="onePageView" class="w-full max-w-6xl mx-auto my-6 space-y-8">
+
+    <!-- A. HEADER -->
+    <section class="bg-white b-border b-shadow p-6 md:p-10 space-y-4">
+      <div class="flex flex-wrap items-center gap-2">
+        <span class="px-3 py-1 bg-[#D02F20] text-white font-black text-xs uppercase tracking-widest">
+          SaaS Product Strategy &amp; Opportunity Report
+        </span>
+        <span class="px-2.5 py-1 bg-[#F4F4F0] b-border-2 text-xs font-black uppercase text-gray-800">
+          Target: Pasar Mahasiswa Indonesia
+        </span>
+        <span class="px-2.5 py-1 bg-[#1E4D9B] text-white text-xs font-black uppercase">
+          10,75 Juta Mahasiswa Aktif (PDDikti)
+        </span>
+      </div>
+
+      <div class="space-y-2">
+        <h1 class="text-3xl md:text-5xl lg:text-6xl font-black uppercase tracking-tight leading-none">
+          10 SAAS OPPORTUNITIES<br class="hidden sm:inline"> FOR UNIVERSITY STUDENTS
+        </h1>
+        <p class="text-base md:text-xl font-bold text-gray-700 max-w-4xl leading-relaxed">
+          Turning Student Problems Into Scalable Business Opportunities
+        </p>
+      </div>
+
+      <!-- Quick Metrics Grid -->
+      <div class="pt-4 border-t-4 border-[#111111] grid grid-cols-2 md:grid-cols-4 gap-3 text-xs">
+        <div class="p-3 bg-[#F4F4F0] b-border">
+          <div class="text-2xl font-black text-[#D02F20]">4.303</div>
+          <div class="font-bold uppercase text-gray-600">Perguruan Tinggi Aktif</div>
+        </div>
+        <div class="p-3 bg-[#F4F4F0] b-border">
+          <div class="text-2xl font-black text-[#1E4D9B]">10 Ide</div>
+          <div class="font-bold uppercase text-gray-600">Terpetakan &amp; Tervalidasi</div>
+        </div>
+        <div class="p-3 bg-[#F4F4F0] b-border">
+          <div class="text-2xl font-black text-[#EAB308]">52 / 60</div>
+          <div class="font-bold uppercase text-gray-600">Skor Tertinggi (OrmawaOS)</div>
+        </div>
+        <div class="p-3 bg-[#F4F4F0] b-border">
+          <div class="text-2xl font-black text-[#111111]">3–4 Mgg</div>
+          <div class="font-bold uppercase text-gray-600">Siklus Peluncuran MVP</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- B. PROBLEM & OPPORTUNITY: 10 MODULAR CARDS -->
+    <section class="space-y-4">
+      <div class="flex items-center justify-between border-b-4 border-[#111111] pb-2">
+        <div class="flex items-center gap-2">
+          <span class="w-5 h-5 bg-[#D02F20] inline-block"></span>
+          <h2 class="text-xl md:text-2xl font-black uppercase">B. Problem &amp; Opportunity (10 Ide SaaS)</h2>
+        </div>
+        <span class="text-xs font-bold text-gray-600 uppercase">Modular Grid Layout</span>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+
+        <!-- CARD 01: OrmawaOS -->
+        <article class="bg-white b-border b-shadow-sm p-4 space-y-3 flex flex-col justify-between">
+          <div class="space-y-2">
+            <div class="flex items-center justify-between border-b-2 border-[#111111] pb-1.5">
+              <div class="flex items-center gap-2">
+                <span class="px-2 py-0.5 bg-[#D02F20] text-white font-black text-xs uppercase">RANK #1 · 52/60</span>
+                <h3 class="text-lg font-black uppercase">OrmawaOS</h3>
+              </div>
+              <span class="text-[11px] font-bold uppercase bg-gray-100 px-1.5 py-0.5 b-border-2">Organisasi &amp; Kampus</span>
+            </div>
+            <p class="text-xs text-gray-800">
+              <strong class="uppercase text-[#D02F20] font-black">Permasalahan Utama:</strong> Presensi rapat manual, penagihan uang kas lambat via chat, dan hilangnya seluruh arsip dokumen/LPJ tiap pergantian pengurus tahunan.
+            </p>
+            <p class="text-xs text-gray-800">
+              <strong class="uppercase text-[#1E4D9B] font-black">Solusi SaaS:</strong> All-in-one command center untuk BEM, HIMA, &amp; UKM: presensi QR dinamis, penagihan kas via QRIS otomatis, generator LPJ/RAB, dan brankas serah-terima arsip.
+            </p>
+          </div>
+          <div class="pt-2 border-t border-gray-200 grid grid-cols-2 gap-2 text-[11px]">
+            <div><strong class="text-gray-500 uppercase block">Target Pengguna:</strong> Pengurus BEM, HMJ, UKM, Panitia Event Kampus</div>
+            <div><strong class="text-[#EAB308] uppercase block font-black">Potensi Monetisasi:</strong> Langganan kas Rp149k–Rp299k/semester + fee tiket 1,5%</div>
+          </div>
+        </article>
+
+        <!-- CARD 02: ValidRespon -->
+        <article class="bg-white b-border b-shadow-sm p-4 space-y-3 flex flex-col justify-between">
+          <div class="space-y-2">
+            <div class="flex items-center justify-between border-b-2 border-[#111111] pb-1.5">
+              <div class="flex items-center gap-2">
+                <span class="px-2 py-0.5 bg-[#1E4D9B] text-white font-black text-xs uppercase">RANK #2 · 50/60</span>
+                <h3 class="text-lg font-black uppercase">ValidRespon</h3>
+              </div>
+              <span class="text-[11px] font-bold uppercase bg-gray-100 px-1.5 py-0.5 b-border-2">Akademik / Skripsi</span>
+            </div>
+            <p class="text-xs text-gray-800">
+              <strong class="uppercase text-[#D02F20] font-black">Permasalahan Utama:</strong> 26% mahasiswa kesulitan mengumpulkan data kuesioner skripsi (Populix), dan 33% mengeluhkan jawaban asal-asalan/tidak valid saat sebar link di media sosial.
+            </p>
+            <p class="text-xs text-gray-800">
+              <strong class="uppercase text-[#1E4D9B] font-black">Solusi SaaS:</strong> Peer-to-peer verified respondent exchange: verifikasi email kampus (.ac.id), filter kriteria demografi ketat, dan deteksi otomatis pengisian cepat (speed-run trap).
+            </p>
+          </div>
+          <div class="pt-2 border-t border-gray-200 grid grid-cols-2 gap-2 text-[11px]">
+            <div><strong class="text-gray-500 uppercase block">Target Pengguna:</strong> Mahasiswa semester akhir (S1/D4) yang menyusun skripsi</div>
+            <div><strong class="text-[#EAB308] uppercase block font-black">Potensi Monetisasi:</strong> Barter gratis (karma system) + Beli token instan Rp3k/responden valid</div>
+          </div>
+        </article>
+
+        <!-- CARD 03: KKNKit -->
+        <article class="bg-white b-border b-shadow-sm p-4 space-y-3 flex flex-col justify-between">
+          <div class="space-y-2">
+            <div class="flex items-center justify-between border-b-2 border-[#111111] pb-1.5">
+              <div class="flex items-center gap-2">
+                <span class="px-2 py-0.5 bg-[#EAB308] text-black font-black text-xs uppercase">RANK #3 · 49/60</span>
+                <h3 class="text-lg font-black uppercase">KKNKit</h3>
+              </div>
+              <span class="text-[11px] font-bold uppercase bg-gray-100 px-1.5 py-0.5 b-border-2">Pengabdian Masyarakat</span>
+            </div>
+            <p class="text-xs text-gray-800">
+              <strong class="uppercase text-[#D02F20] font-black">Permasalahan Utama:</strong> 500.000+ mahasiswa wajib KKN tiap tahun. Pencatatan logbook harian, presensi GPS desa, pembagian iuran posko, dan penyusunan laporan 100+ halaman sangat melelahkan.
+            </p>
+            <p class="text-xs text-gray-800">
+              <strong class="uppercase text-[#1E4D9B] font-black">Solusi SaaS:</strong> Posko management system: logbook kolaboratif offline-first, foto presensi ber-geotag, pencatatan kas kelompok, dan ekspor 1-klik laporan akhir sesuai format LPPM.
+            </p>
+          </div>
+          <div class="pt-2 border-t border-gray-200 grid grid-cols-2 gap-2 text-[11px]">
+            <div><strong class="text-gray-500 uppercase block">Target Pengguna:</strong> 10–15 mahasiswa per posko KKN universitas</div>
+            <div><strong class="text-[#EAB308] uppercase block font-black">Potensi Monetisasi:</strong> Bayar sekali per tim/posko Rp99k–Rp199k (sangat murah jika patungan)</div>
+          </div>
+        </article>
+
+        <!-- CARD 04: MagangReady -->
+        <article class="bg-white b-border b-shadow-sm p-4 space-y-3 flex flex-col justify-between">
+          <div class="space-y-2">
+            <div class="flex items-center justify-between border-b-2 border-[#111111] pb-1.5">
+              <div class="flex items-center gap-2">
+                <span class="px-2 py-0.5 bg-gray-900 text-white font-black text-xs uppercase">RANK #4 · 47/60</span>
+                <h3 class="text-lg font-black uppercase">MagangReady</h3>
+              </div>
+              <span class="text-[11px] font-bold uppercase bg-gray-100 px-1.5 py-0.5 b-border-2">Karier &amp; MSIB</span>
+            </div>
+            <p class="text-xs text-gray-800">
+              <strong class="uppercase text-[#D02F20] font-black">Permasalahan Utama:</strong> Puluhan lamaran magang MSIB/mandiri tercecer tanpa tracking, CV sering gugur otomatis karena format tidak ATS-friendly, dan kewajiban logbook konversi SKS.
+            </p>
+            <p class="text-xs text-gray-800">
+              <strong class="uppercase text-[#1E4D9B] font-black">Solusi SaaS:</strong> Pipeline Kanban pelacak lamaran magang, generator CV ATS berbahasa Indonesia, dan pembuat otomatis draf logbook mingguan magang siap tanda tangan DPL.
+            </p>
+          </div>
+          <div class="pt-2 border-t border-gray-200 grid grid-cols-2 gap-2 text-[11px]">
+            <div><strong class="text-gray-500 uppercase block">Target Pengguna:</strong> Mahasiswa semester 5–7 pelamar magang bersertifikat</div>
+            <div><strong class="text-[#EAB308] uppercase block font-black">Potensi Monetisasi:</strong> Freemium + Langganan Pro Rp29.000/bulan (unlimited ATS audit)</div>
+          </div>
+        </article>
+
+        <!-- CARD 05: WirausahaKit -->
+        <article class="bg-white b-border b-shadow-sm p-4 space-y-3 flex flex-col justify-between">
+          <div class="space-y-2">
+            <div class="flex items-center justify-between border-b-2 border-[#111111] pb-1.5">
+              <div class="flex items-center gap-2">
+                <span class="px-2 py-0.5 bg-gray-900 text-white font-black text-xs uppercase">RANK #5 · 46/60</span>
+                <h3 class="text-lg font-black uppercase">WirausahaKit</h3>
+              </div>
+              <span class="text-[11px] font-bold uppercase bg-gray-100 px-1.5 py-0.5 b-border-2">Kewirausahaan Kampus</span>
+            </div>
+            <p class="text-xs text-gray-800">
+              <strong class="uppercase text-[#D02F20] font-black">Permasalahan Utama:</strong> Mahasiswa wirausaha (peserta P2MW, PKM-K, atau bisnis mandiri) mencampur uang pribadi dan usaha, serta bingung membuat laporan keuangan pertanggungjawaban hibah.
+            </p>
+            <p class="text-xs text-gray-800">
+              <strong class="uppercase text-[#1E4D9B] font-black">Solusi SaaS:</strong> Kasir web &amp; pembukuan mikro sederhana: catat penjualan via HP, cetak nota QRIS, dan ekspor instan laporan laba/rugi standar format P2MW Kemdiktisaintek.
+            </p>
+          </div>
+          <div class="pt-2 border-t border-gray-200 grid grid-cols-2 gap-2 text-[11px]">
+            <div><strong class="text-gray-500 uppercase block">Target Pengguna:</strong> Penerima dana P2MW, PMW kampus, dan UMKM mahasiswa</div>
+            <div><strong class="text-[#EAB308] uppercase block font-black">Potensi Monetisasi:</strong> Free basic + Rp25.000/bulan untuk multi-user tim &amp; ekspor laporan</div>
+          </div>
+        </article>
+
+        <!-- CARD 06: ThesisFlow -->
+        <article class="bg-white b-border b-shadow-sm p-4 space-y-3 flex flex-col justify-between">
+          <div class="space-y-2">
+            <div class="flex items-center justify-between border-b-2 border-[#111111] pb-1.5">
+              <div class="flex items-center gap-2">
+                <span class="px-2 py-0.5 bg-gray-900 text-white font-black text-xs uppercase">RANK #6 · 45/60</span>
+                <h3 class="text-lg font-black uppercase">ThesisFlow</h3>
+              </div>
+              <span class="text-[11px] font-bold uppercase bg-gray-100 px-1.5 py-0.5 b-border-2">Bimbingan Skripsi</span>
+            </div>
+            <p class="text-xs text-gray-800">
+              <strong class="uppercase text-[#D02F20] font-black">Permasalahan Utama:</strong> Catatan bimbingan dosen pembimbing sering hilang, revisi berulang-ulang tanpa riwayat jelas, hingga mahasiswa sungkan mem-follow up dosen yang lama membalas.
+            </p>
+            <p class="text-xs text-gray-800">
+              <strong class="uppercase text-[#1E4D9B] font-black">Solusi SaaS:</strong> Logbook bimbingan terstruktur: audio-to-text notulensi arahan dosen, checklist to-do revisi per bab, dan ekspor riwayat bimbingan resmi siap cetak untuk kartu kendali.
+            </p>
+          </div>
+          <div class="pt-2 border-t border-gray-200 grid grid-cols-2 gap-2 text-[11px]">
+            <div><strong class="text-gray-500 uppercase block">Target Pengguna:</strong> Pejuang skripsi tingkat akhir &amp; dosen pembimbing</div>
+            <div><strong class="text-[#EAB308] uppercase block font-black">Potensi Monetisasi:</strong> Rp39.000/semester per mahasiswa atau lisensi departemen/fakultas</div>
+          </div>
+        </article>
+
+        <!-- CARD 07: DeployKampus -->
+        <article class="bg-white b-border b-shadow-sm p-4 space-y-3 flex flex-col justify-between">
+          <div class="space-y-2">
+            <div class="flex items-center justify-between border-b-2 border-[#111111] pb-1.5">
+              <div class="flex items-center gap-2">
+                <span class="px-2 py-0.5 bg-gray-900 text-white font-black text-xs uppercase">RANK #7 · 44/60</span>
+                <h3 class="text-lg font-black uppercase">DeployKampus</h3>
+              </div>
+              <span class="text-[11px] font-bold uppercase bg-gray-100 px-1.5 py-0.5 b-border-2">Teknologi &amp; Coding</span>
+            </div>
+            <p class="text-xs text-gray-800">
+              <strong class="uppercase text-[#D02F20] font-black">Permasalahan Utama:</strong> Mahasiswa IT/Informatika bingung men-deploy tugas kuliah/skripsi karena tidak punya kartu kredit untuk cloud asing (AWS/Heroku) dan takut tagihan tak terduga.
+            </p>
+            <p class="text-xs text-gray-800">
+              <strong class="uppercase text-[#1E4D9B] font-black">Solusi SaaS:</strong> Platform PaaS mikro 1-klik deploy dari GitHub, dibayar menggunakan QRIS / e-wallet lokal, dengan tarif flat tanpa risiko tagihan membengkak.
+            </p>
+          </div>
+          <div class="pt-2 border-t border-gray-200 grid grid-cols-2 gap-2 text-[11px]">
+            <div><strong class="text-gray-500 uppercase block">Target Pengguna:</strong> Mahasiswa Ilmu Komputer, Sistem Informasi, &amp; Coding Bootcamp</div>
+            <div><strong class="text-[#EAB308] uppercase block font-black">Potensi Monetisasi:</strong> Bayar pas demo (Rp5.000/minggu) atau Rp15.000/bulan per container</div>
+          </div>
+        </article>
+
+        <!-- CARD 08: FairGroup -->
+        <article class="bg-white b-border b-shadow-sm p-4 space-y-3 flex flex-col justify-between">
+          <div class="space-y-2">
+            <div class="flex items-center justify-between border-b-2 border-[#111111] pb-1.5">
+              <div class="flex items-center gap-2">
+                <span class="px-2 py-0.5 bg-gray-900 text-white font-black text-xs uppercase">RANK #8 · 41/60</span>
+                <h3 class="text-lg font-black uppercase">FairGroup</h3>
+              </div>
+              <span class="text-[11px] font-bold uppercase bg-gray-100 px-1.5 py-0.5 b-border-2">Produktivitas Tim</span>
+            </div>
+            <p class="text-xs text-gray-800">
+              <strong class="uppercase text-[#D02F20] font-black">Permasalahan Utama:</strong> Masalah "free-rider" (anggota kelompok numpang nama), pembagian tugas tidak seimbang, dan rasa canggung menegur teman sendiri dalam tugas mata kuliah.
+            </p>
+            <p class="text-xs text-gray-800">
+              <strong class="uppercase text-[#1E4D9B] font-black">Solusi SaaS:</strong> Task tracker tugas kelompok dengan log kontribusi transparan, peer review anonim berbasis rubrik, dan bukti kontribusi akhir untuk dilampirkan ke dosen.
+            </p>
+          </div>
+          <div class="pt-2 border-t border-gray-200 grid grid-cols-2 gap-2 text-[11px]">
+            <div><strong class="text-gray-500 uppercase block">Target Pengguna:</strong> Mahasiswa dengan beban tugas kelompok padat di tiap semester</div>
+            <div><strong class="text-[#EAB308] uppercase block font-black">Potensi Monetisasi:</strong> Free tier + Rp15.000/proyek untuk export bukti kontribusi terverifikasi</div>
+          </div>
+        </article>
+
+        <!-- CARD 09: OperKos -->
+        <article class="bg-white b-border b-shadow-sm p-4 space-y-3 flex flex-col justify-between">
+          <div class="space-y-2">
+            <div class="flex items-center justify-between border-b-2 border-[#111111] pb-1.5">
+              <div class="flex items-center gap-2">
+                <span class="px-2 py-0.5 bg-gray-900 text-white font-black text-xs uppercase">RANK #9 · 40/60</span>
+                <h3 class="text-lg font-black uppercase">OperKos</h3>
+              </div>
+              <span class="text-[11px] font-bold uppercase bg-gray-100 px-1.5 py-0.5 b-border-2">Kehidupan Kampus / Kos</span>
+            </div>
+            <p class="text-xs text-gray-800">
+              <strong class="uppercase text-[#D02F20] font-black">Permasalahan Utama:</strong> Mahasiswa yang harus magang di luar kota/lulus lebih cepat rugi jutaan rupiah karena sisa sewa kos tahunan tidak bisa dikembalikan oleh pemilik kos.
+            </p>
+            <p class="text-xs text-gray-800">
+              <strong class="uppercase text-[#1E4D9B] font-black">Solusi SaaS:</strong> Marketplace over-kontrak &amp; oper-sewa kos antar mahasiswa terverifikasi KTM, dilengkapi kalkulator prorata sisa sewa dan draf surat persetujuan pemilik kos.
+            </p>
+          </div>
+          <div class="pt-2 border-t border-gray-200 grid grid-cols-2 gap-2 text-[11px]">
+            <div><strong class="text-gray-500 uppercase block">Target Pengguna:</strong> Mahasiswa magang MSIB, exchange, atau mahasiswa baru cari kamar</div>
+            <div><strong class="text-[#EAB308] uppercase block font-black">Potensi Monetisasi:</strong> Fee posting premium Rp25.000 atau komisi sukses kesepakatan Rp50.000</div>
+          </div>
+        </article>
+
+        <!-- CARD 10: SakuKos -->
+        <article class="bg-white b-border b-shadow-sm p-4 space-y-3 flex flex-col justify-between">
+          <div class="space-y-2">
+            <div class="flex items-center justify-between border-b-2 border-[#111111] pb-1.5">
+              <div class="flex items-center gap-2">
+                <span class="px-2 py-0.5 bg-gray-900 text-white font-black text-xs uppercase">RANK #10 · 35/60</span>
+                <h3 class="text-lg font-black uppercase">SakuKos</h3>
+              </div>
+              <span class="text-[11px] font-bold uppercase bg-gray-100 px-1.5 py-0.5 b-border-2">Keuangan Mahasiswa</span>
+            </div>
+            <p class="text-xs text-gray-800">
+              <strong class="uppercase text-[#D02F20] font-black">Permasalahan Utama:</strong> Patungan token listrik, galon air, WiFi, dan uang makan bersama teman sekamar sering memicu konflik, lupa bayar, atau sungkan menagih.
+            </p>
+            <p class="text-xs text-gray-800">
+              <strong class="uppercase text-[#1E4D9B] font-black">Solusi SaaS:</strong> Split bill otomatis terintegrasi bot WhatsApp dengan pembuatan link QRIS tagihan instan untuk pembagian beban pengeluaran kos bersama.
+            </p>
+          </div>
+          <div class="pt-2 border-t border-gray-200 grid grid-cols-2 gap-2 text-[11px]">
+            <div><strong class="text-gray-500 uppercase block">Target Pengguna:</strong> Mahasiswa yang tinggal bersama teman kos atau kontrakan</div>
+            <div><strong class="text-[#EAB308] uppercase block font-black">Potensi Monetisasi:</strong> Iklan merchant lokal + Fitur otomatis bot WA Rp9.000/bulan</div>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- C. OPPORTUNITY RANKING TABLE -->
+    <section class="bg-white b-border b-shadow p-6 space-y-4">
+      <div class="flex items-center justify-between border-b-4 border-[#111111] pb-2">
+        <div class="flex items-center gap-2">
+          <span class="w-5 h-5 bg-[#1E4D9B] inline-block"></span>
+          <h2 class="text-xl md:text-2xl font-black uppercase">C. Opportunity Ranking (Feasibility Matrix)</h2>
+        </div>
+        <span class="text-xs font-bold text-gray-600 uppercase">Skala Skor: 1–10 (Total Maksimal 60 Poin)</span>
+      </div>
+
+      <div class="overflow-x-auto">
+        <table class="w-full text-left border-collapse text-xs">
+          <thead>
+            <tr class="bg-[#F4F4F0] border-y-2 border-[#111111] uppercase font-black">
+              <th class="p-2.5">Rank</th>
+              <th class="p-2.5">Nama Ide</th>
+              <th class="p-2.5">Domain</th>
+              <th class="p-2 text-center" title="Problem Severity">Severity</th>
+              <th class="p-2 text-center" title="Market Demand">Demand</th>
+              <th class="p-2 text-center" title="Willingness to Pay">WTP</th>
+              <th class="p-2 text-center" title="Competition (10 = Minim Persaingan)">Comp*</th>
+              <th class="p-2 text-center" title="Dev Complexity (10 = Mudah Dibangun)">Dev*</th>
+              <th class="p-2 text-center" title="Revenue Potential">Rev</th>
+              <th class="p-2.5 font-black text-right">Total Skor</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-gray-200">
+            <tr class="bg-red-50/70 font-bold hover:bg-red-100 transition">
+              <td class="p-2.5 text-[#D02F20] font-black">#1</td>
+              <td class="p-2.5 font-black text-black">OrmawaOS</td>
+              <td class="p-2.5 text-gray-600">Organisasi Kampus</td>
+              <td class="p-2 text-center">9</td><td class="p-2 text-center">9</td><td class="p-2 text-center font-black text-[#D02F20]">9</td>
+              <td class="p-2 text-center">8</td><td class="p-2 text-center">8</td><td class="p-2 text-center">9</td>
+              <td class="p-2.5 text-right font-black text-sm text-[#D02F20]">52 / 60</td>
+            </tr>
+            <tr class="bg-blue-50/70 font-bold hover:bg-blue-100 transition">
+              <td class="p-2.5 text-[#1E4D9B] font-black">#2</td>
+              <td class="p-2.5 font-black text-black">ValidRespon</td>
+              <td class="p-2.5 text-gray-600">Akademik Skripsi</td>
+              <td class="p-2 text-center">9</td><td class="p-2 text-center">9</td><td class="p-2 text-center">8</td>
+              <td class="p-2 text-center">7</td><td class="p-2 text-center">9</td><td class="p-2 text-center">8</td>
+              <td class="p-2.5 text-right font-black text-sm text-[#1E4D9B]">50 / 60</td>
+            </tr>
+            <tr class="bg-yellow-50/70 font-bold hover:bg-yellow-100 transition">
+              <td class="p-2.5 text-[#CA8A04] font-black">#3</td>
+              <td class="p-2.5 font-black text-black">KKNKit</td>
+              <td class="p-2.5 text-gray-600">Posko KKN</td>
+              <td class="p-2 text-center">8</td><td class="p-2 text-center">8</td><td class="p-2 text-center">8</td>
+              <td class="p-2 text-center">9</td><td class="p-2 text-center">9</td><td class="p-2 text-center">7</td>
+              <td class="p-2.5 text-right font-black text-sm text-[#CA8A04]">49 / 60</td>
+            </tr>
+            <tr class="hover:bg-gray-50 transition">
+              <td class="p-2.5 font-black text-gray-500">#4</td>
+              <td class="p-2.5 font-bold">MagangReady</td>
+              <td class="p-2.5 text-gray-600">Karier &amp; MSIB</td>
+              <td class="p-2 text-center">8</td><td class="p-2 text-center">9</td><td class="p-2 text-center">8</td>
+              <td class="p-2 text-center">6</td><td class="p-2 text-center">8</td><td class="p-2 text-center">8</td>
+              <td class="p-2.5 text-right font-black">47 / 60</td>
+            </tr>
+            <tr class="hover:bg-gray-50 transition">
+              <td class="p-2.5 font-black text-gray-500">#5</td>
+              <td class="p-2.5 font-bold">WirausahaKit</td>
+              <td class="p-2.5 text-gray-600">Kewirausahaan</td>
+              <td class="p-2 text-center">8</td><td class="p-2 text-center">7</td><td class="p-2 text-center">8</td>
+              <td class="p-2 text-center">8</td><td class="p-2 text-center">8</td><td class="p-2 text-center">7</td>
+              <td class="p-2.5 text-right font-black">46 / 60</td>
+            </tr>
+            <tr class="hover:bg-gray-50 transition">
+              <td class="p-2.5 font-black text-gray-500">#6</td>
+              <td class="p-2.5 font-bold">ThesisFlow</td>
+              <td class="p-2.5 text-gray-600">Bimbingan Skripsi</td>
+              <td class="p-2 text-center">9</td><td class="p-2 text-center">8</td><td class="p-2 text-center">7</td>
+              <td class="p-2 text-center">8</td><td class="p-2 text-center">6</td><td class="p-2 text-center">7</td>
+              <td class="p-2.5 text-right font-black">45 / 60</td>
+            </tr>
+            <tr class="hover:bg-gray-50 transition">
+              <td class="p-2.5 font-black text-gray-500">#7</td>
+              <td class="p-2.5 font-bold">DeployKampus</td>
+              <td class="p-2.5 text-gray-600">Teknologi / IT</td>
+              <td class="p-2 text-center">8</td><td class="p-2 text-center">7</td><td class="p-2 text-center">8</td>
+              <td class="p-2 text-center">7</td><td class="p-2 text-center">5</td><td class="p-2 text-center">8</td>
+              <td class="p-2.5 text-right font-black">44 / 60</td>
+            </tr>
+            <tr class="hover:bg-gray-50 transition">
+              <td class="p-2.5 font-black text-gray-500">#8</td>
+              <td class="p-2.5 font-bold">FairGroup</td>
+              <td class="p-2.5 text-gray-600">Produktivitas Tim</td>
+              <td class="p-2 text-center">7</td><td class="p-2 text-center">8</td><td class="p-2 text-center">5</td>
+              <td class="p-2 text-center">7</td><td class="p-2 text-center">8</td><td class="p-2 text-center">6</td>
+              <td class="p-2.5 text-right font-black">41 / 60</td>
+            </tr>
+            <tr class="hover:bg-gray-50 transition">
+              <td class="p-2.5 font-black text-gray-500">#9</td>
+              <td class="p-2.5 font-bold">OperKos</td>
+              <td class="p-2.5 text-gray-600">Kehidupan Kos</td>
+              <td class="p-2 text-center">8</td><td class="p-2 text-center">7</td><td class="p-2 text-center">7</td>
+              <td class="p-2 text-center">5</td><td class="p-2 text-center">6</td><td class="p-2 text-center">7</td>
+              <td class="p-2.5 text-right font-black">40 / 60</td>
+            </tr>
+            <tr class="hover:bg-gray-50 transition">
+              <td class="p-2.5 font-black text-gray-500">#10</td>
+              <td class="p-2.5 font-bold">SakuKos</td>
+              <td class="p-2.5 text-gray-600">Keuangan Mahasiswa</td>
+              <td class="p-2 text-center">7</td><td class="p-2 text-center">8</td><td class="p-2 text-center">4</td>
+              <td class="p-2 text-center">3</td><td class="p-2 text-center">8</td><td class="p-2 text-center">5</td>
+              <td class="p-2.5 text-right font-black">35 / 60</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="text-[11px] text-gray-500 font-bold border-t border-gray-200 pt-2 flex flex-wrap justify-between gap-2">
+        <span>*Catatan Metodologi: Skor Comp (10 = persaingan sangat longgar / blue ocean), Dev (10 = MVP sangat mudah dibangun tim kecil 1–3 orang).</span>
+        <span>Maksimal: 60 Poin</span>
+      </div>
+    </section>
+
+    <!-- D. TOP 3 RECOMMENDATIONS -->
+    <section class="space-y-4">
+      <div class="flex items-center justify-between border-b-4 border-[#111111] pb-2">
+        <div class="flex items-center gap-2">
+          <span class="w-5 h-5 bg-[#EAB308] inline-block"></span>
+          <h2 class="text-xl md:text-2xl font-black uppercase">D. Top 3 Recommendations</h2>
+        </div>
+        <span class="text-xs font-bold text-gray-600 uppercase">Prioritas Peluang Utama</span>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+        
+        <!-- Top 1 Card -->
+        <div class="bg-white b-border b-shadow-red p-5 space-y-3 flex flex-col justify-between">
+          <div class="space-y-2">
+            <div class="flex items-center justify-between border-b-2 border-[#111111] pb-1.5">
+              <span class="px-2 py-0.5 bg-[#D02F20] text-white font-black text-xs uppercase">PRIORITAS #1</span>
+              <span class="font-black text-sm">Skor: 52/60</span>
+            </div>
+            <h3 class="text-xl font-black uppercase">OrmawaOS</h3>
+            <p class="text-xs text-gray-700 leading-relaxed">
+              <strong>Unique Value Proposition:</strong> Solusi tata kelola ormawa terlengkap yang memangkas waktu LPJ dari 2 minggu menjadi 1 hari dan menagih kas via QRIS otomatis.
+            </p>
+            <div class="text-xs text-gray-800 space-y-1 bg-[#F4F4F0] p-2.5 b-border-2">
+              <div><strong>Mengapa Unggul:</strong> Sumber dana berasal dari <em>kas organisasi</em> resmi (bukan kantong pribadi mahasiswa), membuat willingness to pay sangat tinggi.</div>
+            </div>
+          </div>
+          <div class="text-[11px] font-mono text-gray-600 pt-2 border-t border-gray-200">
+            MVP: Presensi QR + Link QRIS Kas<br>
+            Timeline: 3 Minggu Pengerjaan
+          </div>
+        </div>
+
+        <!-- Top 2 Card -->
+        <div class="bg-white b-border b-shadow-blue p-5 space-y-3 flex flex-col justify-between">
+          <div class="space-y-2">
+            <div class="flex items-center justify-between border-b-2 border-[#111111] pb-1.5">
+              <span class="px-2 py-0.5 bg-[#1E4D9B] text-white font-black text-xs uppercase">PRIORITAS #2</span>
+              <span class="font-black text-sm">Skor: 50/60</span>
+            </div>
+            <h3 class="text-xl font-black uppercase">ValidRespon</h3>
+            <p class="text-xs text-gray-700 leading-relaxed">
+              <strong>Unique Value Proposition:</strong> Jaminan responden skripsi 100% valid, terverifikasi email kampus .ac.id, dan selesai dalam 48 jam tanpa ngemis di media sosial.
+            </p>
+            <div class="text-xs text-gray-800 space-y-1 bg-[#F4F4F0] p-2.5 b-border-2">
+              <div><strong>Mengapa Unggul:</strong> Memiliki <em>viral loop / network effect</em> alami; setiap mahasiswa yang ingin responden harus mengisi kuesioner mahasiswa lain.</div>
+            </div>
+          </div>
+          <div class="text-[11px] font-mono text-gray-600 pt-2 border-t border-gray-200">
+            MVP: Sistem Barter Karma + Form Embed<br>
+            Timeline: 3–4 Minggu Pengerjaan
+          </div>
+        </div>
+
+        <!-- Top 3 Card -->
+        <div class="bg-white b-border b-shadow-yellow p-5 space-y-3 flex flex-col justify-between">
+          <div class="space-y-2">
+            <div class="flex items-center justify-between border-b-2 border-[#111111] pb-1.5">
+              <span class="px-2 py-0.5 bg-[#EAB308] text-black font-black text-xs uppercase">PRIORITAS #3</span>
+              <span class="font-black text-sm">Skor: 49/60</span>
+            </div>
+            <h3 class="text-xl font-black uppercase">KKNKit</h3>
+            <p class="text-xs text-gray-700 leading-relaxed">
+              <strong>Unique Value Proposition:</strong> Platform posko KKN terintegrasi yang menyatukan logbook offline, bukti presensi GPS, dan menghasilkan laporan akhir 1-klik.
+            </p>
+            <div class="text-xs text-gray-800 space-y-1 bg-[#F4F4F0] p-2.5 b-border-2">
+              <div><strong>Mengapa Unggul:</strong> KKN adalah program wajib jutaan mahasiswa. Biaya Rp99.000–Rp199.000 per tim sangat murah jika ditanggung patungan 10–15 orang posko.</div>
+            </div>
+          </div>
+          <div class="text-[11px] font-mono text-gray-600 pt-2 border-t border-gray-200">
+            MVP: Logbook Offline + Ekspor PDF LPJ<br>
+            Timeline: 4 Minggu Pengerjaan
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- E. BEST OPPORTUNITY -->
+    <section class="bg-white b-border b-shadow p-6 md:p-8 space-y-4">
+      <div class="flex items-center justify-between border-b-4 border-[#111111] pb-2">
+        <div class="flex items-center gap-2">
+          <span class="w-5 h-5 bg-[#D02F20] inline-block"></span>
+          <h2 class="text-xl md:text-2xl font-black uppercase">E. Best Opportunity: OrmawaOS</h2>
+        </div>
+        <span class="px-3 py-1 bg-[#D02F20] text-white text-xs font-black uppercase">Rekomendasi Mutlak MVP</span>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-6 items-stretch">
+        <div class="md:col-span-5 bg-[#D02F20] text-white p-6 flex flex-col justify-between b-border">
+          <div class="space-y-3">
+            <span class="text-xs font-black uppercase tracking-widest bg-white text-black px-2 py-1 inline-block">
+              Pilihan Utama Strategis
+            </span>
+            <h3 class="text-3xl md:text-4xl font-black uppercase tracking-tight leading-none">
+              ORMAWA OS
+            </h3>
+            <p class="text-xs md:text-sm font-medium opacity-95 leading-relaxed">
+              Operating System Tata Kelola Organisasi &amp; Acara Kampus: Mengubah Uang Kas &amp; Tiket Menjadi Arus Kas SaaS yang Dapat Diprediksi.
+            </p>
+          </div>
+          <div class="pt-4 border-t border-white/30 text-xs font-mono font-bold space-y-1">
+            <div>Target MVP: 3–4 Minggu</div>
+            <div>Modal Awal: &lt; Rp 500.000 (Domain + Vercel/Supabase Free Tier)</div>
+            <div>Tim: 1–3 Orang (1 Frontend, 1 Backend, 1 Hustler/Sales)</div>
+          </div>
+        </div>
+
+        <div class="md:col-span-7 flex flex-col justify-between space-y-4">
+          <div class="p-4 bg-[#F4F4F0] b-border space-y-2">
+            <h4 class="text-sm font-black uppercase text-[#111111]">Mengapa OrmawaOS Paling Layak Dibangun Pertama Kali?</h4>
+            <ul class="list-disc list-inside text-xs text-gray-700 space-y-1">
+              <li><strong>Ada Anggaran Jelas:</strong> Pembayaran langganan diambil dari alokasi kas kepengurusan atau biaya tiket acara, sehingga tidak memberatkan kantong pribadi.</li>
+              <li><strong>Distribusi Kampus Cepat:</strong> Menutup kontrak dengan 1 BEM Fakultas langsung membuka akses ke puluhan HMJ dan UKM di bawahnya secara berantai.</li>
+              <li><strong>Retensi Sangat Kuat:</strong> Sekali data anggota, kas, dan arsip LPJ tersimpan di OrmawaOS, kepengurusan tahun depan wajib melanjutkan langganan agar arsip tidak hilang.</li>
+            </ul>
+          </div>
+
+          <div class="p-4 bg-[#F4F4F0] b-border space-y-2">
+            <h4 class="text-sm font-black uppercase text-[#111111]">Action Plan 14 Hari Peluncuran:</h4>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs text-gray-700">
+              <div class="p-2 bg-white b-border-2">
+                <strong>Hari 1–4:</strong> Wawancara 5 bendahara UKM kampus sendiri &amp; petakan format LPJ standar.
+              </div>
+              <div class="p-2 bg-white b-border-2">
+                <strong>Hari 5–9:</strong> Coding MVP fitur QR Presensi &amp; Payment Link QRIS kas.
+              </div>
+              <div class="p-2 bg-white b-border-2">
+                <strong>Hari 10–12:</strong> Pilot testing di 2 acara kepanitiaan ormawa kampus secara gratis.
+              </div>
+              <div class="p-2 bg-white b-border-2">
+                <strong>Hari 13–14:</strong> Konversi pilot project menjadi langganan semesteran berbayar pertama.
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- F. SOURCES & REFERENCES -->
+    <section class="bg-white b-border b-shadow p-6 space-y-4">
+      <div class="flex items-center justify-between border-b-4 border-[#111111] pb-2">
+        <div class="flex items-center gap-2">
+          <span class="w-5 h-5 bg-[#111111] inline-block"></span>
+          <h2 class="text-xl md:text-2xl font-black uppercase">F. Sources &amp; References</h2>
+        </div>
+        <span class="text-xs font-bold text-gray-600 uppercase">Riset Terverifikasi</span>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
+        <div class="p-3.5 bg-[#F4F4F0] b-border space-y-1">
+          <div class="flex items-center justify-between">
+            <strong class="text-black uppercase font-black">1. PDDikti — Kemdiktisaintek RI (2024)</strong>
+            <a href="https://pddikti.kemdiktisaintek.go.id" target="_blank" rel="noopener" class="text-[#D02F20] font-black underline hover:text-black">Kunjungi Link &rarr;</a>
+          </div>
+          <p class="text-gray-700">Statistik Pendidikan Tinggi: 10.754.154 mahasiswa aktif tersebar di 4.303 perguruan tinggi di seluruh Indonesia.</p>
+        </div>
+
+        <div class="p-3.5 bg-[#F4F4F0] b-border space-y-1">
+          <div class="flex items-center justify-between">
+            <strong class="text-black uppercase font-black">2. Populix (PopPoll) &amp; Jakpat Report</strong>
+            <a href="https://populix.co" target="_blank" rel="noopener" class="text-[#1E4D9B] font-black underline hover:text-black">Kunjungi Link &rarr;</a>
+          </div>
+          <p class="text-gray-700">Survei Kendala Skripsi &amp; Riset Mahasiswa: 26% mahasiswa terhambat pencarian sampel responden, dan 33% mengeluhkan responden fiktif/tidak valid.</p>
+        </div>
+
+        <div class="p-3.5 bg-[#F4F4F0] b-border space-y-1">
+          <div class="flex items-center justify-between">
+            <strong class="text-black uppercase font-black">3. GoodStats &amp; BPS RI Survey Finansial</strong>
+            <a href="https://goodstats.id" target="_blank" rel="noopener" class="text-[#CA8A04] font-black underline hover:text-black">Kunjungi Link &rarr;</a>
+          </div>
+          <p class="text-gray-700">Riset Gaya Hidup Mahasiswa: Mayoritas mahasiswa menghabiskan Rp500.000–Rp1.500.000/bulan di luar biaya kos, dengan adopsi QRIS mencapai &gt;85% di lingkungan kampus.</p>
+        </div>
+
+        <div class="p-3.5 bg-[#F4F4F0] b-border space-y-1">
+          <div class="flex items-center justify-between">
+            <strong class="text-black uppercase font-black">4. Evaluasi Program Wirausaha Mahasiswa (P2MW)</strong>
+            <a href="https://kesejahteraan.kemdikbud.go.id/p2mw" target="_blank" rel="noopener" class="text-black font-black underline hover:text-[#D02F20]">Kunjungi Link &rarr;</a>
+          </div>
+          <p class="text-gray-700">Laporan Akuntabilitas Hibah: Titik kegagalan utama wirausaha mahasiswa adalah pencatatan keuangan manual dan kelalaian penyusunan laporan kemajuan berkala.</p>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ========================================================================= -->
+  <!-- VIEW 2: INTERACTIVE SLIDE DECK (16 SLIDES)                                -->
+  <!-- ========================================================================= -->
+  <main id="slideDeckView" class="hidden w-full max-w-6xl mx-auto my-auto py-6">
+
+    <!-- SLIDE 1: TITLE / COVER -->
+    <section class="slide active flex-col justify-center bg-white b-border b-shadow p-8 md:p-14 space-y-6">
+      <div class="flex flex-wrap items-center gap-2">
+        <span class="px-3 py-1 bg-[#D02F20] text-white font-black text-xs uppercase tracking-widest">
+          SaaS Product Strategy &amp; Opportunity Report
+        </span>
+        <span class="text-xs font-bold text-gray-500 uppercase tracking-widest">
+          Pasar Kampus Indonesia
+        </span>
+      </div>
+      <h1 class="text-3xl md:text-6xl font-black uppercase tracking-tight leading-none">
+        10 SAAS OPPORTUNITIES<br>
+        FOR UNIVERSITY STUDENTS
+      </h1>
+      <p class="text-base md:text-xl font-bold text-gray-700 max-w-3xl leading-relaxed">
+        Turning Real Student Pain Points Into Scalable, Revenue-Generating Micro-SaaS Businesses.
+      </p>
+
+      <div class="pt-6 border-t-4 border-[#111111] grid grid-cols-2 md:grid-cols-4 gap-4">
+        <div class="p-3 bg-[#F4F4F0] b-border">
+          <div class="text-2xl font-black text-[#D02F20]">10,75 Juta</div>
+          <div class="text-xs font-bold uppercase text-gray-600">Mahasiswa Aktif (PDDikti)</div>
+        </div>
+        <div class="p-3 bg-[#F4F4F0] b-border">
+          <div class="text-2xl font-black text-[#1E4D9B]">4.303</div>
+          <div class="text-xs font-bold uppercase text-gray-600">Perguruan Tinggi di RI</div>
+        </div>
+        <div class="p-3 bg-[#F4F4F0] b-border">
+          <div class="text-2xl font-black text-[#EAB308]">10 Ide</div>
+          <div class="text-xs font-bold uppercase text-gray-600">Riset Masalah Nyata</div>
+        </div>
+        <div class="p-3 bg-[#F4F4F0] b-border">
+          <div class="text-2xl font-black text-[#111111]">1 Rekomendasi</div>
+          <div class="text-xs font-bold uppercase text-gray-600">MVP Paling Layak</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 2: EXECUTIVE SUMMARY & THESIS -->
+    <section class="slide flex-col justify-between bg-white b-border b-shadow p-8 md:p-12 space-y-6">
+      <div>
+        <div class="flex items-center justify-between border-b-4 border-[#111111] pb-3">
+          <div class="flex items-center gap-3">
+            <span class="w-6 h-6 bg-[#D02F20]"></span>
+            <h2 class="text-2xl md:text-4xl font-black uppercase">Tesis &amp; Metodologi Riset</h2>
+          </div>
+          <span class="text-xs font-black uppercase text-gray-500">Framework Validasi</span>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mt-6">
+          <div class="p-5 bg-[#F4F4F0] b-border space-y-2">
+            <div class="font-black text-sm uppercase text-[#D02F20]">01 · B2Student vs B2Org</div>
+            <p class="text-xs text-gray-700 leading-relaxed">
+              Mahasiswa memiliki daya beli rendah jika membayar dari uang saku pribadi. Namun, peluang emas ada saat solusi SaaS dibayar menggunakan <strong>anggaran resmi organisasi kampus</strong> (B2Org) atau <strong>patungan kelompok</strong> (KKN/proyek).
+            </p>
+          </div>
+          <div class="p-5 bg-[#F4F4F0] b-border space-y-2">
+            <div class="font-black text-sm uppercase text-[#1E4D9B]">02 · Kebutuhan Mendesak</div>
+            <p class="text-xs text-gray-700 leading-relaxed">
+              Fokus pada masalah dengan konsekuensi fatal: kelulusan skripsi terlambat, LPJ event kampus ditolak pihak rektorat, atau dana hibah wirausaha dibekukan karena pembukuan kacau.
+            </p>
+          </div>
+          <div class="p-5 bg-[#F4F4F0] b-border space-y-2">
+            <div class="font-black text-sm uppercase text-[#EAB308]">03 · Distribusi Ground-Game</div>
+            <p class="text-xs text-gray-700 leading-relaxed">
+              MVP SaaS mahasiswa harus dapat divalidasi dan mendapatkan 10 klien pertama langsung dari dalam kampus sendiri dalam 14 hari tanpa anggaran iklan berbayar (Zero CAC).
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <div class="p-4 bg-[#111111] text-white flex items-center justify-between text-xs font-bold uppercase">
+        <span>Tekan tombol Next atau tombol panah keyboard (&rarr;) untuk melihat 10 ide</span>
+        <span>Slide 02 / 16</span>
+      </div>
+    </section>
+
+    <!-- SLIDE 3: IDE 01 - ORMAWAOS (RANK 1) -->
+    <section class="slide flex-col justify-between bg-white b-border b-shadow p-8 md:p-12 space-y-6">
+      <div>
+        <div class="flex items-center justify-between border-b-4 border-[#111111] pb-3">
+          <div class="flex items-center gap-3">
+            <span class="px-3 py-1 bg-[#D02F20] text-white font-black text-sm uppercase">IDE #01 · RANK 1 (52/60)</span>
+            <h2 class="text-2xl md:text-4xl font-black uppercase">OrmawaOS</h2>
+          </div>
+          <span class="text-xs font-bold uppercase bg-[#F4F4F0] px-2 py-1 b-border">Domain: Organisasi &amp; Kampus</span>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mt-6 text-xs">
+          <div class="space-y-4">
+            <div class="p-4 bg-[#F4F4F0] b-border">
+              <strong class="uppercase text-[#D02F20] block mb-1 font-black">Masalah Spesifik:</strong>
+              BEM, HMJ, UKM, dan kepanitiaan kesulitan presensi rapat, menagih kas/tiket iuran secara manual, serta kehilangan arsip LPJ setiap pergantian pengurus.
+            </div>
+            <div class="p-4 bg-[#F4F4F0] b-border">
+              <strong class="uppercase text-[#1E4D9B] block mb-1 font-black">Solusi SaaS &amp; Target:</strong>
+              Operating System all-in-one untuk Ormawa: presensi QR dinamis, tagihan kas/tiket terintegrasi QRIS, pembuat draf LPJ, dan brankas arsip digital.
+            </div>
+          </div>
+
+          <div class="space-y-4">
+            <div class="p-4 bg-[#F4F4F0] b-border">
+              <strong class="uppercase text-[#111111] block mb-1 font-black">Fitur Inti (MVP):</strong>
+              <ul class="list-disc list-inside space-y-1 text-gray-700">
+                <li>Presensi rapat instan via scan QR Code</li>
+                <li>Link tagihan kas &amp; iuran anggota otomatis via QRIS</li>
+                <li>Generator dokumen RAB &amp; LPJ standar kampus</li>
+                <li>Brankas arsip pengurus siap serah-terima kepengurusan</li>
+              </ul>
+            </div>
+            <div class="p-4 bg-[#F4F4F0] b-border">
+              <strong class="uppercase text-[#EAB308] block mb-1 font-black">Model Monetisasi:</strong>
+              B2Org: Langganan kas organisasi Rp149rb–Rp299rb/semester + fee transaksi 1,5% tiket/iuran.
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="text-xs font-bold text-gray-500 uppercase flex justify-between pt-2 border-t border-gray-300">
+        <span>Kompetitor: Notion, Google Workspace, Loket (tidak terintegrasi)</span>
+        <span>Keunggulan: Khusus birokrasi &amp; keuangan Ormawa Indonesia</span>
+      </div>
+    </section>
+
+    <!-- SLIDE 4: IDE 02 - VALIDRESPON (RANK 2) -->
+    <section class="slide flex-col justify-between bg-white b-border b-shadow p-8 md:p-12 space-y-6">
+      <div>
+        <div class="flex items-center justify-between border-b-4 border-[#111111] pb-3">
+          <div class="flex items-center gap-3">
+            <span class="px-3 py-1 bg-[#1E4D9B] text-white font-black text-sm uppercase">IDE #02 · RANK 2 (50/60)</span>
+            <h2 class="text-2xl md:text-4xl font-black uppercase">ValidRespon</h2>
+          </div>
+          <span class="text-xs font-bold uppercase bg-[#F4F4F0] px-2 py-1 b-border">Domain: Akademik (Skripsi)</span>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mt-6 text-xs">
+          <div class="space-y-4">
+            <div class="p-4 bg-[#F4F4F0] b-border">
+              <strong class="uppercase text-[#D02F20] block mb-1 font-black">Masalah Spesifik:</strong>
+              Survei Populix mencatat 26% mahasiswa kesulitan mengumpulkan data skripsi dan 33% mengeluh responden tidak sesuai kriteria/asal-asalan.
+            </div>
+            <div class="p-4 bg-[#F4F4F0] b-border">
+              <strong class="uppercase text-[#1E4D9B] block mb-1 font-black">Solusi SaaS &amp; Target:</strong>
+              Marketplace barter responden khusus mahasiswa dengan verifikasi email .ac.id, skrining demografi presisi, dan deteksi isian terlalu cepat.
+            </div>
+          </div>
+
+          <div class="space-y-4">
+            <div class="p-4 bg-[#F4F4F0] b-border">
+              <strong class="uppercase text-[#111111] block mb-1 font-black">Fitur Inti (MVP):</strong>
+              <ul class="list-disc list-inside space-y-1 text-gray-700">
+                <li>Sistem karma barter (isi 1 kuesioner = dapat 1 responden)</li>
+                <li>Verifikasi ketat identitas mahasiswa via email institusi</li>
+                <li>Targeting responden berdasarkan jurusan, semester, &amp; kota</li>
+                <li>Trap question &amp; time tracker untuk buang data sampah</li>
+              </ul>
+            </div>
+            <div class="p-4 bg-[#F4F4F0] b-border">
+              <strong class="uppercase text-[#EAB308] block mb-1 font-black">Model Monetisasi:</strong>
+              Pay-as-you-go: Beli kuota instan Rp2.500–Rp5.000 per responden terverifikasi jika tidak sempat barter.
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="text-xs font-bold text-gray-500 uppercase flex justify-between pt-2 border-t border-gray-300">
+        <span>Kompetitor: Jakpat, Populix (mahal untuk individu mahasiswa)</span>
+        <span>Keunggulan: Model barter gratis + harga mahasiswa</span>
+      </div>
+    </section>
+
+    <!-- SLIDE 5: IDE 03 - KKNKIT (RANK 3) -->
+    <section class="slide flex-col justify-between bg-white b-border b-shadow p-8 md:p-12 space-y-6">
+      <div>
+        <div class="flex items-center justify-between border-b-4 border-[#111111] pb-3">
+          <div class="flex items-center gap-3">
+            <span class="px-3 py-1 bg-[#EAB308] text-black font-black text-sm uppercase">IDE #03 · RANK 3 (49/60)</span>
+            <h2 class="text-2xl md:text-4xl font-black uppercase">KKNKit</h2>
+          </div>
+          <span class="text-xs font-bold uppercase bg-[#F4F4F0] px-2 py-1 b-border">Domain: Pengabdian Masyarakat</span>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mt-6 text-xs">
+          <div class="space-y-4">
+            <div class="p-4 bg-[#F4F4F0] b-border">
+              <strong class="uppercase text-[#D02F20] block mb-1 font-black">Masalah Spesifik:</strong>
+              500rb+ mahasiswa wajib KKN tiap tahun. Pencatatan logbook harian, presensi GPS desa, pembagian iuran posko, dan penyusunan laporan akhir 100+ halaman sangat kacau.
+            </div>
+            <div class="p-4 bg-[#F4F4F0] b-border">
+              <strong class="uppercase text-[#1E4D9B] block mb-1 font-black">Solusi SaaS &amp; Target:</strong>
+              Posko Management System: pencatatan aktivitas harian offline-first, pelacak uang makan/proker posko, dan penyusun laporan otomatis sesuai template LPPM kampus.
+            </div>
+          </div>
+
+          <div class="space-y-4">
+            <div class="p-4 bg-[#F4F4F0] b-border">
+              <strong class="uppercase text-[#111111] block mb-1 font-black">Fitur Inti (MVP):</strong>
+              <ul class="list-disc list-inside space-y-1 text-gray-700">
+                <li>Logbook harian offline sync dengan foto geotag</li>
+                <li>Split-bill &amp; pembukuan kas belanja posko</li>
+                <li>Generator otomatis draft laporan akhir KKN standar LPPM</li>
+                <li>Kalender proker dan pembagian piket masak/posko</li>
+              </ul>
+            </div>
+            <div class="p-4 bg-[#F4F4F0] b-border">
+              <strong class="uppercase text-[#EAB308] block mb-1 font-black">Model Monetisasi:</strong>
+              One-time fee Rp99rb–Rp199rb per kelompok/posko (dibayar patungan 10–15 orang).
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="text-xs font-bold text-gray-500 uppercase flex justify-between pt-2 border-t border-gray-300">
+        <span>Kompetitor: Notion, Google Docs (harus setting manual)</span>
+        <span>Keunggulan: Siap pakai untuk alur kerja spesifik KKN desa</span>
+      </div>
+    </section>
+
+    <!-- SLIDE 6: IDE 04 - MAGANGREADY (RANK 4) -->
+    <section class="slide flex-col justify-between bg-white b-border b-shadow p-8 md:p-12 space-y-6">
+      <div>
+        <div class="flex items-center justify-between border-b-4 border-[#111111] pb-3">
+          <div class="flex items-center gap-3">
+            <span class="px-3 py-1 bg-gray-900 text-white font-black text-sm uppercase">IDE #04 · RANK 4 (47/60)</span>
+            <h2 class="text-2xl md:text-4xl font-black uppercase">MagangReady</h2>
+          </div>
+          <span class="text-xs font-bold uppercase bg-[#F4F4F0] px-2 py-1 b-border">Domain: Karier &amp; MSIB</span>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mt-6 text-xs">
+          <div class="space-y-4">
+            <div class="p-4 bg-[#F4F4F0] b-border">
+              <strong class="uppercase text-[#D02F20] block mb-1 font-black">Masalah Spesifik:</strong>
+              Mahasiswa kesulitan melacak puluhan lamaran magang MSIB, CV gugur di sistem ATS, dan kerepotan menyusun logbook konversi SKS setiap minggu.
+            </div>
+            <div class="p-4 bg-[#F4F4F0] b-border">
+              <strong class="uppercase text-[#1E4D9B] block mb-1 font-black">Solusi SaaS &amp; Target:</strong>
+              Platform pelacak lamaran magang terintegrasi resume builder ATS berbahasa Indonesia dan generator logbook konversi SKS mingguan.
+            </div>
+          </div>
+
+          <div class="space-y-4">
+            <div class="p-4 bg-[#F4F4F0] b-border">
+              <strong class="uppercase text-[#111111] block mb-1 font-black">Fitur Inti (MVP):</strong>
+              <ul class="list-disc list-inside space-y-1 text-gray-700">
+                <li>Kanban tracker status lamaran magang</li>
+                <li>ATS Score checker untuk standar korporasi Indonesia</li>
+                <li>AI bullet-point generator untuk pengalaman ormawa</li>
+                <li>Ekspor otomatis draf logbook mingguan magang</li>
+              </ul>
+            </div>
+            <div class="p-4 bg-[#F4F4F0] b-border">
+              <strong class="uppercase text-[#EAB308] block mb-1 font-black">Model Monetisasi:</strong>
+              Freemium (free 3 lamaran/CV) + Langganan Pro Rp29.000/bulan saat musim rekrutmen.
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="text-xs font-bold text-gray-500 uppercase flex justify-between pt-2 border-t border-gray-300">
+        <span>Kompetitor: Teal, Huntr (fokus pasar global / berbahasa Inggris)</span>
+        <span>Keunggulan: Kalibrasi khusus ekosistem magang &amp; MSIB Indonesia</span>
+      </div>
+    </section>
+
+    <!-- SLIDE 7: IDE 05 - WIRAUSAHAKIT (RANK 5) -->
+    <section class="slide flex-col justify-between bg-white b-border b-shadow p-8 md:p-12 space-y-6">
+      <div>
+        <div class="flex items-center justify-between border-b-4 border-[#111111] pb-3">
+          <div class="flex items-center gap-3">
+            <span class="px-3 py-1 bg-gray-900 text-white font-black text-sm uppercase">IDE #05 · RANK 5 (46/60)</span>
+            <h2 class="text-2xl md:text-4xl font-black uppercase">WirausahaKit</h2>
+          </div>
+          <span class="text-xs font-bold uppercase bg-[#F4F4F0] px-2 py-1 b-border">Domain: Kewirausahaan Kampus</span>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mt-6 text-xs">
+          <div class="space-y-4">
+            <div class="p-4 bg-[#F4F4F0] b-border">
+              <strong class="uppercase text-[#D02F20] block mb-1 font-black">Masalah Spesifik:</strong>
+              Mahasiswa penerima hibah P2MW, PKM-K, atau bisnis mandiri sering gagal karena uang pribadi bercampur dengan usaha dan tidak ada laporan keuangan rapi.
+            </div>
+            <div class="p-4 bg-[#F4F4F0] b-border">
+              <strong class="uppercase text-[#1E4D9B] block mb-1 font-black">Solusi SaaS &amp; Target:</strong>
+              Aplikasi kasir web &amp; pembukuan mikro praktis yang secara instan menghasilkan format laporan keuangan laba-rugi siap serah hibah kampus.
+            </div>
+          </div>
+
+          <div class="space-y-4">
+            <div class="p-4 bg-[#F4F4F0] b-border">
+              <strong class="uppercase text-[#111111] block mb-1 font-black">Fitur Inti (MVP):</strong>
+              <ul class="list-disc list-inside space-y-1 text-gray-700">
+                <li>Pencatatan kas masuk &amp; keluar via HP</li>
+                <li>Katalog produk sederhana dengan link QRIS dinamis</li>
+                <li>Pemisah saldo dompet pribadi vs saldo usaha</li>
+                <li>Template ekspor laporan pertanggungjawaban dana P2MW</li>
+              </ul>
+            </div>
+            <div class="p-4 bg-[#F4F4F0] b-border">
+              <strong class="uppercase text-[#EAB308] block mb-1 font-black">Model Monetisasi:</strong>
+              Free tier untuk omzet &lt; Rp5jt + Langganan Rp25.000/bulan untuk multi-user tim bisnis.
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="text-xs font-bold text-gray-500 uppercase flex justify-between pt-2 border-t border-gray-300">
+        <span>Kompetitor: BukuKas, Jurnal Mekari (terlalu rumit/korporat)</span>
+        <span>Keunggulan: Format laporan langsung match dengan syarat hibah DIKTI</span>
+      </div>
+    </section>
+
+    <!-- SLIDE 8: IDE 06 - THESISFLOW (RANK 6) -->
+    <section class="slide flex-col justify-between bg-white b-border b-shadow p-8 md:p-12 space-y-6">
+      <div>
+        <div class="flex items-center justify-between border-b-4 border-[#111111] pb-3">
+          <div class="flex items-center gap-3">
+            <span class="px-3 py-1 bg-gray-900 text-white font-black text-sm uppercase">IDE #06 · RANK 6 (45/60)</span>
+            <h2 class="text-2xl md:text-4xl font-black uppercase">ThesisFlow</h2>
+          </div>
+          <span class="text-xs font-bold uppercase bg-[#F4F4F0] px-2 py-1 b-border">Domain: Bimbingan Skripsi</span>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mt-6 text-xs">
+          <div class="space-y-4">
+            <div class="p-4 bg-[#F4F4F0] b-border">
+              <strong class="uppercase text-[#D02F20] block mb-1 font-black">Masalah Spesifik:</strong>
+              Catatan bimbingan dosen tercecer di WhatsApp/kertas, revisi berulang tanpa riwayat, dan sungkan follow-up dosen pembimbing yang slow-response.
+            </div>
+            <div class="p-4 bg-[#F4F4F0] b-border">
+              <strong class="uppercase text-[#1E4D9B] block mb-1 font-black">Solusi SaaS &amp; Target:</strong>
+              Logbook bimbingan skripsi terstruktur dengan transkripsi audio hasil tatap muka, checklist revisi per bab, dan kartu kendali siap cetak.
+            </div>
+          </div>
+
+          <div class="space-y-4">
+            <div class="p-4 bg-[#F4F4F0] b-border">
+              <strong class="uppercase text-[#111111] block mb-1 font-black">Fitur Inti (MVP):</strong>
+              <ul class="list-disc list-inside space-y-1 text-gray-700">
+                <li>Log pertemuan bimbingan (tanggal, arahan, deadline)</li>
+                <li>Checklist revisi bab dengan perbandingan versi draft</li>
+                <li>Generator pesan follow-up dosen yang sopan &amp; akademis</li>
+                <li>Ekspor otomatis logbook resmi untuk syarat sidang</li>
+              </ul>
+            </div>
+            <div class="p-4 bg-[#F4F4F0] b-border">
+              <strong class="uppercase text-[#EAB308] block mb-1 font-black">Model Monetisasi:</strong>
+              Rp39.000 per semester untuk mahasiswa atau lisensi departemen/fakultas.
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="text-xs font-bold text-gray-500 uppercase flex justify-between pt-2 border-t border-gray-300">
+        <span>Kompetitor: Google Docs, Buku bimbingan manual kertas</span>
+        <span>Keunggulan: Notulensi bimbingan terstruktur anti-revisi berulang</span>
+      </div>
+    </section>
+
+    <!-- SLIDE 9: IDE 07 - DEPLOYKAMPUS (RANK 7) -->
+    <section class="slide flex-col justify-between bg-white b-border b-shadow p-8 md:p-12 space-y-6">
+      <div>
+        <div class="flex items-center justify-between border-b-4 border-[#111111] pb-3">
+          <div class="flex items-center gap-3">
+            <span class="px-3 py-1 bg-gray-900 text-white font-black text-sm uppercase">IDE #07 · RANK 7 (44/60)</span>
+            <h2 class="text-2xl md:text-4xl font-black uppercase">DeployKampus</h2>
+          </div>
+          <span class="text-xs font-bold uppercase bg-[#F4F4F0] px-2 py-1 b-border">Domain: Teknologi &amp; IT</span>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mt-6 text-xs">
+          <div class="space-y-4">
+            <div class="p-4 bg-[#F4F4F0] b-border">
+              <strong class="uppercase text-[#D02F20] block mb-1 font-black">Masalah Spesifik:</strong>
+              Mahasiswa IT kesulitan men-deploy tugas kuliah/skripsi karena tidak punya kartu kredit untuk cloud asing (AWS/Heroku) dan takut tagihan melonjak.
+            </div>
+            <div class="p-4 bg-[#F4F4F0] b-border">
+              <strong class="uppercase text-[#1E4D9B] block mb-1 font-black">Solusi SaaS &amp; Target:</strong>
+              Platform hosting mikro khusus mahasiswa: 1-klik deploy dari GitHub, dibayar menggunakan QRIS / e-wallet lokal, dengan tarif flat tanpa tagihan tak terduga.
+            </div>
+          </div>
+
+          <div class="space-y-4">
+            <div class="p-4 bg-[#F4F4F0] b-border">
+              <strong class="uppercase text-[#111111] block mb-1 font-black">Fitur Inti (MVP):</strong>
+              <ul class="list-disc list-inside space-y-1 text-gray-700">
+                <li>Git push to deploy (Node, Python, PHP, Laravel)</li>
+                <li>Database MySQL/PostgreSQL instan 1-klik</li>
+                <li>Subdomain gratis (.deploykampus.id) bersertifikat SSL</li>
+                <li>Pembayaran via GoPay, Dana, QRIS, &amp; ShopeePay</li>
+              </ul>
+            </div>
+            <div class="p-4 bg-[#F4F4F0] b-border">
+              <strong class="uppercase text-[#EAB308] block mb-1 font-black">Model Monetisasi:</strong>
+              Paket demo mingguan (Rp5.000/minggu sidang) atau Rp15.000/bulan flat.
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="text-xs font-bold text-gray-500 uppercase flex justify-between pt-2 border-t border-gray-300">
+        <span>Kompetitor: Vercel, Railway, Render (butuh kartu kredit / USD)</span>
+        <span>Keunggulan: Dukungan penuh metode pembayaran lokal &amp; tarif ramah kantong</span>
+      </div>
+    </section>
+
+    <!-- SLIDE 10: IDE 08 - FAIRGROUP (RANK 8) -->
+    <section class="slide flex-col justify-between bg-white b-border b-shadow p-8 md:p-12 space-y-6">
+      <div>
+        <div class="flex items-center justify-between border-b-4 border-[#111111] pb-3">
+          <div class="flex items-center gap-3">
+            <span class="px-3 py-1 bg-gray-900 text-white font-black text-sm uppercase">IDE #08 · RANK 8 (41/60)</span>
+            <h2 class="text-2xl md:text-4xl font-black uppercase">FairGroup</h2>
+          </div>
+          <span class="text-xs font-bold uppercase bg-[#F4F4F0] px-2 py-1 b-border">Domain: Produktivitas Tim</span>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mt-6 text-xs">
+          <div class="space-y-4">
+            <div class="p-4 bg-[#F4F4F0] b-border">
+              <strong class="uppercase text-[#D02F20] block mb-1 font-black">Masalah Spesifik:</strong>
+              Fenomena free-rider (anggota kelompok numpang nama), beban kerja tidak seimbang, dan rasa canggung menegur teman sendiri dalam tugas kuliah.
+            </div>
+            <div class="p-4 bg-[#F4F4F0] b-border">
+              <strong class="uppercase text-[#1E4D9B] block mb-1 font-black">Solusi SaaS &amp; Target:</strong>
+              Task tracker tugas kelompok dengan log kontribusi transparan, peer review anonim berbasis rubrik, dan bukti kontribusi akhir untuk dilampirkan ke dosen.
+            </div>
+          </div>
+
+          <div class="space-y-4">
+            <div class="p-4 bg-[#F4F4F0] b-border">
+              <strong class="uppercase text-[#111111] block mb-1 font-black">Fitur Inti (MVP):</strong>
+              <ul class="list-disc list-inside space-y-1 text-gray-700">
+                <li>Checklist pembagian bab/tugas dengan deadline jelas</li>
+                <li>Log submit file/bukti pengerjaan per anggota</li>
+                <li>Penilaian kontribusi rekan setim secara anonim</li>
+                <li>Sertifikat proporsi kontribusi PDF untuk diserahkan ke dosen</li>
+              </ul>
+            </div>
+            <div class="p-4 bg-[#F4F4F0] b-border">
+              <strong class="uppercase text-[#EAB308] block mb-1 font-black">Model Monetisasi:</strong>
+              Free untuk kelompok &lt; 5 orang + Rp15.000 per proyek untuk ekspor sertifikat resmi.
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="text-xs font-bold text-gray-500 uppercase flex justify-between pt-2 border-t border-gray-300">
+        <span>Kompetitor: Trello, Asana (terlalu rumit dan tidak ada bukti dosen)</span>
+        <span>Keunggulan: Menyediakan bukti akuntabilitas nilai di hadapan dosen</span>
+      </div>
+    </section>
+
+    <!-- SLIDE 11: IDE 09 - OPERKOS (RANK 9) -->
+    <section class="slide flex-col justify-between bg-white b-border b-shadow p-8 md:p-12 space-y-6">
+      <div>
+        <div class="flex items-center justify-between border-b-4 border-[#111111] pb-3">
+          <div class="flex items-center gap-3">
+            <span class="px-3 py-1 bg-gray-900 text-white font-black text-sm uppercase">IDE #09 · RANK 9 (40/60)</span>
+            <h2 class="text-2xl md:text-4xl font-black uppercase">OperKos</h2>
+          </div>
+          <span class="text-xs font-bold uppercase bg-[#F4F4F0] px-2 py-1 b-border">Domain: Sosial &amp; Kehidupan Kos</span>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mt-6 text-xs">
+          <div class="space-y-4">
+            <div class="p-4 bg-[#F4F4F0] b-border">
+              <strong class="uppercase text-[#D02F20] block mb-1 font-black">Masalah Spesifik:</strong>
+              Mahasiswa yang harus magang di luar kota/lulus awal rugi jutaan rupiah karena sisa sewa tahunan kos hangus dan tidak bisa di-refund.
+            </div>
+            <div class="p-4 bg-[#F4F4F0] b-border">
+              <strong class="uppercase text-[#1E4D9B] block mb-1 font-black">Solusi SaaS &amp; Target:</strong>
+              Marketplace over-kontrak &amp; oper-sewa kos antar mahasiswa terverifikasi kampus, lengkap dengan kalkulator sisa sewa dan surat perjanjian oper sewa standar.
+            </div>
+          </div>
+
+          <div class="space-y-4">
+            <div class="p-4 bg-[#F4F4F0] b-border">
+              <strong class="uppercase text-[#111111] block mb-1 font-black">Fitur Inti (MVP):</strong>
+              <ul class="list-disc list-inside space-y-1 text-gray-700">
+                <li>Listing kamar kos khusus oper sisa kontrak</li>
+                <li>Verifikasi identitas mahasiswa via KTM / email kampus</li>
+                <li>Kalkulator otomatis harga sisa bulan sewa</li>
+                <li>Generator draf surat oper sewa untuk persetujuan pemilik kos</li>
+              </ul>
+            </div>
+            <div class="p-4 bg-[#F4F4F0] b-border">
+              <strong class="uppercase text-[#EAB308] block mb-1 font-black">Model Monetisasi:</strong>
+              Biaya listing premium Rp25.000 atau komisi sukses kesepakatan Rp50.000.
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="text-xs font-bold text-gray-500 uppercase flex justify-between pt-2 border-t border-gray-300">
+        <span>Kompetitor: Mamikos, Rukita (fokus pada sewa baru dari pemilik)</span>
+        <span>Keunggulan: Khusus menyelamatkan sisa uang sewa mahasiswa yang hangus</span>
+      </div>
+    </section>
+
+    <!-- SLIDE 12: IDE 10 - SAKUKOS (RANK 10) -->
+    <section class="slide flex-col justify-between bg-white b-border b-shadow p-8 md:p-12 space-y-6">
+      <div>
+        <div class="flex items-center justify-between border-b-4 border-[#111111] pb-3">
+          <div class="flex items-center gap-3">
+            <span class="px-3 py-1 bg-gray-900 text-white font-black text-sm uppercase">IDE #10 · RANK 10 (35/60)</span>
+            <h2 class="text-2xl md:text-4xl font-black uppercase">SakuKos</h2>
+          </div>
+          <span class="text-xs font-bold uppercase bg-[#F4F4F0] px-2 py-1 b-border">Domain: Keuangan Mahasiswa</span>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mt-6 text-xs">
+          <div class="space-y-4">
+            <div class="p-4 bg-[#F4F4F0] b-border">
+              <strong class="uppercase text-[#D02F20] block mb-1 font-black">Masalah Spesifik:</strong>
+              Patungan token listrik, galon air, WiFi, dan uang makan bersama teman sekamar sering memicu konflik, lupa bayar, atau sungkan menagih.
+            </div>
+            <div class="p-4 bg-[#F4F4F0] b-border">
+              <strong class="uppercase text-[#1E4D9B] block mb-1 font-black">Solusi SaaS &amp; Target:</strong>
+              Split-bill otomatis via bot WhatsApp terintegrasi link QRIS tagihan instan untuk pembagian beban pengeluaran kos bersama tanpa perlu download aplikasi rumit.
+            </div>
+          </div>
+
+          <div class="space-y-4">
+            <div class="p-4 bg-[#F4F4F0] b-border">
+              <strong class="uppercase text-[#111111] block mb-1 font-black">Fitur Inti (MVP):</strong>
+              <ul class="list-disc list-inside space-y-1 text-gray-700">
+                <li>Bot pengingat tagihan otomatis via WhatsApp group kos</li>
+                <li>Generator QRIS dinamis untuk pembayaran patungan</li>
+                <li>Pencatatan kas pengeluaran rutin bulanan kamar/kontrakan</li>
+                <li>Rekap bulanan transparan siapa yang sudah dan belum bayar</li>
+              </ul>
+            </div>
+            <div class="p-4 bg-[#F4F4F0] b-border">
+              <strong class="uppercase text-[#EAB308] block mb-1 font-black">Model Monetisasi:</strong>
+              Freemium (iklan merchant kuliner sekitar kampus) + Fitur bot pro Rp9.000/bulan.
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="text-xs font-bold text-gray-500 uppercase flex justify-between pt-2 border-t border-gray-300">
+        <span>Kompetitor: Splitwise, Line SplitBill (tidak terhubung QRIS lokal)</span>
+        <span>Keunggulan: Sangat otomatis tanpa perlu input manual yang membosankan</span>
+      </div>
+    </section>
+
+    <!-- SLIDE 13: OPPORTUNITY RANKING TABLE -->
+    <section class="slide flex-col justify-center bg-white b-border b-shadow p-6 md:p-10 space-y-4">
+      <div class="flex items-center justify-between border-b-4 border-[#111111] pb-3">
+        <div class="flex items-center gap-3">
+          <span class="w-6 h-6 rounded-full bg-[#1E4D9B]"></span>
+          <h2 class="text-xl md:text-3xl font-black uppercase">Tabel Feasibility Scoring &amp; Ranking</h2>
+        </div>
+        <span class="text-xs font-bold text-gray-600">Skala 1–10 (Total Max 60 Poin)</span>
+      </div>
+
+      <div class="overflow-x-auto">
+        <table class="w-full text-left border-collapse text-xs">
+          <thead>
+            <tr class="bg-[#F4F4F0] border-y-2 border-[#111111] uppercase font-black">
+              <th class="p-2">Rank</th>
+              <th class="p-2">Ide SaaS</th>
+              <th class="p-2">Domain</th>
+              <th class="p-2 text-center">Severity</th>
+              <th class="p-2 text-center">Demand</th>
+              <th class="p-2 text-center">WTP</th>
+              <th class="p-2 text-center">Comp*</th>
+              <th class="p-2 text-center">Dev*</th>
+              <th class="p-2 text-center">Rev</th>
+              <th class="p-2 font-black">Total</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-gray-300">
+            <tr class="bg-red-50 font-bold">
+              <td class="p-2 text-[#D02F20] font-black">#1</td>
+              <td class="p-2 font-black">OrmawaOS</td>
+              <td class="p-2 text-gray-600">Organisasi</td>
+              <td class="p-2 text-center">9</td><td class="p-2 text-center">9</td><td class="p-2 text-center">9</td><td class="p-2 text-center">8</td><td class="p-2 text-center">8</td><td class="p-2 text-center">9</td>
+              <td class="p-2 font-black text-sm text-[#D02F20]">52 / 60</td>
+            </tr>
+            <tr class="bg-blue-50 font-bold">
+              <td class="p-2 text-[#1E4D9B] font-black">#2</td>
+              <td class="p-2 font-black">ValidRespon</td>
+              <td class="p-2 text-gray-600">Skripsi</td>
+              <td class="p-2 text-center">9</td><td class="p-2 text-center">9</td><td class="p-2 text-center">8</td><td class="p-2 text-center">7</td><td class="p-2 text-center">9</td><td class="p-2 text-center">8</td>
+              <td class="p-2 font-black text-sm text-[#1E4D9B]">50 / 60</td>
+            </tr>
+            <tr class="bg-yellow-50 font-bold">
+              <td class="p-2 text-[#CA8A04] font-black">#3</td>
+              <td class="p-2 font-black">KKNKit</td>
+              <td class="p-2 text-gray-600">Posko KKN</td>
+              <td class="p-2 text-center">8</td><td class="p-2 text-center">8</td><td class="p-2 text-center">8</td><td class="p-2 text-center">9</td><td class="p-2 text-center">9</td><td class="p-2 text-center">7</td>
+              <td class="p-2 font-black text-sm text-[#CA8A04]">49 / 60</td>
+            </tr>
+            <tr>
+              <td class="p-2 font-black">#4</td><td class="p-2 font-bold">MagangReady</td><td class="p-2 text-gray-600">Karier/MSIB</td>
+              <td class="p-2 text-center">8</td><td class="p-2 text-center">9</td><td class="p-2 text-center">8</td><td class="p-2 text-center">6</td><td class="p-2 text-center">8</td><td class="p-2 text-center">8</td>
+              <td class="p-2 font-black">47 / 60</td>
+            </tr>
+            <tr>
+              <td class="p-2 font-black">#5</td><td class="p-2 font-bold">WirausahaKit</td><td class="p-2 text-gray-600">Kewirausahaan</td>
+              <td class="p-2 text-center">8</td><td class="p-2 text-center">7</td><td class="p-2 text-center">8</td><td class="p-2 text-center">8</td><td class="p-2 text-center">8</td><td class="p-2 text-center">7</td>
+              <td class="p-2 font-black">46 / 60</td>
+            </tr>
+            <tr>
+              <td class="p-2 font-black">#6</td><td class="p-2 font-bold">ThesisFlow</td><td class="p-2 text-gray-600">Skripsi/Bimbingan</td>
+              <td class="p-2 text-center">9</td><td class="p-2 text-center">8</td><td class="p-2 text-center">7</td><td class="p-2 text-center">8</td><td class="p-2 text-center">6</td><td class="p-2 text-center">7</td>
+              <td class="p-2 font-black">45 / 60</td>
+            </tr>
+            <tr>
+              <td class="p-2 font-black">#7</td><td class="p-2 font-bold">DeployKampus</td><td class="p-2 text-gray-600">Teknologi/IT</td>
+              <td class="p-2 text-center">8</td><td class="p-2 text-center">7</td><td class="p-2 text-center">8</td><td class="p-2 text-center">7</td><td class="p-2 text-center">5</td><td class="p-2 text-center">8</td>
+              <td class="p-2 font-black">44 / 60</td>
+            </tr>
+            <tr>
+              <td class="p-2 font-black">#8</td><td class="p-2 font-bold">FairGroup</td><td class="p-2 text-gray-600">Tugas Kelompok</td>
+              <td class="p-2 text-center">7</td><td class="p-2 text-center">8</td><td class="p-2 text-center">5</td><td class="p-2 text-center">7</td><td class="p-2 text-center">8</td><td class="p-2 text-center">6</td>
+              <td class="p-2 font-black">41 / 60</td>
+            </tr>
+            <tr>
+              <td class="p-2 font-black">#9</td><td class="p-2 font-bold">OperKos</td><td class="p-2 text-gray-600">Sosial/Kos</td>
+              <td class="p-2 text-center">8</td><td class="p-2 text-center">7</td><td class="p-2 text-center">7</td><td class="p-2 text-center">5</td><td class="p-2 text-center">6</td><td class="p-2 text-center">7</td>
+              <td class="p-2 font-black">40 / 60</td>
+            </tr>
+            <tr>
+              <td class="p-2 font-black">#10</td><td class="p-2 font-bold">SakuKos</td><td class="p-2 text-gray-600">Keuangan</td>
+              <td class="p-2 text-center">7</td><td class="p-2 text-center">8</td><td class="p-2 text-center">4</td><td class="p-2 text-center">3</td><td class="p-2 text-center">8</td><td class="p-2 text-center">5</td>
+              <td class="p-2 font-black">35 / 60</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="text-[11px] text-gray-500 font-bold">
+        *Catatan: Comp (10 = persaingan longgar), Dev (10 = MVP sangat mudah dibangun oleh tim 1–3 orang).
+      </div>
+    </section>
+
+    <!-- SLIDE 14: TOP 3 COMPARISON -->
+    <section class="slide flex-col justify-between bg-white b-border b-shadow p-8 md:p-12 space-y-6">
+      <div>
+        <div class="flex items-center gap-3 border-b-4 border-[#111111] pb-3">
+          <span class="w-6 h-6 bg-[#EAB308]"></span>
+          <h2 class="text-2xl md:text-4xl font-black uppercase">Komparasi 3 Ide Terbaik</h2>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mt-6 text-xs">
+          <div class="p-5 bg-[#F4F4F0] b-border space-y-3">
+            <span class="px-2 py-0.5 bg-[#D02F20] text-white font-black text-xs uppercase block w-max">#1 OrmawaOS</span>
+            <div class="font-bold text-sm text-black uppercase">UVP: Zero LPJ Stress</div>
+            <p class="text-gray-700">
+              Dibayar menggunakan <strong>dana kas ormawa/tiket kepanitiaan</strong>. Bukan dari uang saku pribadi. Konversi tinggi dan retensi tahunan otomatis.
+            </p>
+            <div class="border-t border-gray-300 pt-2 font-mono text-[11px] text-gray-600">
+              MVP: 3 Minggu<br>
+              Monetisasi: Rp149k–Rp299k/smt
+            </div>
+          </div>
+
+          <div class="p-5 bg-[#F4F4F0] b-border space-y-3">
+            <span class="px-2 py-0.5 bg-[#1E4D9B] text-white font-black text-xs uppercase block w-max">#2 ValidRespon</span>
+            <div class="font-bold text-sm text-black uppercase">UVP: Responden Cepat &amp; Valid</div>
+            <p class="text-gray-700">
+              Memiliki <strong>viral loop bawaan</strong>. Setiap mahasiswa tingkat akhir butuh 100–300 responden dan rela barter atau bayar token mikro.
+            </p>
+            <div class="border-t border-gray-300 pt-2 font-mono text-[11px] text-gray-600">
+              MVP: 3–4 Minggu<br>
+              Monetisasi: Barter + Token Rp3k
+            </div>
+          </div>
+
+          <div class="p-5 bg-[#F4F4F0] b-border space-y-3">
+            <span class="px-2 py-0.5 bg-[#EAB308] text-black font-black text-xs uppercase block w-max">#3 KKNKit</span>
+            <div class="font-bold text-sm text-black uppercase">UVP: Posko Command Center</div>
+            <p class="text-gray-700">
+              Pasar wajib berulang 500rb+ mahasiswa tiap tahun. <strong>Biaya patungan posko</strong> sangat murah per kepala (&lt; Rp15.000/orang).
+            </p>
+            <div class="border-t border-gray-300 pt-2 font-mono text-[11px] text-gray-600">
+              MVP: 4 Minggu<br>
+              Monetisasi: Rp99k–Rp199k/posko
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="text-xs font-bold text-gray-500 uppercase flex justify-between pt-2 border-t border-gray-300">
+        <span>Ketiga ide memiliki jalur distribusi langsung tanpa iklan berbayar</span>
+        <span>Slide 14 / 16</span>
+      </div>
+    </section>
+
+    <!-- SLIDE 15: BEST OPPORTUNITY TO BUILD FIRST -->
+    <section class="slide flex-col justify-center bg-white b-border b-shadow p-8 md:p-12 space-y-6">
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-6 items-stretch">
+        <div class="md:col-span-5 bg-[#D02F20] text-white p-6 md:p-8 flex flex-col justify-between b-border">
+          <div class="space-y-3">
+            <span class="text-xs font-black uppercase tracking-widest bg-white text-black px-2 py-1">
+              Rekomendasi Mutlak
+            </span>
+            <h2 class="text-3xl md:text-5xl font-black uppercase tracking-tight leading-none">
+              ORMAWA OS
+            </h2>
+            <p class="text-xs md:text-sm font-medium opacity-90 leading-relaxed">
+              Solusi SaaS Paling Realistis untuk Dibangun oleh Tim 1–3 Orang dan Langsung Menghasilkan Arus Kas Pertama.
+            </p>
+          </div>
+          <div class="pt-6 border-t border-white/30 text-xs font-mono font-bold">
+            Target MVP: 3–4 Minggu<br>
+            Kanal Validasi: BEM / UKM Kampus Sendiri
+          </div>
+        </div>
+
+        <div class="md:col-span-7 flex flex-col justify-between space-y-4">
+          <div class="p-5 bg-[#F4F4F0] b-border space-y-2">
+            <h3 class="text-base font-black uppercase text-[#111111]">Mengapa OrmawaOS Menjadi Pemenang?</h3>
+            <p class="text-xs text-gray-700 leading-relaxed">
+              Organisasi mahasiswa di Indonesia memiliki siklus pergantian tahunan, uang kas, dan kepanitiaan event yang konstan. Masalah hilangnya arsip LPJ, penagihan uang kas manual, dan pencatatan absensi yang ribet dialami oleh hampir seluruh dari 4.300+ kampus di Indonesia.
+            </p>
+          </div>
+
+          <div class="p-5 bg-[#F4F4F0] b-border space-y-2">
+            <h3 class="text-base font-black uppercase text-[#111111]">Action Plan: Validasi 14 Hari Pertama</h3>
+            <ol class="list-decimal list-inside text-xs text-gray-700 space-y-1">
+              <li>Wawancarai 5 bendahara UKM &amp; 5 panitia event di kampus sendiri.</li>
+              <li>Bangun MVP landing page + 2 fitur inti: QR Presensi &amp; Payment Link QRIS.</li>
+              <li>Ajak 2 kepanitiaan memakai OrmawaOS secara gratis sebagai pilot project.</li>
+              <li>Kunci 1 organisasi berbayar pertama untuk langganan semesteran.</li>
+            </ol>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 16: RESEARCH SOURCES & WRAP-UP -->
+    <section class="slide flex-col justify-between bg-white b-border b-shadow p-8 md:p-12 space-y-6">
+      <div>
+        <div class="flex items-center gap-3 border-b-4 border-[#111111] pb-3">
+          <span class="w-6 h-6 bg-[#1E4D9B]"></span>
+          <h2 class="text-2xl md:text-4xl font-black uppercase">Referensi Riset &amp; Sumber Data</h2>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mt-6 text-xs text-gray-700">
+          <div class="p-3 bg-[#F4F4F0] b-border space-y-1">
+            <strong class="text-black uppercase font-black block">1. PDDikti / Kemdiktisaintek (2024/2025)</strong>
+            <span>Data 10.754.154 mahasiswa aktif &amp; 4.303 perguruan tinggi di Indonesia.</span>
+          </div>
+          <div class="p-3 bg-[#F4F4F0] b-border space-y-1">
+            <strong class="text-black uppercase font-black block">2. GoodStats Riset Mahasiswa &amp; Finansial</strong>
+            <span>Statistik 8,28 juta mahasiswa S1 dan pola pengeluaran bulanan rata-rata Rp500rb–Rp1,5jt.</span>
+          </div>
+          <div class="p-3 bg-[#F4F4F0] b-border space-y-1">
+            <strong class="text-black uppercase font-black block">3. Populix (PopPoll) &amp; Jakpat Survey</strong>
+            <span>Survei kendala skripsi: 26% sulit cari data, 33% responden kuesioner tidak sesuai kriteria.</span>
+          </div>
+          <div class="p-3 bg-[#F4F4F0] b-border space-y-1">
+            <strong class="text-black uppercase font-black block">4. Evaluasi P2MW Kemdiktisaintek</strong>
+            <span>Kendala utama wirausaha mahasiswa dalam pembukuan arus kas &amp; pelaporan pertanggungjawaban hibah.</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="p-4 bg-[#111111] text-white flex flex-col md:flex-row items-center justify-between gap-3 text-xs font-black uppercase">
+        <span>Slide Deck Selesai · Siap Diterapkan ke Tahap Coding / Wireframe</span>
+        <button onclick="goToSlide(0)" class="px-4 py-1.5 bg-[#D02F20] text-white b-border hover:bg-white hover:text-black transition cursor-pointer">
+          Kembali ke Awal (&larr;)
+        </button>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- BOTTOM PROGRESS & FOOTER -->
+  <footer class="w-full max-w-6xl mx-auto pt-4 border-t-4 border-[#111111] flex flex-col sm:flex-row items-center justify-between gap-2 text-xs font-bold text-gray-600">
+    <div class="flex items-center gap-2">
+      <span class="inline-block w-2.5 h-2.5 rounded-full bg-[#D02F20]"></span>
+      <span>Bauhaus Modern Executive Report · HTML Standalone &amp; Responsive Deck</span>
+    </div>
+    <!-- Progress Bar (Only visible in Slide Deck Mode) -->
+    <div id="deckProgressBarContainer" class="hidden w-full sm:w-64 h-3 bg-white b-border">
+      <div id="progressBar" class="h-full bg-[#111111] transition-all duration-200" style="width: 6.25%;"></div>
+    </div>
+  </footer>
+
+  <!-- SCRIPT LOGIC FOR MODES & SLIDES -->
+  <script>
+    let currentSlide = 0;
+    const slides = document.querySelectorAll('.slide');
+    const totalSlides = slides.length;
+
+    const onePageView = document.getElementById('onePageView');
+    const slideDeckView = document.getElementById('slideDeckView');
+    const btnTabOnePage = document.getElementById('btnTabOnePage');
+    const btnTabDeck = document.getElementById('btnTabDeck');
+    const deckNavControls = document.getElementById('deckNavControls');
+    const deckProgressBarContainer = document.getElementById('deckProgressBarContainer');
+
+    const counter = document.getElementById('slideCounter');
+    const progressBar = document.getElementById('progressBar');
+    const prevBtn = document.getElementById('prevBtn');
+    const nextBtn = document.getElementById('nextBtn');
+
+    // Switch between One-Page Executive Summary and Slide Deck Mode
+    function switchView(mode) {
+      if (mode === 'onepage') {
+        onePageView.classList.remove('hidden');
+        slideDeckView.classList.add('hidden');
+        deckNavControls.classList.add('hidden');
+        deckNavControls.classList.remove('flex');
+        deckProgressBarContainer.classList.add('hidden');
+
+        btnTabOnePage.className = "px-3 py-1 font-black text-xs uppercase bg-[#111111] text-white transition cursor-pointer";
+        btnTabDeck.className = "px-3 py-1 font-black text-xs uppercase text-gray-700 hover:text-black transition cursor-pointer";
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      } else {
+        onePageView.classList.add('hidden');
+        slideDeckView.classList.remove('hidden');
+        deckNavControls.classList.remove('hidden');
+        deckNavControls.classList.add('flex');
+        deckProgressBarContainer.classList.remove('hidden');
+
+        btnTabDeck.className = "px-3 py-1 font-black text-xs uppercase bg-[#111111] text-white transition cursor-pointer";
+        btnTabOnePage.className = "px-3 py-1 font-black text-xs uppercase text-gray-700 hover:text-black transition cursor-pointer";
+        updateDeck();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+    }
+
+    // Deck Logic
+    function updateDeck() {
+      slides.forEach((slide, idx) => {
+        slide.classList.toggle('active', idx === currentSlide);
+      });
+
+      const num = String(currentSlide + 1).padStart(2, '0');
+      const tot = String(totalSlides).padStart(2, '0');
+      if (counter) counter.textContent = `${num} / ${tot}`;
+      if (progressBar) progressBar.style.width = `${((currentSlide + 1) / totalSlides) * 100}%`;
+
+      if (prevBtn) {
+        prevBtn.disabled = currentSlide === 0;
+        prevBtn.classList.toggle('opacity-50', currentSlide === 0);
+        prevBtn.classList.toggle('cursor-not-allowed', currentSlide === 0);
+      }
+
+      if (nextBtn) {
+        if (currentSlide === totalSlides - 1) {
+          nextBtn.textContent = 'Selesai \u2713';
+        } else {
+          nextBtn.textContent = 'Next \u2192';
+        }
+      }
+    }
+
+    function nextSlide() {
+      if (currentSlide < totalSlides - 1) {
+        currentSlide++;
+        updateDeck();
+      }
+    }
+
+    function prevSlide() {
+      if (currentSlide > 0) {
+        currentSlide--;
+        updateDeck();
+      }
+    }
+
+    function goToSlide(index) {
+      if (index >= 0 && index < totalSlides) {
+        currentSlide = index;
+        updateDeck();
+      }
+    }
+
+    // Keyboard controls
+    document.addEventListener('keydown', (e) => {
+      // If slide deck is active
+      if (!slideDeckView.classList.contains('hidden')) {
+        if (e.key === 'ArrowRight' || e.key === ' ' || e.key === 'PageDown') {
+          e.preventDefault();
+          nextSlide();
+        } else if (e.key === 'ArrowLeft' || e.key === 'PageUp') {
+          e.preventDefault();
+          prevSlide();
+        } else if (e.key === 'Home') {
+          e.preventDefault();
+          goToSlide(0);
+        } else if (e.key === 'End') {
+          e.preventDefault();
+          goToSlide(totalSlides - 1);
+        }
+      }
+
+      // Quick numbers to switch modes
+      if (e.key === '1') {
+        switchView('onepage');
+      } else if (e.key === '2') {
+        switchView('deck');
+      }
+    });
+
+    // Initial load: One-page view by default as requested in Section 5
+    switchView('onepage');
+  </script>
+</body>
+</html>
