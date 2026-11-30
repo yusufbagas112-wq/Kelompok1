@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>CampusGear — Everything Your Event Needs</title>
+<meta name="description" content="Sewa HT, mic, speaker, kamera, proyektor, dan perlengkapan event kampus dalam satu tempat.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap">
+<style>
+:root{--cream:#FAF3E3;--beige:#EADFC8;--butter:#F2D56B;--brown:#2B1B12;--ink:#2B1B12;--mut:#6f5d4f;--line:#d9ccb3;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--cream:#1f1510;--beige:#2d2018;--ink:#f3e9d6;--mut:#b9a893;--line:#4a392c}}
+:root[data-theme="dark"]{--cream:#1f1510;--beige:#2d2018;--ink:#f3e9d6;--mut:#b9a893;--line:#4a392c}
+*{box-sizing:border-box;margin:0}html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{font-family:'Plus Jakarta Sans',system-ui,sans-serif;background:var(--cream);color:var(--ink);line-height:1.6;font-weight:400}
+a{color:inherit;text-decoration:none}button{font:inherit;cursor:pointer;color:inherit}
+:focus-visible{outline:2px solid var(--butter);outline-offset:2px}
+.w{max-width:1180px;margin:auto;padding:0 24px}
+section{padding:96px 0}
+h1,h2,h3{font-weight:300;letter-spacing:-.03em;line-height:1.05}
+h2{font-size:clamp(34px,5vw,60px);max-width:14em}
+.dark{background:#2B1B12;color:#FAF3E3}.dark .mut{color:#c9b8a2}.yel{background:var(--butter);color:#2B1B12}.bei{background:var(--beige)}
+.mut{color:var(--mut)}
+.btn{display:inline-block;padding:13px 26px;border-radius:999px;border:1px solid currentColor;font-weight:500;font-size:15px;background:none;transition:background .2s,color .2s}
+.btn.f{background:#2B1B12;color:#FAF3E3;border-color:#2B1B12}.btn.y{background:var(--butter);color:#2B1B12;border-color:var(--butter)}
+.btn:hover{opacity:.85}
+nav{position:sticky;top:0;z-index:20;background:var(--cream);border-bottom:1px solid var(--line);padding-top:env(safe-area-inset-top,0px)}
+nav .w{display:flex;align-items:center;justify-content:space-between;height:64px}
+.logo{font-weight:600;font-size:20px;letter-spacing:-.04em}
+.links{display:flex;gap:28px;align-items:center;font-size:15px}
+#burger{display:none;background:none;border:0;font-size:15px;font-weight:500}
+.hero{padding:56px 0 0}
+.hero .g{display:grid;grid-template-columns:1.25fr 1fr;gap:40px;align-items:end}
+.hero h1{font-size:clamp(52px,9.5vw,132px);font-weight:300}
+.hero p{max-width:30em;margin:28px 0}
+.hero .cta{display:flex;gap:12px;flex-wrap:wrap}
+.stage{background:#2B1B12;border-radius:200px 200px 0 0;aspect-ratio:4/5;display:flex;align-items:flex-end;justify-content:center;overflow:hidden}
+.stage svg{width:92%}
+.cats{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:48px}
+.cat{border:0;text-align:left;border-radius:4px;padding:0;overflow:hidden;background:var(--beige);color:var(--ink)}
+.cat:nth-child(1){grid-column:span 2;grid-row:span 2}
+.cat .im{aspect-ratio:4/3;display:flex;align-items:center;justify-content:center;background:var(--beige)}
+.cat:nth-child(1) .im{aspect-ratio:auto;height:78%}
+.cat:nth-child(3n) .im{background:var(--butter)}.cat:nth-child(4) .im{background:#2B1B12}
+.cat .im svg{width:52%;max-height:80%}
+.cat b{display:block;padding:14px 16px 2px;font-weight:500}.cat small{display:block;padding:0 16px 16px;color:var(--mut)}
+.bar{display:flex;gap:10px;flex-wrap:wrap;margin:36px 0 28px;align-items:center}
+.chip{padding:8px 16px;border-radius:999px;border:1px solid var(--line);background:none;font-size:14px}
+.chip.on{background:var(--ink);color:var(--cream);border-color:var(--ink)}
+#q{margin-left:auto;padding:10px 16px;border-radius:999px;border:1px solid var(--line);background:var(--cream);color:var(--ink);font:inherit;font-size:14px;min-width:200px}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:28px 20px}
+.card .im{aspect-ratio:1;background:var(--beige);display:flex;align-items:center;justify-content:center;overflow:hidden;border-radius:4px}
+.card .im svg{width:62%;transition:transform .35s}.card:hover .im svg{transform:scale(1.06)}
+.card small{color:var(--mut);display:block;margin-top:12px;font-size:13px}
+.card h3{font-size:19px;font-weight:500;letter-spacing:-.01em;line-height:1.3;margin:2px 0 6px}
+.card .pr{font-weight:600}.ok{font-size:12px;color:#5b7a3a}.no{font-size:12px;color:#a8472f}
+.card .a{display:flex;gap:8px;margin-top:12px}.card .a .btn{padding:9px 14px;font-size:13px;flex:1;text-align:center}
+.why{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin-top:56px;border-top:1px solid #5a4636}
+.why div{padding:28px 24px 28px 0;border-bottom:1px solid #5a4636}.why h3{font-size:22px;font-weight:500;margin-bottom:6px}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;margin-top:56px}
+.steps div{border-top:2px solid #2B1B12;padding-top:16px}.steps span{font-size:56px;font-weight:300;letter-spacing:-.04em;line-height:1}
+.steps h3{font-size:20px;font-weight:600;margin:10px 0 6px;letter-spacing:-.01em}
+.pk{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:20px;margin-top:48px}
+.pk>div{border:1px solid var(--line);padding:28px;border-radius:4px;display:flex;flex-direction:column}
+.pk>div:first-child{background:#2B1B12;color:#FAF3E3;grid-row:span 2}
+.pk ul{padding-left:18px;margin:14px 0 22px;flex:1;font-size:15px}.pk h3{font-size:26px}.pk .p{font-weight:600;margin-bottom:14px}
+.tg{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:48px}
+.tg blockquote{background:var(--cream);padding:28px;border-radius:4px;font-size:17px;line-height:1.5}.tg cite{display:block;margin-top:18px;font-style:normal;font-size:14px;color:var(--mut)}
+details{border-bottom:1px solid var(--line);padding:20px 0}summary{cursor:pointer;font-size:19px;font-weight:500;list-style:none;display:flex;justify-content:space-between;gap:16px}
+summary::after{content:'+';font-weight:300;font-size:26px;line-height:1}details[open] summary::after{content:'−'}details p{margin-top:12px;max-width:40em;color:var(--mut)}
+.faq{display:grid;grid-template-columns:1fr 1.5fr;gap:56px}
+.cta2 h2{font-size:clamp(40px,7vw,96px);max-width:11em}
+footer{background:#2B1B12;color:#FAF3E3;padding:56px 0 32px;font-size:14px}
+footer .c{display:grid;grid-template-columns:1.6fr 1fr 1fr 1.2fr;gap:32px}footer h4{font-weight:600;margin-bottom:10px}footer li{list-style:none;margin:5px 0;color:#c9b8a2}footer ul{padding:0}
+footer .cp{margin-top:40px;color:#c9b8a2;border-top:1px solid #5a4636;padding-top:20px}
+dialog{border:0;border-radius:6px;padding:0;width:min(560px,94vw);background:var(--cream);color:var(--ink);max-height:92vh}
+dialog::backdrop{background:rgba(30,18,10,.6)}
+.m{padding:28px}.m h3{font-size:28px;margin-bottom:6px}.m label{display:block;font-size:13px;color:var(--mut);margin:12px 0 4px}
+.m input,.m select,.m textarea{width:100%;padding:11px 12px;border:1px solid var(--line);border-radius:4px;background:var(--cream);color:var(--ink);font:inherit;font-size:15px}
+.r2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.est{background:var(--beige);padding:16px;margin:16px 0;border-radius:4px}.est b{font-size:24px;font-weight:600}
+.x{float:right;background:none;border:0;font-size:26px;line-height:1}
+.sp{margin:12px 0;padding-left:18px;font-size:14px;color:var(--mut)}
+@media(max-width:900px){.grid,.cats,.steps{grid-template-columns:repeat(2,1fr)}.hero .g,.faq,.pk,.tg,.why,footer .c{grid-template-columns:1fr}.pk>div:first-child{grid-row:auto}.cat:nth-child(1){grid-column:span 2;grid-row:auto}.cat:nth-child(1) .im{height:auto;aspect-ratio:4/3}.stage{aspect-ratio:1;border-radius:140px 140px 0 0}section{padding:64px 0}
+.links{display:none;position:absolute;top:64px;left:0;right:0;background:var(--cream);flex-direction:column;align-items:flex-start;padding:20px 24px;border-bottom:1px solid var(--line)}.links.o{display:flex}#burger{display:block}#q{margin-left:0;width:100%}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style></head><body>
+<nav><div class="w"><a href="#top" class="logo">CampusGear</a>
+<button id="burger" aria-label="Menu">Menu</button>
+<div class="links" id="links"><a href="#top">Home</a><a href="#katalog">Katalog</a><a href="#cara">Cara Sewa</a><a href="#tentang">Tentang Kami</a><a href="#faq">FAQ</a><a href="#kontak">Contact</a><button class="btn f" data-book="">Sewa Sekarang</button></div></div></nav>
+
+<header class="hero" id="top"><div class="w g"><div>
+<h1>Your Event, Fully Equipped.</h1>
+<p class="mut">Temukan berbagai perlengkapan event berkualitas untuk mendukung setiap acara, mulai dari kegiatan organisasi kampus hingga event berskala besar.</p>
+<div class="cta"><a class="btn f" href="#katalog">Jelajahi Katalog</a><a class="btn" id="konsul" href="#">Konsultasi Kebutuhan Event</a></div></div>
+<div class="stage" id="stage"></div></div></header>
+
+<section id="kategori"><div class="w"><h2>Explore our equipment.</h2><p class="mut" style="margin-top:14px">Pilih kategori, katalog di bawah langsung menyesuaikan.</p><div class="cats" id="cats"></div></div></section>
+
+<section class="bei" id="katalog"><div class="w"><h2>Popular rental products.</h2>
+<div class="bar" id="bar"><input id="q" type="search" placeholder="Cari produk, mis. HT atau kamera" aria-label="Cari produk"></div>
+<div class="grid" id="grid"></div>
+<p style="margin-top:40px;text-align:center"><button class="btn" id="more">Lihat Semua Produk</button></p></div></section>
+
+<section class="dark" id="tentang"><div class="w"><h2>Everything You Need, Without the Hassle.</h2>
+<div class="why">
+<div><h3>Complete Equipment</h3><p class="mut">Berbagai kebutuhan event tersedia dalam satu tempat.</p></div>
+<div><h3>Affordable Pricing</h3><p class="mut">Harga sewa yang terjangkau untuk mahasiswa dan organisasi.</p></div>
+<div><h3>Easy Booking</h3><p class="mut">Proses pemesanan praktis dan mudah.</p></div>
+<div><h3>Quality Checked</h3><p class="mut">Peralatan diperiksa sebelum disewakan.</p></div>
+<div><h3>Flexible Rental</h3><p class="mut">Durasi penyewaan dapat disesuaikan kebutuhan.</p></div>
+<div><h3>Reliable Support</h3><p class="mut">Bantuan untuk memastikan kebutuhan event terpenuhi.</p></div></div></div></section>
+
+<section class="yel" id="cara"><div class="w"><h2>Four steps to a fully equipped event.</h2>
+<div class="steps">
+<div><span>01</span><h3>Explore Equipment</h3><p>Cari dan pilih perlengkapan sesuai kebutuhan acara.</p></div>
+<div><span>02</span><h3>Choose Your Rental Date</h3><p>Tentukan tanggal pengambilan dan pengembalian barang.</p></div>
+<div><span>03</span><h3>Confirm Your Booking</h3><p>Lengkapi informasi penyewaan dan konfirmasi pesanan.</p></div>
+<div><span>04</span><h3>Pick Up or Get Delivered</h3><p>Ambil barang secara langsung atau gunakan layanan pengantaran jika tersedia.</p></div></div></div></section>
+
+<section id="paket"><div class="w"><h2>Rental packages, ready for your event.</h2>
+<div class="pk" id="pk"></div></div></section>
+
+<section class="bei"><div class="w"><h2>Kata mereka yang sudah sewa.</h2>
+<div class="tg">
+<blockquote>“Proses sewanya gampang banget, alatnya juga lengkap buat kebutuhan acara kampus.”<cite>Rani, Ketua Panitia Seminar Himpunan — 5/5</cite></blockquote>
+<blockquote>“HT yang disewakan sangat membantu koordinasi panitia selama acara berlangsung.”<cite>Dimas, Koordinator Lapangan BEM — 5/5</cite></blockquote>
+<blockquote>“Harga terjangkau dan pelayanannya responsif. Bakal sewa lagi untuk event berikutnya.”<cite>Salsa, Komunitas Fotografi Kampus — 4,5/5</cite></blockquote></div></div></section>
+
+<section id="faq"><div class="w faq"><h2>Pertanyaan yang sering muncul.</h2><div id="faqs"></div></div></section>
+
+<section class="dark cta2" id="kontak"><div class="w"><h2>Ready to Make Your Event Happen?</h2>
+<p class="mut" style="margin:24px 0 32px;max-width:32em">Everything is easier when your event needs are taken care of. Find your equipment and book it today.</p>
+<button class="btn y" data-book="">Start Renting Now</button></div></section>
+
+<footer><div class="w"><div class="c">
+<div><div class="logo" style="font-size:22px">CampusGear</div><p style="margin-top:10px;color:#c9b8a2;max-width:26em">Your reliable partner for renting event equipment. From sound systems and cameras to event essentials, everything you need is just one booking away.</p></div>
+<div><h4>Quick Links</h4><ul><li><a href="#katalog">Katalog</a></li><li><a href="#cara">Cara Sewa</a></li><li><a href="#paket">Paket</a></li><li><a href="#faq">FAQ</a></li></ul></div>
+<div><h4>Kategori</h4><ul id="fcats"></ul></div>
+<div><h4>Kontak</h4><ul><li>WhatsApp: 0812-3456-7890</li><li>Instagram: @campusgear</li><li>[Alamat lokasi penyewaan]</li></ul></div></div>
+<div class="cp">© 2026 CampusGear. Semua hak dilindungi.</div></div></footer>
+
+<dialog id="dlg"><div class="m" id="mb"></div></dialog>
+
+<script>
+const WA="6281234567890";
+const rp=n=>'Rp'+n.toLocaleString('id-ID');
+const CATS=['Audio & Sound System','Photography & Videography','Lighting & Stage Equipment','Event & Decoration Equipment','Communication & Operational','Presentation & Documentation','Event Supporting Equipment'];
+/* Data produk: ubah harga (p), stok (s), dan spesifikasi di sini */
+const P=[
+{id:1,n:'HT Motorola / Walkie Talkie',c:5,p:25000,u:'unit/hari',s:20,a:'ht',sp:['Brand & tipe: Motorola (isi tipe)','Jangkauan: ±2–5 km area terbuka','Baterai: Li-ion, ±12 jam standby','Channel: 16','Isi paket: unit, charger, earpiece']},
+{id:2,n:'Wireless Microphone',c:0,p:75000,u:'set/hari',s:6,a:'mic',sp:['Tipe: handheld UHF, 2 unit + receiver','Jangkauan: ±30 m','Isi paket: baterai cadangan, kabel jack']},
+{id:3,n:'Portable Speaker',c:0,p:100000,u:'unit/hari',s:5,a:'spk',sp:['Daya: ±100 W','Input: Bluetooth, AUX, USB','Baterai: ±6 jam']},
+{id:4,n:'Speaker + Microphone Set',c:0,p:150000,u:'set/hari',s:4,a:'spk',sp:['1 speaker aktif + 1 mic wireless','Cocok untuk ruangan hingga ±100 orang']},
+{id:5,n:'Megaphone / TOA',c:4,p:50000,u:'unit/hari',s:8,a:'mega',sp:['Daya: ±25 W','Jangkauan: ±500 m','Fitur: sirine, rekam']},
+{id:6,n:'DSLR Camera',c:1,p:200000,u:'unit/hari',s:3,a:'cam',sp:['Brand & tipe: (isi)','Sensor: APS-C / full frame','Isi paket: lensa kit, baterai, charger, memory card']},
+{id:7,n:'Mirrorless Camera',c:1,p:250000,u:'unit/hari',s:3,a:'cam',sp:['Brand & tipe: (isi)','Resolusi: ±24 MP','Isi paket: lensa kit, 2 baterai, memory card']},
+{id:8,n:'Camera Lens',c:1,p:100000,u:'unit/hari',s:4,a:'lens',sp:['Pilihan: 50 mm, 18–55 mm, 70–200 mm','Mount menyesuaikan kamera']},
+{id:9,n:'Tripod',c:1,p:30000,u:'unit/hari',s:8,a:'tri',sp:['Tinggi maks ±160 cm','Beban hingga 5 kg','Dilengkapi tas']},
+{id:10,n:'Projector',c:5,p:150000,u:'unit/hari',s:4,a:'proj',sp:['Kecerahan: ±3000 lumens','Input: HDMI, VGA','Isi paket: kabel power, kabel HDMI']},
+{id:11,n:'Karpet Event',c:3,p:0,u:'sesuai ukuran',s:10,a:'carp',sp:['Warna: merah, hitam, abu','Harga menyesuaikan ukuran, hubungi admin']},
+{id:12,n:'Lighting Set',c:2,p:150000,u:'set/hari',s:5,a:'light',sp:['4 LED par light + stand','Kontrol DMX / auto','Isi paket: kabel dan power']}];
+const PK=[
+['Seminar Package','Rp350.000',['2 Wireless Microphone','2 Speaker','1 Projector','1 Layar Proyektor']],
+['Campus Event Package','Rp400.000',['5 unit HT','2 Megaphone','1 Sound System','1 Microphone Set']],
+['Documentation Package','Rp500.000',['1 Mirrorless Camera','1 Camera Lens','1 Tripod','1 Stabilizer']],
+['Organization Package','Rp300.000',['10 unit HT','1 Megaphone','1 Portable Speaker','1 Microphone']]];
+const FAQ=[['Bagaimana cara menyewa barang?','Pilih produk, tentukan jumlah dan tanggal, isi data singkat, lalu kirim pesanan lewat WhatsApp. Admin akan mengonfirmasi.'],['Apakah bisa menyewa lebih dari satu jenis barang?','Bisa. Kirim satu pesanan per produk, atau pilih paket yang sudah berisi beberapa alat.'],['Bagaimana sistem pembayaran?','Transfer atau tunai saat pengambilan. Detail pembayaran dikirim admin setelah pesanan dikonfirmasi.'],['Apakah tersedia layanan pengantaran?','Tersedia untuk area tertentu dengan biaya tambahan. Tanyakan ke admin.'],['Bagaimana jika barang mengalami kerusakan?','Kerusakan akibat pemakaian ditanggung penyewa sesuai biaya perbaikan. Cek kondisi barang bersama saat serah terima.'],['Apakah ada minimal durasi penyewaan?','Minimal 1 hari. Durasi lain bisa didiskusikan.'],['Apakah bisa membatalkan pesanan?','Bisa, maksimal H-2 sebelum tanggal sewa. Hubungi admin lewat WhatsApp.'],['Apakah tersedia harga khusus untuk organisasi mahasiswa?','Ada. Sebutkan nama organisasi saat pesan, admin akan memberi penawaran.']];
+
+/* Ilustrasi produk (SVG sederhana). Ganti dengan foto asli lewat <img> saat sudah ada. */
+const S='fill="none" stroke="#2B1B12" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"';
+const ART={
+ht:`<g ${S}><rect x="38" y="30" width="24" height="90" rx="6" fill="#F2D56B"/><path d="M50 30V12"/><rect x="43" y="42" width="14" height="14" rx="2"/><path d="M43 70h14M43 78h14M43 86h14"/></g>`,
+mic:`<g ${S}><circle cx="50" cy="32" r="18" fill="#F2D56B"/><path d="M40 26h20M38 34h24M44 47l-4 18h20l-4-18"/><rect x="42" y="65" width="16" height="50" rx="6"/></g>`,
+spk:`<g ${S}><rect x="25" y="14" width="50" height="92" rx="8" fill="#F2D56B"/><circle cx="50" cy="40" r="10"/><circle cx="50" cy="78" r="16"/><circle cx="50" cy="78" r="5"/></g>`,
+mega:`<g ${S}><path d="M22 52l40-26v62L22 66z" fill="#F2D56B"/><rect x="12" y="50" width="12" height="18" rx="3"/><path d="M62 38c12 6 12 30 0 36M30 68l6 26h12l-4-20"/></g>`,
+cam:`<g ${S}><rect x="12" y="38" width="76" height="50" rx="8" fill="#F2D56B"/><path d="M34 38l5-10h22l5 10"/><circle cx="50" cy="63" r="17"/><circle cx="50" cy="63" r="7"/></g>`,
+lens:`<g ${S}><rect x="26" y="26" width="48" height="68" rx="6" fill="#F2D56B"/><path d="M26 44h48M26 76h48"/><circle cx="50" cy="60" r="6"/></g>`,
+tri:`<g ${S}><rect x="34" y="14" width="32" height="18" rx="4" fill="#F2D56B"/><path d="M50 32v34M50 66L24 112M50 66l26 46M50 66v46"/></g>`,
+proj:`<g ${S}><rect x="10" y="40" width="80" height="40" rx="8" fill="#F2D56B"/><circle cx="32" cy="60" r="12"/><circle cx="32" cy="60" r="4"/><path d="M60 54h20M60 64h20M24 80v8M76 80v8"/></g>`,
+carp:`<g ${S}><path d="M10 82l16-36h56l8 36z" fill="#F2D56B"/><path d="M18 66h72M24 54h58"/></g>`,
+light:`<g ${S}><rect x="30" y="20" width="40" height="34" rx="6" fill="#F2D56B"/><circle cx="42" cy="37" r="5"/><circle cx="58" cy="37" r="5"/><path d="M50 54v22M50 76L28 110M50 76l22 34"/></g>`};
+const art=k=>`<svg viewBox="0 0 100 124" aria-hidden="true">${ART[k]}</svg>`;
+
+document.getElementById('stage').innerHTML=`<svg viewBox="0 0 300 220" aria-hidden="true" style="width:90%"><g transform="translate(10 40) scale(1.1)" opacity=".95">${['mic','cam','spk','ht'].map((k,i)=>`<g transform="translate(${i*62} ${i%2?10:0}) scale(.62)" style="color:#F2D56B">${ART[k].replace(/#2B1B12/g,'#FAF3E3').replace('fill="#F2D56B"','fill="#F2D56B"')}</g>`).join('')}</g></svg>`;
+
+let cat=-1,q='',all=false;
+const cats=document.getElementById('cats');
+const ca=['spk','cam','light','carp','ht','proj','tri'];
+cats.innerHTML=CATS.map((c,i)=>`<button class="cat" data-c="${i}"><div class="im">${art(ca[i])}</div><b>${c}</b><small>${P.filter(p=>p.c==i).length} produk unggulan</small></button>`).join('');
+document.getElementById('fcats').innerHTML=CATS.slice(0,5).map(c=>`<li>${c}</li>`).join('');
+const bar=document.getElementById('bar');
+bar.insertAdjacentHTML('afterbegin',['Semua',...CATS.map(c=>c.split(' ')[0].replace('&','').trim()||c)].map((c,i)=>`<button class="chip${i?'':' on'}" data-f="${i-1}">${c}</button>`).join(''));
+function booked(id,s,e){let b=[];try{b=JSON.parse(localStorage.getItem('bk')||'[]')}catch(_){}
+ const demo=[{id:1,s:'2026-12-10',e:'2026-12-12',q:8}];
+ return demo.concat(b).filter(x=>x.id==id&&x.s<=e&&x.e>=s).reduce((a,x)=>a+x.q,0)}
+function avail(p){return p.s-booked(p.id,'0000','9999')>0}
+function render(){
+ let l=P.filter(p=>(cat<0||p.c==cat)&&(p.n+' '+CATS[p.c]).toLowerCase().includes(q));
+ const tot=l.length;if(!all&&cat<0&&!q)l=l.slice(0,8);
+ document.getElementById('grid').innerHTML=l.map(p=>`<article class="card"><div class="im">${art(p.a)}</div><small>${CATS[p.c]}</small><h3>${p.n}</h3><div class="pr">${p.p?rp(p.p):'Sesuai ukuran'} <span class="mut" style="font-weight:400;font-size:13px">${p.p?'/ '+p.u:''}</span></div>${avail(p)?'<span class="ok">Tersedia</span>':'<span class="no">Sedang disewa</span>'}<div class="a"><button class="btn" data-d="${p.id}">Lihat Detail</button><button class="btn f" data-book="${p.id}">Sewa Sekarang</button></div></article>`).join('')||'<p class="mut">Produk tidak ditemukan. Coba kata kunci lain atau pilih Semua.</p>';
+ document.getElementById('more').style.display=(all||cat>=0||q||tot<=8)?'none':'';
+ bar.querySelectorAll('.chip').forEach(c=>c.classList.toggle('on',c.dataset.f==cat))}
+bar.onclick=e=>{const f=e.target.dataset.f;if(f!==undefined){cat=+f;render()}};
+cats.onclick=e=>{const b=e.target.closest('.cat');if(b){cat=+b.dataset.c;render();document.getElementById('katalog').scrollIntoView()}};
+document.getElementById('q').oninput=e=>{q=e.target.value.toLowerCase();render()};
+document.getElementById('more').onclick=()=>{all=true;render()};
+render();
+
+document.getElementById('pk').innerHTML=PK.map((p,i)=>`<div><h3>${p[0]}</h3><div class="p">${p[1]} <span style="font-weight:400;font-size:13px;opacity:.7">(placeholder)</span></div><ul>${p[2].map(x=>`<li>${x}</li>`).join('')}</ul><a class="btn ${i?'':'y'}" href="https://wa.me/${WA}?text=${encodeURIComponent('Halo, saya mau konsultasi '+p[0])}" target="_blank" rel="noopener">Konsultasi Paket</a></div>`).join('');
+document.getElementById('faqs').innerHTML=FAQ.map(f=>`<details><summary>${f[0]}</summary><p>${f[1]}</p></details>`).join('');
+document.getElementById('konsul').href='https://wa.me/'+WA+'?text='+encodeURIComponent('Halo, saya mau konsultasi kebutuhan event.');
+const lk=document.getElementById('links');document.getElementById('burger').onclick=()=>lk.classList.toggle('o');lk.onclick=e=>{if(e.target.tagName=='A')lk.classList.remove('o')};
+
+const dlg=document.getElementById('dlg'),mb=document.getElementById('mb');
+function detail(id){const p=P.find(x=>x.id==id);
+ mb.innerHTML=`<button class="x" onclick="dlg.close()" aria-label="Tutup">×</button><div class="card"><div class="im" style="max-height:240px">${art(p.a)}</div></div><h3 style="margin-top:16px">${p.n}</h3><div class="mut">${CATS[p.c]}</div><p style="margin-top:8px"><b>${p.p?rp(p.p):'Sesuai ukuran'}</b> ${p.p?'/ '+p.u:''}</p><ul class="sp">${p.sp.map(s=>`<li>${s}</li>`).join('')}<li>Kondisi: dicek sebelum disewakan</li><li>Ketentuan: dijaga selama pemakaian; kerusakan atau kehilangan ditanggung penyewa</li><li>Stok: ${p.s} unit</li></ul><button class="btn f" onclick="book(${p.id})">Sewa Sekarang</button>`;dlg.showModal()}
+function book(id){const cur=id||1;
+ mb.innerHTML=`<button class="x" onclick="dlg.close()" aria-label="Tutup">×</button><h3>Booking</h3><div class="mut">Isi data, cek ketersediaan, lalu kirim lewat WhatsApp.</div>
+ <label>Produk</label><select id="bp">${P.map(p=>`<option value="${p.id}" ${p.id==cur?'selected':''}>${p.n}</option>`).join('')}</select>
+ <div class="r2"><div><label>Jumlah unit</label><input id="bq" type="number" min="1" value="1"></div><div><label>Nama penyewa</label><input id="bn"></div></div>
+ <div class="r2"><div><label>Tanggal mulai sewa</label><input id="bs" type="date"></div><div><label>Tanggal pengembalian</label><input id="be" type="date"></div></div>
+ <div class="r2"><div><label>Nomor WhatsApp</label><input id="bw" inputmode="tel"></div><div><label>Organisasi / instansi</label><input id="bo"></div></div>
+ <label>Nama event</label><input id="bv"><label>Catatan tambahan</label><textarea id="bt" rows="2"></textarea>
+ <div class="est"><div class="mut" id="bl">Pilih tanggal untuk melihat estimasi.</div><b id="bc">—</b><div id="ba" style="font-size:14px;margin-top:4px"></div></div>
+ <button class="btn f" id="bgo" style="width:100%">Pesan via WhatsApp</button>`;
+ const g=i=>document.getElementById(i);
+ const t=new Date().toISOString().slice(0,10);g('bs').min=t;g('be').min=t;
+ function calc(){const p=P.find(x=>x.id==g('bp').value),n=+g('bq').value||1,s=g('bs').value,e=g('be').value;
+  if(!s||!e||e<s){g('bc').textContent='—';g('bl').textContent=e<s?'Tanggal kembali harus setelah tanggal mulai.':'Pilih tanggal untuk melihat estimasi.';g('ba').textContent='';return null}
+  const d=Math.max(1,Math.round((new Date(e)-new Date(s))/864e5)),free=p.s-booked(p.id,s,e),ok=n<=free;
+  g('bl').textContent=`${n} unit × ${d} hari`+(p.p?` × ${rp(p.p)}`:'');
+  g('bc').textContent=p.p?rp(p.p*n*d):'Dikonfirmasi admin';
+  g('ba').innerHTML=ok?`<span class="ok">Tersedia (${free} unit kosong di tanggal ini)</span>`:`<span class="no">Hanya ${Math.max(0,free)} unit kosong di tanggal ini. Kurangi jumlah atau ganti tanggal.</span>`;
+  return {p,n,s,e,d,ok}}
+ ['bp','bq','bs','be'].forEach(i=>g(i).oninput=calc);
+ g('bgo').onclick=()=>{const r=calc();if(!r){alert('Lengkapi tanggal mulai dan pengembalian dulu.');return}
+  if(!r.ok){alert('Jumlah melebihi stok di tanggal tersebut.');return}
+  if(!g('bn').value||!g('bw').value){alert('Nama dan nomor WhatsApp wajib diisi.');return}
+  try{const b=JSON.parse(localStorage.getItem('bk')||'[]');b.push({id:r.p.id,s:r.s,e:r.e,q:r.n});localStorage.setItem('bk',JSON.stringify(b))}catch(_){}
+  const m=`Halo, saya mau sewa:\nProduk: ${r.p.n}\nJumlah: ${r.n} unit\nTanggal: ${r.s} s/d ${r.e} (${r.d} hari)\nEstimasi: ${g('bc').textContent}\nNama: ${g('bn').value}\nWA: ${g('bw').value}\nOrganisasi: ${g('bo').value}\nEvent: ${g('bv').value}\nCatatan: ${g('bt').value}`;
+  window.open('https://wa.me/'+WA+'?text='+encodeURIComponent(m),'_blank');dlg.close();render()};
+ if(!dlg.open)dlg.showModal()}
+document.addEventListener('click',e=>{const d=e.target.closest('[data-d]'),b=e.target.closest('[data-book]');
+ if(d)detail(d.dataset.d);else if(b)book(+b.dataset.book||0)});
+</script></body></html>
