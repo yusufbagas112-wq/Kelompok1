@@ -1,0 +1,798 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PanitiaOS // All-in-One Campus Event Operating System</title>
+  <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
+  <style>
+    @media print {
+      body { background: white !important; color: black !important; }
+      .no-print { display: none !important; }
+    }
+    .bauhaus-grid {
+      background-size: 20px 20px;
+      background-image: 
+        linear-gradient(to right, rgba(0, 0, 0, 0.06) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(0, 0, 0, 0.06) 1px, transparent 1px);
+    }
+  </style>
+</head>
+<body class="bg-neutral-100 text-black font-sans antialiased min-h-screen selection:bg-black selection:text-white">
+
+  <!-- TOP BAR / TICKER -->
+  <aside class="bg-black text-white text-[11px] font-mono py-1.5 px-4 flex justify-between items-center tracking-wider uppercase border-b-2 border-black">
+    <div class="flex items-center gap-3">
+      <span class="bg-white text-black px-1.5 py-0.5 font-bold font-mono">LIVE DEMO</span>
+      <span class="hidden sm:inline">PANITIAOS v1.0.4 &bull; WORKSPACE KEPANITIAAN BEM/HIMA</span>
+    </div>
+    <div class="flex items-center gap-4">
+      <span>EVENT AKTIF: <strong>FESTIVAL BUDAYA KAMPUS 2026</strong></span>
+      <span class="hidden md:inline">STATUS: REGISTRATION OPEN</span>
+    </div>
+  </aside>
+
+  <!-- NAVIGATION HEADER -->
+  <header class="bg-white border-b-4 border-black px-4 sm:px-8 py-4 sticky top-0 z-30">
+    <div class="max-w-7xl mx-auto flex flex-wrap justify-between items-center gap-4">
+      <div class="flex items-center gap-3">
+        <div class="w-9 h-9 bg-black text-white flex items-center justify-center font-black font-mono text-xl border-2 border-black">
+          P
+        </div>
+        <div>
+          <div class="flex items-center gap-2">
+            <h1 class="text-xl sm:text-2xl font-black uppercase tracking-tighter leading-none">PANITIA<span class="bg-black text-white px-1 ml-0.5">OS</span></h1>
+            <span class="text-[10px] font-mono border border-black px-1 uppercase font-bold">SAAS</span>
+          </div>
+          <p class="text-[10px] font-mono text-neutral-600 uppercase tracking-widest">Operating System Panitia Kampus</p>
+        </div>
+      </div>
+
+      <!-- MAIN TABS -->
+      <nav class="flex flex-wrap items-center gap-1 sm:gap-2 text-xs font-mono font-bold uppercase">
+        <button onclick="switchTab('dashboard')" id="tab-dashboard" class="nav-tab border-2 border-black bg-black text-white px-3 py-1.5 hover:bg-neutral-800 transition">
+          1. OVERVIEW
+        </button>
+        <button onclick="switchTab('sponsor')" id="tab-sponsor" class="nav-tab border-2 border-black bg-white text-black px-3 py-1.5 hover:bg-neutral-200 transition">
+          2. SPONSOR CRM
+        </button>
+        <button onclick="switchTab('ticketing')" id="tab-ticketing" class="nav-tab border-2 border-black bg-white text-black px-3 py-1.5 hover:bg-neutral-200 transition">
+          3. TIKET &amp; CHECK-IN
+        </button>
+        <button onclick="switchTab('lpj')" id="tab-lpj" class="nav-tab border-2 border-black bg-white text-black px-3 py-1.5 hover:bg-neutral-200 transition">
+          4. LPJ &amp; NOTA SCANNER
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- MAIN WRAPPER -->
+  <main class="max-w-7xl mx-auto p-4 sm:p-8">
+
+    <!-- ==============================================
+         TAB 1: OVERVIEW DASHBOARD
+    =============================================== -->
+    <div id="view-dashboard" class="tab-view space-y-6">
+      
+      <!-- HERO BANNER -->
+      <div class="bg-white border-4 border-black p-6 sm:p-8 relative">
+        <div class="flex flex-col md:flex-row justify-between items-start md:items-end gap-4 border-b-2 border-black pb-4">
+          <div>
+            <span class="inline-block bg-black text-white text-xs font-mono font-black uppercase px-2 py-0.5 mb-2">
+              EVENT MISSION CONTROL
+            </span>
+            <h2 class="text-3xl sm:text-5xl font-black uppercase tracking-tighter leading-none">
+              FESTIVAL BUDAYA KAMPUS 2026
+            </h2>
+            <p class="text-xs sm:text-sm font-mono text-neutral-700 mt-2">
+              Penyelenggara: <strong>BEM Fakultas &bull; Divisi Acara &amp; Danus</strong> &bull; Target H-14 Pelaksanaan
+            </p>
+          </div>
+          <div class="flex gap-2 font-mono text-xs">
+            <button onclick="switchTab('ticketing')" class="bg-black text-white px-4 py-2 font-bold hover:bg-neutral-800 border-2 border-black">
+              + JUAL TIKET BARU
+            </button>
+            <button onclick="switchTab('lpj')" class="bg-white text-black px-4 py-2 font-bold hover:bg-neutral-200 border-2 border-black">
+              + SCAN NOTA BIAYA
+            </button>
+          </div>
+        </div>
+
+        <!-- 4 KEY KPI METRICS -->
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-3 pt-6">
+          <div class="border-2 border-black p-4 bg-neutral-50">
+            <div class="text-[10px] font-mono uppercase text-neutral-600 font-bold">TOTAL DANA TERKUMPUL</div>
+            <div class="text-2xl sm:text-3xl font-black font-mono tracking-tight mt-1" id="kpi-dana">Rp 48.750.000</div>
+            <div class="text-[10px] font-mono text-neutral-700 mt-1">Target: Rp 60.000.000 (81%)</div>
+          </div>
+          <div class="border-2 border-black p-4 bg-white">
+            <div class="text-[10px] font-mono uppercase text-neutral-600 font-bold">SPONSOR DEAL</div>
+            <div class="text-2xl sm:text-3xl font-black font-mono tracking-tight mt-1">6 / 14 Brand</div>
+            <div class="text-[10px] font-mono text-neutral-700 mt-1">Pipeline: Rp 28.500.000</div>
+          </div>
+          <div class="border-2 border-black p-4 bg-neutral-50">
+            <div class="text-[10px] font-mono uppercase text-neutral-600 font-bold">TIKET TERJUAL (QRIS)</div>
+            <div class="text-2xl sm:text-3xl font-black font-mono tracking-tight mt-1" id="kpi-tiket">425 / 500</div>
+            <div class="text-[10px] font-mono text-neutral-700 mt-1">Sisa 75 Tiket Early Bird</div>
+          </div>
+          <div class="border-2 border-black p-4 bg-white">
+            <div class="text-[10px] font-mono uppercase text-neutral-600 font-bold">REALISASI NOTA LPJ</div>
+            <div class="text-2xl sm:text-3xl font-black font-mono tracking-tight mt-1" id="kpi-lpj">Rp 21.420.000</div>
+            <div class="text-[10px] font-mono text-neutral-700 mt-1">18 Struk lolos verifikasi rektorat</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- WORKSPACE SHORTCUTS & ACTIVITY LOG -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        
+        <!-- FEATURE HIGHLIGHT 1 -->
+        <div class="border-4 border-black bg-white p-5 flex flex-col justify-between">
+          <div>
+            <div class="flex justify-between items-center border-b-2 border-black pb-2 mb-3">
+              <span class="bg-black text-white text-xs font-mono font-bold px-2 py-0.5">MODUL 01</span>
+              <span class="text-xs font-mono font-bold uppercase">DANUS CRM</span>
+            </div>
+            <h3 class="text-lg font-black uppercase mb-2">SPONSORSHIP PIPELINE</h3>
+            <p class="text-xs text-neutral-700 leading-relaxed mb-4">
+              Database 100+ kontak PIC Brand (FMCG, Telco, Fintech) siap proposal, otomatis tracking status negosiasi, dan reminder follow-up WhatsApp.
+            </p>
+          </div>
+          <button onclick="switchTab('sponsor')" class="w-full border-2 border-black bg-black text-white text-xs font-mono font-bold py-2 uppercase hover:bg-neutral-800">
+            Buka Database Sponsor &rarr;
+          </button>
+        </div>
+
+        <!-- FEATURE HIGHLIGHT 2 -->
+        <div class="border-4 border-black bg-white p-5 flex flex-col justify-between">
+          <div>
+            <div class="flex justify-between items-center border-b-2 border-black pb-2 mb-3">
+              <span class="bg-black text-white text-xs font-mono font-bold px-2 py-0.5">MODUL 02</span>
+              <span class="text-xs font-mono font-bold uppercase">TICKETING</span>
+            </div>
+            <h3 class="text-lg font-black uppercase mb-2">E-TICKET QR WHATSAPP</h3>
+            <p class="text-xs text-neutral-700 leading-relaxed mb-4">
+              Form pendaftaran tanpa ribet login, integrasi QRIS instan, tiket digital langsung terkirim ke WhatsApp peserta, dan check-in gate scanner.
+            </p>
+          </div>
+          <button onclick="switchTab('ticketing')" class="w-full border-2 border-black bg-black text-white text-xs font-mono font-bold py-2 uppercase hover:bg-neutral-800">
+            Kelola Tiket &amp; Gate &rarr;
+          </button>
+        </div>
+
+        <!-- FEATURE HIGHLIGHT 3 -->
+        <div class="border-4 border-black bg-white p-5 flex flex-col justify-between">
+          <div>
+            <div class="flex justify-between items-center border-b-2 border-black pb-2 mb-3">
+              <span class="bg-black text-white text-xs font-mono font-bold px-2 py-0.5">MODUL 03</span>
+              <span class="text-xs font-mono font-bold uppercase">KEUANGAN</span>
+            </div>
+            <h3 class="text-lg font-black uppercase mb-2">LPJ / SPJ AUTO-GENERATOR</h3>
+            <p class="text-xs text-neutral-700 leading-relaxed mb-4">
+              Foto struk nota belanja konsumsi &amp; sewa alat, AI OCR otomatis catat tanggal &amp; nominal, siap ekspor format baku laporan rektorat.
+            </p>
+          </div>
+          <button onclick="switchTab('lpj')" class="w-full border-2 border-black bg-black text-white text-xs font-mono font-bold py-2 uppercase hover:bg-neutral-800">
+            Buka Generator LPJ &rarr;
+          </button>
+        </div>
+
+      </div>
+
+    </div>
+
+    <!-- ==============================================
+         TAB 2: SPONSOR CRM
+    =============================================== -->
+    <div id="view-sponsor" class="tab-view space-y-6 hidden">
+      
+      <div class="bg-white border-4 border-black p-6">
+        <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 border-b-2 border-black pb-4 mb-4">
+          <div>
+            <div class="inline-block bg-black text-white text-xs font-mono font-black uppercase px-2 py-0.5 mb-1">
+              DIVISI DANUS &amp; SPONSORSHIP
+            </div>
+            <h2 class="text-2xl sm:text-3xl font-black uppercase tracking-tight">
+              DATABASE &amp; PIPELINE SPONSOR
+            </h2>
+          </div>
+          <div class="flex gap-2 font-mono text-xs">
+            <button onclick="openAddSponsorModal()" class="border-2 border-black bg-black text-white px-3 py-1.5 font-bold hover:bg-neutral-800">
+              + TAMBAH PROSPEK SPONSOR
+            </button>
+          </div>
+        </div>
+
+        <!-- PIPELINE STATUS COLUMNS -->
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
+          
+          <!-- COL 1: PROSPEK -->
+          <div class="border-2 border-black p-3 bg-neutral-50 flex flex-col">
+            <div class="flex justify-between items-center border-b border-black pb-1.5 mb-3 font-mono text-xs font-bold">
+              <span>1. PROSPECTING</span>
+              <span class="bg-black text-white px-1.5 py-0.2" id="cnt-prospek">2</span>
+            </div>
+            <div class="space-y-3" id="col-prospect">
+              <div class="border border-black bg-white p-3 text-xs space-y-1">
+                <div class="flex justify-between font-bold">
+                  <span>Nutrifood (L-Men)</span>
+                  <span class="font-mono text-[10px] bg-neutral-200 px-1">FMCG</span>
+                </div>
+                <div class="text-[11px] text-neutral-600">PIC: Kak Ardi (Brand Exec)</div>
+                <div class="font-mono font-bold text-neutral-900">Target: Rp 5.000.000</div>
+                <div class="pt-2 flex justify-between items-center border-t border-neutral-200">
+                  <span class="text-[10px] font-mono text-neutral-500">Draft Proposal</span>
+                  <button onclick="advanceSponsor(this, 'proposal')" class="font-mono font-bold text-[10px] underline hover:text-blue-600">Kirim &rarr;</button>
+                </div>
+              </div>
+              <div class="border border-black bg-white p-3 text-xs space-y-1">
+                <div class="flex justify-between font-bold">
+                  <span>Emina Cosmetics</span>
+                  <span class="font-mono text-[10px] bg-neutral-200 px-1">BEAUTY</span>
+                </div>
+                <div class="text-[11px] text-neutral-600">PIC: Kak Sarah (Youth Mkt)</div>
+                <div class="font-mono font-bold text-neutral-900">Target: Rp 7.500.000</div>
+                <div class="pt-2 flex justify-between items-center border-t border-neutral-200">
+                  <span class="text-[10px] font-mono text-neutral-500">Riset PIC</span>
+                  <button onclick="advanceSponsor(this, 'proposal')" class="font-mono font-bold text-[10px] underline hover:text-blue-600">Kirim &rarr;</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- COL 2: PROPOSAL DIKIRIM -->
+          <div class="border-2 border-black p-3 bg-neutral-50 flex flex-col">
+            <div class="flex justify-between items-center border-b border-black pb-1.5 mb-3 font-mono text-xs font-bold">
+              <span>2. PROPOSAL SENT</span>
+              <span class="bg-black text-white px-1.5 py-0.2" id="cnt-sent">2</span>
+            </div>
+            <div class="space-y-3" id="col-proposal">
+              <div class="border border-black bg-white p-3 text-xs space-y-1">
+                <div class="flex justify-between font-bold">
+                  <span>Bank BCA (myBCA)</span>
+                  <span class="font-mono text-[10px] bg-neutral-200 px-1">BANK</span>
+                </div>
+                <div class="text-[11px] text-neutral-600">Proposal masuk 25 Nov</div>
+                <div class="font-mono font-bold text-neutral-900">Target: Rp 15.000.000</div>
+                <div class="pt-2 flex justify-between items-center border-t border-neutral-200">
+                  <span class="text-[10px] font-mono text-orange-600 font-bold">Review Legal</span>
+                  <button onclick="advanceSponsor(this, 'nego')" class="font-mono font-bold text-[10px] underline hover:text-blue-600">Nego &rarr;</button>
+                </div>
+              </div>
+              <div class="border border-black bg-white p-3 text-xs space-y-1">
+                <div class="flex justify-between font-bold">
+                  <span>By.U (Telkomsel)</span>
+                  <span class="font-mono text-[10px] bg-neutral-200 px-1">TELCO</span>
+                </div>
+                <div class="text-[11px] text-neutral-600">Proposal masuk 27 Nov</div>
+                <div class="font-mono font-bold text-neutral-900">Target: Rp 6.000.000 + Booth</div>
+                <div class="pt-2 flex justify-between items-center border-t border-neutral-200">
+                  <span class="text-[10px] font-mono text-neutral-500">Menunggu PIC</span>
+                  <button onclick="advanceSponsor(this, 'nego')" class="font-mono font-bold text-[10px] underline hover:text-blue-600">Nego &rarr;</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- COL 3: NEGOSIASI & MOU -->
+          <div class="border-2 border-black p-3 bg-neutral-50 flex flex-col">
+            <div class="flex justify-between items-center border-b border-black pb-1.5 mb-3 font-mono text-xs font-bold">
+              <span>3. NEGOTIATION / MOU</span>
+              <span class="bg-black text-white px-1.5 py-0.2" id="cnt-nego">1</span>
+            </div>
+            <div class="space-y-3" id="col-nego">
+              <div class="border border-black bg-white p-3 text-xs space-y-1">
+                <div class="flex justify-between font-bold">
+                  <span>Kopi Kenangan</span>
+                  <span class="font-mono text-[10px] bg-neutral-200 px-1">F&amp;B</span>
+                </div>
+                <div class="text-[11px] text-neutral-600">Tier: Gold Sponsor</div>
+                <div class="font-mono font-bold text-neutral-900">Deal: Rp 10.000.000 + 300 Cups</div>
+                <div class="pt-2 flex justify-between items-center border-t border-neutral-200">
+                  <span class="text-[10px] font-mono text-neutral-700">Ttd MoU Ketua BEM</span>
+                  <button onclick="advanceSponsor(this, 'deal')" class="font-mono font-bold text-[10px] bg-black text-white px-1.5 py-0.5">CLOSING DEAL &check;</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- COL 4: DEAL & CAIR -->
+          <div class="border-2 border-black p-3 bg-neutral-100 flex flex-col">
+            <div class="flex justify-between items-center border-b border-black pb-1.5 mb-3 font-mono text-xs font-bold">
+              <span>4. DEAL / DANA CAIR</span>
+              <span class="bg-black text-white px-1.5 py-0.2" id="cnt-deal">2</span>
+            </div>
+            <div class="space-y-3" id="col-deal">
+              <div class="border-2 border-black bg-white p-3 text-xs space-y-1">
+                <div class="flex justify-between font-bold">
+                  <span>Indomie (Indofood)</span>
+                  <span class="font-mono text-[10px] bg-black text-white px-1">PAID</span>
+                </div>
+                <div class="text-[11px] text-neutral-600">Transfer Mandiri Panitia</div>
+                <div class="font-mono font-black text-sm">Rp 12.500.000</div>
+                <div class="pt-2 text-[10px] font-mono text-neutral-500 border-t border-neutral-200">
+                  Kewajiban: Umbul-umbul 20 titik
+                </div>
+              </div>
+              <div class="border-2 border-black bg-white p-3 text-xs space-y-1">
+                <div class="flex justify-between font-bold">
+                  <span>Wardah Beauty</span>
+                  <span class="font-mono text-[10px] bg-black text-white px-1">PAID</span>
+                </div>
+                <div class="text-[11px] text-neutral-600">Transfer BCA Panitia</div>
+                <div class="font-mono font-black text-sm">Rp 8.000.000</div>
+                <div class="pt-2 text-[10px] font-mono text-neutral-500 border-t border-neutral-200">
+                  Kewajiban: Beauty Class 1 Jam
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+
+    <!-- ==============================================
+         TAB 3: TICKETING & GATE SCANNER
+    =============================================== -->
+    <div id="view-ticketing" class="tab-view space-y-6 hidden">
+      
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+        
+        <!-- FORM PESAN TIKET (SIMULASI ALUR PESERTA) -->
+        <div class="bg-white border-4 border-black p-6 flex flex-col justify-between">
+          <div>
+            <div class="border-b-2 border-black pb-3 mb-4">
+              <span class="bg-black text-white text-xs font-mono font-bold px-2 py-0.5">FRONTEND PESERTA</span>
+              <h3 class="text-xl font-black uppercase mt-1">E-TICKETING CHECKOUT</h3>
+              <p class="text-xs text-neutral-600">Simulasi beli tiket langsung via QRIS tanpa download aplikasi.</p>
+            </div>
+
+            <form onsubmit="handleBuyTicket(event)" class="space-y-3 text-xs font-mono">
+              <div>
+                <label class="block font-bold mb-1">NAMA LENGKAP MAHASISWA</label>
+                <input type="text" id="buyer-name" required placeholder="Contoh: Muhammad Syarif" class="w-full border-2 border-black p-2 focus:bg-neutral-50 outline-none">
+              </div>
+              <div>
+                <label class="block font-bold mb-1">NOMOR WHATSAPP (AKTIF)</label>
+                <input type="tel" id="buyer-wa" required placeholder="081234567890" class="w-full border-2 border-black p-2 focus:bg-neutral-50 outline-none">
+              </div>
+              <div>
+                <label class="block font-bold mb-1">ASAL KAMPUS / FAKULTAS</label>
+                <input type="text" id="buyer-univ" required placeholder="Universitas Diponegoro / Teknik" class="w-full border-2 border-black p-2 focus:bg-neutral-50 outline-none">
+              </div>
+              <div>
+                <label class="block font-bold mb-1">JENIS TIKET</label>
+                <select id="buyer-tier" class="w-full border-2 border-black p-2 bg-white font-bold outline-none">
+                  <option value="Presale 1 (Rp 35.000)">Presale 1 - Rp 35.000</option>
+                  <option value="VIP Access (Rp 60.000)">VIP Access + Goodie Bag - Rp 60.000</option>
+                  <option value="Bundle 3 Orang (Rp 90.000)">Bundle 3 Orang - Rp 90.000</option>
+                </select>
+              </div>
+
+              <div class="p-3 bg-neutral-100 border border-black text-[11px] space-y-1">
+                <div class="flex justify-between"><span>Biaya Tiket:</span><strong id="price-preview">Rp 35.000</strong></div>
+                <div class="flex justify-between text-neutral-500"><span>Fee Platform (PanitiaOS):</span><span>Rp 0 (Subsidi)</span></div>
+                <div class="flex justify-between border-t border-black pt-1 font-bold text-xs"><span>Total Bayar:</span><span id="total-preview">Rp 35.000</span></div>
+              </div>
+
+              <button type="submit" class="w-full border-2 border-black bg-black text-white font-bold py-2.5 uppercase hover:bg-neutral-800 text-sm">
+                BAYAR SEKARANG DENGAN QRIS &rarr;
+              </button>
+            </form>
+          </div>
+
+          <div class="mt-4 pt-3 border-t border-neutral-300 text-[11px] font-mono text-neutral-600">
+            &check; E-Ticket ber-QR Code unik langsung ter-generate dan siap discan di pintu masuk.
+          </div>
+        </div>
+
+        <!-- DAFTAR PESERTA & GATE CHECK-IN SCANNER -->
+        <div class="lg:col-span-2 bg-white border-4 border-black p-6 flex flex-col justify-between">
+          <div>
+            <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3 border-b-2 border-black pb-3 mb-4">
+              <div>
+                <span class="bg-black text-white text-xs font-mono font-bold px-2 py-0.5">MEJA REGISTRASI GATE</span>
+                <h3 class="text-xl font-black uppercase mt-1">DAFTAR PESERTA &amp; SCANNER</h3>
+              </div>
+              <div class="flex items-center gap-2">
+                <input type="text" id="search-ticket" onkeyup="filterTickets()" placeholder="Cari Kode Tiket / Nama..." class="border-2 border-black text-xs font-mono p-1.5 outline-none">
+              </div>
+            </div>
+
+            <div class="overflow-x-auto">
+              <table class="w-full text-left font-mono text-xs border border-black">
+                <thead class="bg-black text-white">
+                  <tr>
+                    <th class="p-2 border border-black">KODE TIKET</th>
+                    <th class="p-2 border border-black">NAMA PESERTA</th>
+                    <th class="p-2 border border-black">TIER TIKET</th>
+                    <th class="p-2 border border-black">STATUS ENTRY</th>
+                    <th class="p-2 border border-black text-center">AKSI GATE</th>
+                  </tr>
+                </thead>
+                <tbody id="ticket-table-body">
+                  <tr class="border-b border-black hover:bg-neutral-50">
+                    <td class="p-2 font-bold font-mono">TK-90812</td>
+                    <td class="p-2">Bagas Wicaksono<br><span class="text-[10px] text-neutral-500">081298371827</span></td>
+                    <td class="p-2">Presale 1</td>
+                    <td class="p-2"><span class="bg-black text-white text-[10px] px-1 py-0.5">CHECKED IN</span></td>
+                    <td class="p-2 text-center text-neutral-400 font-bold">&check; Pukul 08:14</td>
+                  </tr>
+                  <tr class="border-b border-black hover:bg-neutral-50">
+                    <td class="p-2 font-bold font-mono">TK-90813</td>
+                    <td class="p-2">Nadia Rahmawati<br><span class="text-[10px] text-neutral-500">085712398411</span></td>
+                    <td class="p-2">VIP Access</td>
+                    <td class="p-2"><span class="bg-black text-white text-[10px] px-1 py-0.5">CHECKED IN</span></td>
+                    <td class="p-2 text-center text-neutral-400 font-bold">&check; Pukul 08:32</td>
+                  </tr>
+                  <tr class="border-b border-black hover:bg-neutral-50">
+                    <td class="p-2 font-bold font-mono">TK-90814</td>
+                    <td class="p-2">Dimas Arya Putra<br><span class="text-[10px] text-neutral-500">081387654321</span></td>
+                    <td class="p-2">Presale 1</td>
+                    <td class="p-2" id="status-TK-90814"><span class="border border-black text-[10px] px-1 py-0.5 bg-neutral-200">WAITING</span></td>
+                    <td class="p-2 text-center" id="action-TK-90814">
+                      <button onclick="checkInTicket('TK-90814')" class="border border-black bg-black text-white px-2 py-1 text-[11px] font-bold hover:bg-neutral-800">
+                        SCAN MASUK &check;
+                      </button>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- STATS FOOTER -->
+          <div class="mt-4 pt-3 border-t-2 border-black flex flex-wrap justify-between items-center text-xs font-mono">
+            <span>TOTAL TERVERIFIKASI: <strong id="verified-count">2</strong> / <span id="total-count">3</span> PESERTA</span>
+            <span class="text-neutral-600">GATE 1 - ENTRANCE HALL UTAMA</span>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+
+    <!-- ==============================================
+         TAB 4: LPJ & NOTA SCANNER
+    =============================================== -->
+    <div id="view-lpj" class="tab-view space-y-6 hidden">
+      
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+        
+        <!-- INPUT NOTA / SIMULATOR SCAN -->
+        <div class="bg-white border-4 border-black p-6">
+          <div class="border-b-2 border-black pb-3 mb-4">
+            <span class="bg-black text-white text-xs font-mono font-bold px-2 py-0.5">OCR SCANNER</span>
+            <h3 class="text-xl font-black uppercase mt-1">INPUT STRUK BELANJA</h3>
+            <p class="text-xs text-neutral-600">Cegah revisi LPJ rektorat dengan auto-categorize mata anggaran.</p>
+          </div>
+
+          <form onsubmit="handleScanReceipt(event)" class="space-y-3 text-xs font-mono">
+            <div>
+              <label class="block font-bold mb-1">DIVISI KEPANITIAAN</label>
+              <select id="receipt-div" class="w-full border-2 border-black p-2 bg-white font-bold outline-none">
+                <option value="Konsumsi">Divisi Konsumsi (Makan/Snack)</option>
+                <option value="Perlengkapan">Divisi Perlengkapan (Sewa Sound/Tenda)</option>
+                <option value="Pubdok">Divisi Pubdok (Cetak Banner/Id Card)</option>
+                <option value="Acara">Divisi Acara (Fee Guest Star/Juri)</option>
+                <option value="Sekretariat">Divisi Sekretariat (Jilid/Print Proposal)</option>
+              </select>
+            </div>
+            <div>
+              <label class="block font-bold mb-1">NAMA VENDOR / TOKO</label>
+              <input type="text" id="receipt-vendor" required placeholder="Contoh: RM Sederhana / Toko ATK Surya" class="w-full border-2 border-black p-2 focus:bg-neutral-50 outline-none">
+            </div>
+            <div>
+              <label class="block font-bold mb-1">NOMINAL TRANSAKSI (RP)</label>
+              <input type="number" id="receipt-amount" required placeholder="Contoh: 1450000" class="w-full border-2 border-black p-2 focus:bg-neutral-50 outline-none">
+            </div>
+            <div>
+              <label class="block font-bold mb-1">KETERANGAN PENGELUARAN</label>
+              <input type="text" id="receipt-desc" required placeholder="Nasi Kotak 50 Pax Pembicara & Panitia" class="w-full border-2 border-black p-2 focus:bg-neutral-50 outline-none">
+            </div>
+            <div>
+              <label class="block font-bold mb-1">SIMULASI UPLOAD FOTO STRUK</label>
+              <div class="border-2 border-dashed border-black p-3 text-center bg-neutral-50 cursor-pointer hover:bg-neutral-100">
+                <span class="block text-xs font-bold">[ FOTO STRUK TERCANTUM MATERAI/STEMPEL ]</span>
+                <span class="text-[10px] text-neutral-500">Auto-OCR scan tanggal, jam &amp; cap stempel vendor</span>
+              </div>
+            </div>
+
+            <button type="submit" class="w-full border-2 border-black bg-black text-white font-bold py-2.5 uppercase hover:bg-neutral-800 text-sm">
+              + SIMPAN &amp; VALIDASI NOTA KE LPJ &rarr;
+            </button>
+          </form>
+        </div>
+
+        <!-- TABEL LEMBAR PERTANGGUNGJAWABAN (LPJ) OTOMATIS -->
+        <div class="lg:col-span-2 bg-white border-4 border-black p-6 flex flex-col justify-between">
+          <div>
+            <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3 border-b-2 border-black pb-3 mb-4">
+              <div>
+                <span class="bg-black text-white text-xs font-mono font-bold px-2 py-0.5">REKAPITULASI RESMI</span>
+                <h3 class="text-xl font-black uppercase mt-1">DOKUMEN SPJ / LPJ REKTORAT</h3>
+              </div>
+              <button onclick="exportLPJ()" class="border-2 border-black bg-black text-white text-xs font-mono px-3 py-1.5 font-bold hover:bg-neutral-800">
+                &DownArrowBar; DOWNLOAD DOKUMEN LPJ (.PDF / .XLSX)
+              </button>
+            </div>
+
+            <div class="overflow-x-auto">
+              <table class="w-full text-left font-mono text-xs border border-black">
+                <thead class="bg-black text-white">
+                  <tr>
+                    <th class="p-2 border border-black">NO</th>
+                    <th class="p-2 border border-black">TANGGAL</th>
+                    <th class="p-2 border border-black">DIVISI</th>
+                    <th class="p-2 border border-black">URAIAN BELANJA</th>
+                    <th class="p-2 border border-black">VENDOR</th>
+                    <th class="p-2 border border-black text-right">JUMLAH (RP)</th>
+                    <th class="p-2 border border-black text-center">STATUS SPJ</th>
+                  </tr>
+                </thead>
+                <tbody id="lpj-table-body">
+                  <tr class="border-b border-black hover:bg-neutral-50">
+                    <td class="p-2">01</td>
+                    <td class="p-2">24 Nov 2026</td>
+                    <td class="p-2">Sekretariat</td>
+                    <td class="p-2">Cetak 10 Jilid Proposal Sponsor &amp; Map</td>
+                    <td class="p-2">Percetakan Kampus</td>
+                    <td class="p-2 text-right font-bold">250.000</td>
+                    <td class="p-2 text-center"><span class="bg-black text-white text-[10px] px-1">VALID REKTORAT</span></td>
+                  </tr>
+                  <tr class="border-b border-black hover:bg-neutral-50">
+                    <td class="p-2">02</td>
+                    <td class="p-2">26 Nov 2026</td>
+                    <td class="p-2">Pubdok</td>
+                    <td class="p-2">Cetak Backdrop Panggung 4x6m</td>
+                    <td class="p-2">Adhi Digital Print</td>
+                    <td class="p-2 text-right font-bold">720.000</td>
+                    <td class="p-2 text-center"><span class="bg-black text-white text-[10px] px-1">VALID REKTORAT</span></td>
+                  </tr>
+                  <tr class="border-b border-black hover:bg-neutral-50">
+                    <td class="p-2">03</td>
+                    <td class="p-2">28 Nov 2026</td>
+                    <td class="p-2">Perlengkapan</td>
+                    <td class="p-2">DP 50% Sewa Sound System 5000W &amp; Lighting</td>
+                    <td class="p-2">Citra Nada Production</td>
+                    <td class="p-2 text-right font-bold">6.500.000</td>
+                    <td class="p-2 text-center"><span class="bg-black text-white text-[10px] px-1">VALID REKTORAT</span></td>
+                  </tr>
+                </tbody>
+                <tfoot class="bg-neutral-100 font-bold border-t-2 border-black">
+                  <tr>
+                    <td colspan="5" class="p-2 text-right uppercase">TOTAL PENGELUARAN TERVERIFIKASI:</td>
+                    <td class="p-2 text-right font-mono text-sm" id="lpj-total-val">Rp 7.470.000</td>
+                    <td class="p-2 text-center text-[10px]">3 NOTA</td>
+                  </tr>
+                </tfoot>
+              </table>
+            </div>
+          </div>
+
+          <div class="mt-4 pt-3 border-t-2 border-black text-xs font-mono flex justify-between items-center bg-neutral-50 p-2">
+            <span>STANDARISASI PEDOMAN KEUANGAN KAMPUS: <strong>SUDAH SESUAI KETENTUAN WR II</strong></span>
+            <span class="text-neutral-500 font-bold">AUDIT READY</span>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+
+  </main>
+
+  <!-- MODAL NOTIFIKASI TIKET / POPUP SIMULASI -->
+  <div id="ticket-modal" class="fixed inset-0 bg-black bg-opacity-75 flex items-center justify-center p-4 z-50 hidden">
+    <div class="bg-white border-4 border-black max-w-md w-full p-6 text-center space-y-4">
+      <div class="inline-block bg-black text-white font-mono text-xs font-bold px-2 py-0.5 uppercase">
+        TRANSAKSI QRIS BERHASIL &check;
+      </div>
+      <h3 class="text-2xl font-black uppercase">E-TICKET RESMI TERBIT!</h3>
+      <div class="border-2 border-black p-4 bg-neutral-50 font-mono text-left text-xs space-y-1.5">
+        <div class="flex justify-between border-b border-neutral-300 pb-1">
+          <span class="text-neutral-500">KODE TIKET:</span>
+          <strong id="modal-code" class="text-sm">TK-90815</strong>
+        </div>
+        <div class="flex justify-between">
+          <span class="text-neutral-500">NAMA:</span>
+          <strong id="modal-name">Muhammad Syarif</strong>
+        </div>
+        <div class="flex justify-between">
+          <span class="text-neutral-500">WHATSAPP:</span>
+          <strong id="modal-wa">081234567890</strong>
+        </div>
+        <div class="flex justify-between">
+          <span class="text-neutral-500">TIER:</span>
+          <strong id="modal-tier">Presale 1</strong>
+        </div>
+        <div class="pt-3 text-center">
+          <!-- QR PLACEHOLDER GENERATOR -->
+          <div class="w-32 h-32 mx-auto bg-black text-white p-2 flex flex-col justify-center items-center text-[10px] font-mono border-2 border-black">
+            <span class="text-3xl mb-1">&#x25A3;</span>
+            <span>QR TIKET AKTIF</span>
+            <span class="text-[9px] text-neutral-300">ONE-TIME SCAN</span>
+          </div>
+        </div>
+      </div>
+      <p class="text-[11px] font-mono text-neutral-600">
+        Tiket digital ber-QR Code di atas juga telah otomatis dikirimkan ke WhatsApp peserta.
+      </p>
+      <button onclick="closeModal()" class="w-full border-2 border-black bg-black text-white font-mono font-bold py-2 uppercase hover:bg-neutral-800">
+        TUTUP &amp; LIHAT DAFTAR GATE &rarr;
+      </button>
+    </div>
+  </div>
+
+  <!-- BAUHAUS FOOTER -->
+  <footer class="max-w-7xl mx-auto mt-8 mb-8 border-4 border-black bg-white p-6 font-mono text-xs">
+    <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 border-b-2 border-black pb-4 mb-4">
+      <div>
+        <h4 class="font-black text-sm uppercase">PANITIAOS &bull; PLATFORM SAAS KEPANITIAAN KAMPUS</h4>
+        <p class="text-neutral-600 text-[11px]">Dirancang untuk memangkas 90% inefisiensi administratif BEM, HIMA &amp; Panitia Event Kampus.</p>
+      </div>
+      <div class="text-right">
+        <span class="bg-black text-white px-2 py-0.5 font-bold">MODEL BISNIS SAAS</span>
+        <p class="text-[11px] mt-0.5">Rp 150k / event + 2.5% ticketing take-rate</p>
+      </div>
+    </div>
+    <div class="flex flex-wrap justify-between text-[11px] text-neutral-500">
+      <span>BUILT FOR STUDENT RUNNERS &bull; PROTOYPE PREVIEW</span>
+      <span>BAUHAUS 1919-INSPIRED SYSTEM ARCHITECTURE</span>
+    </div>
+  </footer>
+
+  <!-- SCRIPT LOGIC -->
+  <script>
+    function switchTab(tabId) {
+      document.querySelectorAll('.tab-view').forEach(view => view.classList.add('hidden'));
+      document.querySelectorAll('.nav-tab').forEach(btn => {
+        btn.classList.remove('bg-black', 'text-white');
+        btn.classList.add('bg-white', 'text-black');
+      });
+
+      const targetView = document.getElementById('view-' + tabId);
+      const targetBtn = document.getElementById('tab-' + tabId);
+      if (targetView) targetView.classList.remove('hidden');
+      if (targetBtn) {
+        targetBtn.classList.remove('bg-white', 'text-black');
+        targetBtn.classList.add('bg-black', 'text-white');
+      }
+    }
+
+    // SPONSOR PIPELINE ADVANCE
+    function advanceSponsor(btn, toCol) {
+      const card = btn.closest('.border');
+      if (toCol === 'proposal') {
+        document.getElementById('col-proposal').appendChild(card);
+        btn.innerText = 'Nego →';
+        btn.setAttribute('onclick', "advanceSponsor(this, 'nego')");
+      } else if (toCol === 'nego') {
+        document.getElementById('col-nego').appendChild(card);
+        btn.innerText = 'CLOSING DEAL ✓';
+        btn.className = "font-mono font-bold text-[10px] bg-black text-white px-1.5 py-0.5";
+        btn.setAttribute('onclick', "advanceSponsor(this, 'deal')");
+      } else if (toCol === 'deal') {
+        document.getElementById('col-deal').appendChild(card);
+        btn.parentElement.innerHTML = '<span class="text-[10px] font-mono text-neutral-500 font-bold">MoU Signed & Paid</span>';
+      }
+      updateSponsorCounts();
+    }
+
+    function updateSponsorCounts() {
+      document.getElementById('cnt-prospek').innerText = document.getElementById('col-prospect').children.length;
+      document.getElementById('cnt-sent').innerText = document.getElementById('col-proposal').children.length;
+      document.getElementById('cnt-nego').innerText = document.getElementById('col-nego').children.length;
+      document.getElementById('cnt-deal').innerText = document.getElementById('col-deal').children.length;
+    }
+
+    // BUY TICKET SIMULATION
+    let ticketCounter = 90815;
+    let totalTickets = 3;
+    let verifiedTickets = 2;
+
+    function handleBuyTicket(e) {
+      e.preventDefault();
+      const name = document.getElementById('buyer-name').value;
+      const wa = document.getElementById('buyer-wa').value;
+      const tier = document.getElementById('buyer-tier').value;
+      const code = 'TK-' + (ticketCounter++);
+
+      // Show modal
+      document.getElementById('modal-code').innerText = code;
+      document.getElementById('modal-name').innerText = name;
+      document.getElementById('modal-wa').innerText = wa;
+      document.getElementById('modal-tier').innerText = tier;
+      document.getElementById('ticket-modal').classList.remove('hidden');
+
+      // Append to gate table
+      const tbody = document.getElementById('ticket-table-body');
+      const tr = document.createElement('tr');
+      tr.className = "border-b border-black hover:bg-neutral-50";
+      tr.innerHTML = `
+        <td class="p-2 font-bold font-mono">${code}</td>
+        <td class="p-2">${name}<br><span class="text-[10px] text-neutral-500">${wa}</span></td>
+        <td class="p-2">${tier.split(' (')[0]}</td>
+        <td class="p-2" id="status-${code}"><span class="border border-black text-[10px] px-1 py-0.5 bg-neutral-200">WAITING</span></td>
+        <td class="p-2 text-center" id="action-${code}">
+          <button onclick="checkInTicket('${code}')" class="border border-black bg-black text-white px-2 py-1 text-[11px] font-bold hover:bg-neutral-800">
+            SCAN MASUK &check;
+          </button>
+        </td>
+      `;
+      tbody.appendChild(tr);
+
+      totalTickets++;
+      document.getElementById('total-count').innerText = totalTickets;
+      e.target.reset();
+    }
+
+    function closeModal() {
+      document.getElementById('ticket-modal').classList.add('hidden');
+    }
+
+    function checkInTicket(code) {
+      const statusTd = document.getElementById('status-' + code);
+      const actionTd = document.getElementById('action-' + code);
+      const now = new Date();
+      const timeStr = String(now.getHours()).padStart(2, '0') + ':' + String(now.getMinutes()).padStart(2, '0');
+
+      if (statusTd) statusTd.innerHTML = '<span class="bg-black text-white text-[10px] px-1 py-0.5 font-bold">CHECKED IN</span>';
+      if (actionTd) actionTd.innerHTML = `<span class="text-neutral-500 font-bold">&check; Pukul ${timeStr}</span>`;
+
+      verifiedTickets++;
+      document.getElementById('verified-count').innerText = verifiedTickets;
+    }
+
+    function filterTickets() {
+      const query = document.getElementById('search-ticket').value.toLowerCase();
+      const rows = document.querySelectorAll('#ticket-table-body tr');
+      rows.forEach(r => {
+        const text = r.innerText.toLowerCase();
+        r.style.display = text.includes(query) ? '' : 'none';
+      });
+    }
+
+    // RECEIPT / LPJ
+    let currentLpjTotal = 7470000;
+    let receiptIndex = 4;
+
+    function handleScanReceipt(e) {
+      e.preventDefault();
+      const div = document.getElementById('receipt-div').value;
+      const vendor = document.getElementById('receipt-vendor').value;
+      const amount = parseInt(document.getElementById('receipt-amount').value, 10);
+      const desc = document.getElementById('receipt-desc').value;
+
+      currentLpjTotal += amount;
+      document.getElementById('lpj-total-val').innerText = 'Rp ' + currentLpjTotal.toLocaleString('id-ID');
+
+      const tbody = document.getElementById('lpj-table-body');
+      const tr = document.createElement('tr');
+      tr.className = "border-b border-black hover:bg-neutral-50";
+      const now = new Date();
+      const dateStr = now.getDate() + ' Nov 2026';
+
+      tr.innerHTML = `
+        <td class="p-2">${String(receiptIndex++).padStart(2, '0')}</td>
+        <td class="p-2">${dateStr}</td>
+        <td class="p-2">${div}</td>
+        <td class="p-2">${desc}</td>
+        <td class="p-2">${vendor}</td>
+        <td class="p-2 text-right font-bold">${amount.toLocaleString('id-ID')}</td>
+        <td class="p-2 text-center"><span class="bg-black text-white text-[10px] px-1 font-bold">VALID REKTORAT</span></td>
+      `;
+      tbody.appendChild(tr);
+      e.target.reset();
+      alert('Nota berhasil diverifikasi & otomatis dimasukkan ke draf LPJ Rektorat!');
+    }
+
+    function exportLPJ() {
+      alert('Mengunduh Berkas Rekapitulasi LPJ Resmi Format Standar Rektorat (PDF & Excel)...');
+    }
+  </script>
+</body>
+</html>
