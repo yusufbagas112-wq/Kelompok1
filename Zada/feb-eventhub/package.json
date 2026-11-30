@@ -1,0 +1,29 @@
+{
+  "name": "feb-eventhub",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Centralized campus event management platform for student organizations at FEB UNDIP.",
+  "scripts": {
+    "dev": "wrangler dev",
+    "db:migrate": "wrangler d1 migrations apply feb_eventhub --local",
+    "db:seed": "wrangler d1 execute feb_eventhub --local --file=./seed.sql",
+    "db:setup": "npm run db:migrate && npm run db:seed",
+    "db:reset": "wrangler d1 execute feb_eventhub --local --file=./test/reset.sql && npm run db:seed",
+    "typecheck": "tsc --noEmit",
+    "test": "node --test test/e2e.mjs",
+    "deploy": "wrangler deploy"
+  },
+  "dependencies": {
+    "hono": "4.6.14"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "5.20261129.1",
+    "typescript": "5.7.2",
+    "wrangler": "4.169.1"
+  },
+  "allowScripts": {
+    "esbuild@0.28.2": true,
+    "workerd@1.20261127.1": true
+  }
+}

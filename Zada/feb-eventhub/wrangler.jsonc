@@ -1,0 +1,20 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "feb-eventhub",
+  "main": "src/index.tsx",
+  "compatibility_date": "2025-04-01",
+  "compatibility_flags": ["nodejs_compat"],
+  "observability": { "enabled": true },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "feb_eventhub",
+      // Placeholder. For a real deploy run `wrangler d1 create feb_eventhub`
+      // and paste the id it prints here. Local dev ignores this value.
+      "database_id": "00000000-0000-0000-0000-000000000000",
+      "migrations_dir": "migrations"
+    }
+  ]
+  // BOOTSTRAP_SECRET is NOT set here on purpose. Local dev reads it from
+  // .dev.vars (gitignored); production uses `wrangler secret put BOOTSTRAP_SECRET`.
+}
