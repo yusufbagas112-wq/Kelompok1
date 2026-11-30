@@ -196,19 +196,13 @@ publicRoutes.get('/', async (c) => {
       {/* 6. Editorial strip */}
       <section class="strip">
         <div class="s-plain">Discover</div>
-        <div class="s-art">
-          <EventCover seed="strip-connect" />
-          <span style="color:#151515">Connect</span>
-        </div>
+        <div class="s-plain">Connect</div>
         <div class="s-lime">
           <svg width="56" height="30" viewBox="0 0 56 30" fill="none" stroke="#151515" stroke-width="3" aria-hidden="true">
             <path d="M2 15h50M40 4l12 11-12 11" stroke-linecap="round" stroke-linejoin="round" />
           </svg>
         </div>
-        <div class="s-art">
-          <EventCover seed="strip-experience" />
-          <span style="color:#151515">Experience</span>
-        </div>
+        <div class="s-plain">Experience</div>
       </section>
 
       {/* 7. Upcoming events */}

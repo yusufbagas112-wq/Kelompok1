@@ -84,9 +84,6 @@ img{max-width:100%;display:block}
   font-size:clamp(22px,2.8vw,36px);font-weight:600;letter-spacing:-.03em}
 .strip .s-plain{background:var(--bg-2)}
 .strip .s-lime{background:var(--lime)}
-.strip .s-art{position:relative;overflow:clip;color:var(--bg)}
-.strip .s-art span{position:relative;z-index:1}
-.strip .s-art svg,.strip .s-art img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 
 /* ---- cards ---- */
 .grid-3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
