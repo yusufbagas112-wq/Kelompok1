@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MagangMatch — Magang yang cocok, lamaran yang jelas</title>
+<meta name="description" content="Marketplace magang terverifikasi dengan skor kecocokan, pelacakan lamaran, dan CV builder untuk mahasiswa Indonesia.">
+<link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap topbar-inner">
+    <a class="brand" href="#jobs" data-nav="jobs"><span class="brand-mark">M</span> Magang<span>Match</span></a>
+    <nav class="nav" id="nav">
+      <button data-nav="jobs" class="navlink active">Cari Magang</button>
+      <button data-nav="dashboard" class="navlink">Dashboard</button>
+      <button data-nav="cv" class="navlink">CV Builder</button>
+      <button data-nav="profile" class="navlink">Profil</button>
+      <button data-nav="employer" class="navlink hidden">Kelola Lowongan</button>
+    </nav>
+    <div class="auth-actions" id="authActions">
+      <button class="btn ghost" id="btnLogin">Masuk</button>
+      <button class="btn primary" id="btnRegister">Daftar</button>
+    </div>
+    <div class="user-chip hidden" id="userChip">
+      <button id="userMenu"><span class="avatar" id="avatar">M</span><span id="userName">Mahasiswa</span> ▾</button>
+      <div class="dropdown hidden" id="userDropdown">
+        <button id="btnLogout">Keluar</button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero" id="hero">
+    <div class="hero-copy">
+      <span class="badge-soft">✓ Lowongan terverifikasi · Anti-scam</span>
+      <h1>Magang yang <em>cocok</em>,<br>lamaran yang <em>nggak hilang</em>.</h1>
+      <p>MagangMatch mencocokkan skill, jurusan, dan lokasi kamu dengan lowongan magang yang sudah diverifikasi. Lacak setiap lamaran dari <b>applied</b> sampai <b>offer</b> dalam satu dashboard.</p>
+      <div class="hero-actions">
+        <button class="btn primary lg" id="heroCta">Cari magang sekarang</button>
+        <button class="btn outline lg" id="heroDemo">Coba akun demo</button>
+      </div>
+      <div class="trust-row">
+        <span>⚡ Match score berbasis profil</span><span>🛡️ Badge terverifikasi</span><span>📄 ATS-friendly CV</span>
+      </div>
+    </div>
+    <div class="hero-card">
+      <div class="mini-head"><span class="dot"></span> Contoh skor kecocokan</div>
+      <div class="mini-job">
+        <div class="mini-logo">B</div>
+        <div><b>Front-end Engineering Intern</b><small>Bukalapak · Jakarta · Remote</small></div>
+        <div class="ring">92</div>
+      </div>
+      <div class="reasons">
+        <div>✓ 4 skill cocok: JavaScript, React, SQL, Figma</div>
+        <div>✓ Lokasi Jakarta sesuai preferensi</div>
+        <div>✓ Uang saku kompetitif</div>
+      </div>
+      <div class="mini-pipeline">
+        <span class="p applied">Applied 12</span><span class="p reviewed">Reviewed 5</span>
+        <span class="p interview">Interview 2</span><span class="p offer">Offer 1</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- JOBS -->
+  <section class="view" id="view-jobs">
+    <div class="section-head">
+      <div><h2>Cari Magang</h2><p class="muted">Skor kecocokan dihitung dari skill, lokasi, jurusan, dan preferensi kerja kamu.</p></div>
+      <span class="count-pill" id="jobCount">— lowongan</span>
+    </div>
+
+    <div class="filters panel">
+      <div class="search-line">
+        <input id="q" placeholder="Cari posisi, company, atau skill…">
+        <select id="sort">
+          <option value="match">Paling cocok</option>
+          <option value="newest">Terbaru</option>
+          <option value="stipend">Uang saku tertinggi</option>
+        </select>
+      </div>
+      <div class="filter-grid">
+        <select id="fCity"><option value="">Semua kota</option></select>
+        <select id="fCategory"><option value="">Semua kategori</option></select>
+        <select id="fType"><option value="">Semua jenis</option></select>
+        <label class="check"><input type="checkbox" id="fRemote"> Remote saja</label>
+        <label class="check"><input type="checkbox" id="fPaid"> Ada uang saku</label>
+        <label class="check"><input type="checkbox" id="fVerified" checked> Terverifikasi saja</label>
+      </div>
+    </div>
+
+    <div class="job-layout">
+      <div id="jobList" class="job-list"><div class="loading">Memuat lowongan…</div></div>
+      <aside class="side-card" id="matchTip">
+        <h3>Kenapa skor saya 0?</h3>
+        <p class="muted">Masuk dan lengkapi profil untuk melihat skor kecocokan. Skor dihitung otomatis dari data yang kamu isi.</p>
+        <button class="btn primary sm" data-nav="profile">Lengkapi profil</button>
+      </aside>
+    </div>
+  </section>
+
+  <!-- DASHBOARD -->
+  <section class="view hidden" id="view-dashboard">
+    <div class="section-head"><div><h2>Dashboard Lamaran</h2><p class="muted">Pipeline lamaran kamu, dari applied sampai offer.</p></div></div>
+    <div class="stats" id="appStats"></div>
+    <div class="pipeline" id="pipeline"></div>
+  </section>
+
+  <!-- CV -->
+  <section class="view hidden" id="view-cv">
+    <div class="section-head"><div><h2>CV Builder</h2><p class="muted">Isi sekali, unduh versi ATS-friendly untuk setiap lamaran.</p></div>
+      <div class="row-gap"><button class="btn outline" id="cvDownload">Unduh .txt</button><button class="btn primary" id="cvSave">Simpan CV</button></div>
+    </div>
+    <div class="cv-grid">
+      <form class="panel form-stack" id="cvForm">
+        <label>Headline<input name="headline" placeholder="Front-end Developer & CS Student"></label>
+        <label>Ringkasan singkat<textarea name="summary" rows="4" placeholder="2–3 kalimat tentang kamu…"></textarea></label>
+        <label>Pendidikan<textarea name="education" rows="3" placeholder="S1 Teknik Informatika, UGM (2023–2027) | IPK 3,72"></textarea></label>
+        <label>Pengalaman<textarea name="experience" rows="5" placeholder="Satu pengalaman per baris"></textarea></label>
+        <label>Proyek<textarea name="projects" rows="4" placeholder="Satu proyek per baris"></textarea></label>
+        <label>Keahlian<input name="skills" placeholder="JavaScript, React, SQL, Figma"></label>
+      </form>
+      <div class="cv-preview panel">
+        <div class="cv-paper" id="cvPreview"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROFILE -->
+  <section class="view hidden" id="view-profile">
+    <div class="section-head"><div><h2>Profil Mahasiswa</h2><p class="muted">Makin lengkap profil, makin akurat skor kecocokannya.</p></div>
+      <button class="btn primary" id="profileSave">Simpan profil</button></div>
+    <form class="panel form-grid" id="profileForm">
+      <label>Nama<input name="name"></label>
+      <label>Kampus<input name="campus"></label>
+      <label>Jurusan<input name="major" placeholder="Teknik Informatika"></label>
+      <label>Tahun lulus<input name="grad_year" type="number" min="2020" max="2040"></label>
+      <label class="full">Skill (pisah dengan koma)<input name="skills" placeholder="JavaScript, React, SQL, Figma"></label>
+      <label class="full">Kota pilihan (pisah dengan koma)<input name="cities" placeholder="Yogyakarta, Jakarta, Bandung"></label>
+      <label class="check full"><input type="checkbox" name="remote_only"> Saya hanya ingin magang remote</label>
+      <label class="full">Bio singkat<textarea name="bio" rows="3"></textarea></label>
+    </form>
+  </section>
+
+  <!-- EMPLOYER -->
+  <section class="view hidden" id="view-employer">
+    <div class="section-head"><div><h2>Kelola Lowongan</h2><p class="muted">Pasang magang, tinjau pendaftar, dan perbarui status lamaran.</p></div></div>
+    <div class="employer-grid">
+      <form class="panel form-stack" id="jobForm">
+        <h3>Pasang lowongan baru</h3>
+        <label>Judul posisi<input name="title" required></label>
+        <label>Perusahaan<input name="company" required></label>
+        <div class="two"><label>Kota<input name="city" required></label><label>Kategori<input name="category" placeholder="Teknologi" required></label></div>
+        <div class="two">
+          <label>Jenis<select name="type"><option value="magang">Magang</option><option value="part-time">Part-time</option><option value="fresh-graduate">Fresh graduate</option><option value="remote">Remote</option></select></label>
+          <label>Durasi (bulan)<input name="duration_months" type="number" min="1" max="12" value="3"></label>
+        </div>
+        <label class="check"><input type="checkbox" name="remote"> Bisa remote</label>
+        <label class="check"><input type="checkbox" name="paid" checked> Ada uang saku</label>
+        <div class="two"><label>Uang saku min<input name="stipend_min" type="number" min="0" value="0"></label><label>Uang saku max<input name="stipend_max" type="number" min="0" value="0"></label></div>
+        <label>Deskripsi<textarea name="description" rows="4" required></textarea></label>
+        <label>Persyaratan (satu per baris)<textarea name="requirements" rows="4"></textarea></label>
+        <button class="btn primary" type="submit">Kirim untuk verifikasi</button>
+        <p class="muted tiny">Lowongan baru berstatus <b>menunggu verifikasi</b> dan hanya tampil untuk kamu sampai disetujui tim MagangMatch.</p>
+      </form>
+      <div>
+        <div class="panel" id="employerStats"></div>
+        <div class="panel" style="margin-top:14px"><h3>Pendaftar masuk</h3><div id="employerApps" class="applicant-list"></div></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- Auth modal -->
+<div class="modal hidden" id="authModal">
+  <div class="modal-backdrop" data-close></div>
+  <div class="modal-card">
+    <button class="modal-close" data-close aria-label="Tutup">×</button>
+    <div class="tabs"><button class="tab active" data-tab="login">Masuk</button><button class="tab" data-tab="register">Daftar</button></div>
+    <form id="loginForm" class="form-stack">
+      <label>Email<input type="email" name="email" required placeholder="nama@email.com"></label>
+      <label>Password<input type="password" name="password" required placeholder="Minimal 8 karakter"></label>
+      <button class="btn primary block" type="submit">Masuk</button>
+      <p class="muted tiny">Demo: <button type="button" class="linklike" data-fill="student">mahasiswa@magangmatch.id / Mahasiswa123!</button><br>
+      <button type="button" class="linklike" data-fill="employer">employer1@magangmatch.id / Perusahaan123!</button></p>
+    </form>
+    <form id="registerForm" class="form-stack hidden">
+      <label>Daftar sebagai<select name="role"><option value="student">Mahasiswa</option><option value="employer">Perusahaan / Kampus</option></select></label>
+      <label>Nama<input name="name" required></label>
+      <label>Email<input type="email" name="email" required></label>
+      <label>Password<input type="password" name="password" required minlength="8"></label>
+      <div id="studentFields">
+        <label>Kampus<input name="campus"></label>
+        <label>Jurusan<input name="major"></label>
+        <label>Tahun lulus<input name="grad_year" type="number" min="2020" max="2040"></label>
+      </div>
+      <div id="employerFields" class="hidden"><label>Nama perusahaan<input name="company"></label><label>Situs web<input name="company_website"></label></div>
+      <button class="btn primary block" type="submit">Buat akun</button>
+    </form>
+  </div>
+</div>
+
+<!-- Job detail drawer -->
+<div class="drawer hidden" id="jobDrawer">
+  <div class="modal-backdrop" data-close></div>
+  <aside class="drawer-panel">
+    <button class="modal-close" data-close aria-label="Tutup">×</button>
+    <div id="jobDetail"></div>
+  </aside>
+</div>
+
+<div id="toast" class="toast hidden"></div>
+
+<script src="/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,17 @@
+{
+  "name": "magangmatch",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Marketplace magang terverifikasi dengan job matching, ATS pribadi, dan CV builder untuk mahasiswa Indonesia.",
+  "main": "server/app.js",
+  "scripts": {
+    "start": "node --no-warnings server/app.js",
+    "dev": "node --no-warnings --watch server/app.js"
+  },
+  "engines": {
+    "node": ">=22.5.0"
+  },
+  "dependencies": {
+    "express": "^4.21.2"
+  }
+}
