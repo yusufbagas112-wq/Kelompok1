@@ -9,6 +9,15 @@
   // ./public. Assets win over the Worker for matching paths; everything else
   // falls through to it, so no route here needs changing.
   "assets": { "directory": "./public" },
+  // Posters and logos organizers upload. `wrangler dev` emulates this locally,
+  // so nothing here needs a Cloudflare account until the first real deploy:
+  // `wrangler r2 bucket create feb-eventhub-media`.
+  "r2_buckets": [
+    {
+      "binding": "MEDIA",
+      "bucket_name": "feb-eventhub-media"
+    }
+  ],
   "d1_databases": [
     {
       "binding": "DB",

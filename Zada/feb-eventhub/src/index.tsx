@@ -6,6 +6,8 @@ import { SESSION_COOKIE, readSession } from './auth';
 import type { SessionUser } from './auth';
 import { accountRoutes } from './accounts';
 import { adminRoutes } from './admin';
+import { certificateRoutes } from './certificates';
+import { mediaRoutes } from './media';
 import { orgRoutes } from './org';
 import { participateRoutes } from './participate';
 import { publicRoutes } from './public';
@@ -13,6 +15,7 @@ import { Layout } from './ui';
 
 export interface Env {
   DB: D1Database;
+  MEDIA: R2Bucket;
   BOOTSTRAP_SECRET?: string;
 }
 
@@ -63,7 +66,7 @@ app.use('*', async (c, next) => {
  * with no browser and no Origin header, and it has its own secret.
  */
 app.use('*', async (c, next) => {
-  if (['GET', 'HEAD', 'OPTIONS'].includes(c.req.method) || c.req.path === '/bootstrap') {
+  if (['GET', 'HEAD', 'OPTIONS'].includes(c.req.method) || c.req.path.startsWith('/bootstrap')) {
     return next();
   }
   const origin = c.req.header('origin');
@@ -74,6 +77,8 @@ app.use('*', async (c, next) => {
 });
 
 app.route('/', publicRoutes);
+app.route('/', mediaRoutes);
+app.route('/', certificateRoutes);
 app.route('/', accountRoutes);
 app.route('/', participateRoutes);
 app.route('/', orgRoutes);

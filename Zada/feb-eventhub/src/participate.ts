@@ -33,23 +33,27 @@ participateRoutes.post('/events/:id/register', async (c) => {
   // Re-registering after a cancellation reuses the row, so the unique pair still holds.
   if (existing) {
     if (existing.status === 'registered') return c.redirect(back, 303);
-    if (!(await hasSeat(c.env.DB, event))) return c.redirect(`${back}?full=1`, 303);
-    await c.env.DB.prepare("UPDATE registrations SET status='registered', ticket_code=? WHERE id=?")
-      .bind(newTicketCode(), existing.id)
+    const retaken = await c.env.DB.prepare(
+      `UPDATE registrations SET status='registered', ticket_code=?
+        WHERE id=? AND status='cancelled' AND ${SEAT_AVAILABLE}`,
+    )
+      .bind(newTicketCode(), existing.id, eventId, eventId, eventId)
       .run();
+    if (!retaken.meta.changes) return c.redirect(`${back}?full=1`, 303);
     await writeAudit(c.env.DB, user.id, 'registration.rejoin', 'registration', existing.id);
     return c.redirect(back, 303);
   }
 
-  if (!(await hasSeat(c.env.DB, event))) return c.redirect(`${back}?full=1`, 303);
-
   const id = newId('reg');
-  await c.env.DB.prepare(
+  const taken = await c.env.DB.prepare(
     `INSERT INTO registrations (id, event_id, user_id, status, ticket_code, created_at)
-     VALUES (?, ?, ?, 'registered', ?, ?)`,
+     SELECT ?, ?, ?, 'registered', ?, ?
+      WHERE ${SEAT_AVAILABLE}`,
   )
-    .bind(id, eventId, user.id, newTicketCode(), Math.floor(Date.now() / 1000))
+    .bind(id, eventId, user.id, newTicketCode(), Math.floor(Date.now() / 1000), eventId, eventId, eventId)
     .run();
+  if (!taken.meta.changes) return c.redirect(`${back}?full=1`, 303);
+
   await writeAudit(c.env.DB, user.id, 'registration.create', 'registration', id, eventId);
   return c.redirect(back, 303);
 });
@@ -75,16 +79,17 @@ participateRoutes.post('/events/:id/unregister', async (c) => {
 });
 
 /**
- * Counts seats right before writing. Two requests in the same instant can still
- * both pass, so a full event may go one or two over its quota.
- * shortcut: no transaction around count-then-insert, move the check into a single
- * conditional INSERT or a Durable Object when quotas must hold exactly.
+ * The seat check, as a condition inside the write itself.
+ *
+ * Counting first and inserting afterwards let two requests in the same instant
+ * both see the last seat and both take it. SQLite evaluates this statement
+ * alone, so the count and the write cannot be split: if the event is full,
+ * nothing is written and `meta.changes` is 0.
+ *
+ * Takes the event id three times, in this order.
  */
-async function hasSeat(db: D1Database, event: { id: string; capacity: number | null }): Promise<boolean> {
-  if (event.capacity === null) return true;
-  const row = await db
-    .prepare("SELECT COUNT(*) AS n FROM registrations WHERE event_id=? AND status='registered'")
-    .bind(event.id)
-    .first<{ n: number }>();
-  return (row?.n ?? 0) < event.capacity;
-}
+const SEAT_AVAILABLE = `(
+  (SELECT capacity FROM events WHERE id = ?) IS NULL
+  OR (SELECT COUNT(*) FROM registrations WHERE event_id = ? AND status = 'registered')
+     < (SELECT capacity FROM events WHERE id = ?)
+)`;

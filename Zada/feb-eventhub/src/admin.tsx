@@ -1,7 +1,7 @@
 /** Super Admin dashboard. Every number is counted from D1; nothing here is hard-coded. */
 import { Hono } from 'hono';
 import type { Env, Vars } from './index';
-import { writeAudit } from './auth';
+import { createPasswordReset, writeAudit } from './auth';
 import { EmptyState, Layout, fmtDate, fmtRupiah, statusChip } from './ui';
 
 export const adminRoutes = new Hono<{ Bindings: Env; Variables: Vars }>();
@@ -175,8 +175,17 @@ adminRoutes.get('/admin/users', async (c) => {
        FROM users u ORDER BY u.created_at DESC LIMIT 200`,
   ).all<any>();
 
+  const issued = c.req.query('reset');
   return c.html(
     <Shell c={c} active="users" title="Users">
+      {issued && (
+        <div class="alert alert-good">
+          Tautan reset dibuat. Salin sekarang dan berikan langsung kepada pemilik akun — tautan ini
+          tidak ditampilkan lagi, berlaku 24 jam, dan sekali pakai.
+          <br />
+          <code style="word-break:break-all">{issued}</code>
+        </div>
+      )}
       <div class="table-wrap">
         <table>
           <thead>
@@ -186,6 +195,7 @@ adminRoutes.get('/admin/users', async (c) => {
               <th>Peran</th>
               <th>Organisasi</th>
               <th>Terdaftar</th>
+              <th>Kata sandi</th>
             </tr>
           </thead>
           <tbody>
@@ -198,6 +208,13 @@ adminRoutes.get('/admin/users', async (c) => {
                 </td>
                 <td class="num">{u.orgs}</td>
                 <td class="small num">{fmtDate(u.created_at)}</td>
+                <td>
+                  <form method="post" action={`/admin/users/${u.id}/reset`}>
+                    <button class="btn btn-line btn-sm" type="submit">
+                      Buat tautan reset
+                    </button>
+                  </form>
+                </td>
               </tr>
             ))}
           </tbody>
@@ -206,6 +223,22 @@ adminRoutes.get('/admin/users', async (c) => {
       <p class="hint">Daftar dibatasi 200 pengguna terbaru.</p>
     </Shell>,
   );
+});
+
+/**
+ * Issues a one-time reset link for a user. There is no mail provider, so the
+ * link is shown once to the Super Admin, who passes it on through a channel
+ * they trust. It is not stored in readable form anywhere.
+ */
+adminRoutes.post('/admin/users/:id/reset', async (c) => {
+  const id = c.req.param('id');
+  const target = await c.env.DB.prepare('SELECT id FROM users WHERE id = ?').bind(id).first<{ id: string }>();
+  if (!target) return c.notFound();
+
+  const token = await createPasswordReset(c.env.DB, target.id, c.get('user')!.id);
+  await writeAudit(c.env.DB, c.get('user')!.id, 'user.reset_issued', 'user', target.id);
+  const link = new URL(`/reset/${token}`, c.req.url).toString();
+  return c.redirect(`/admin/users?reset=${encodeURIComponent(link)}`, 303);
 });
 
 adminRoutes.get('/admin/events', async (c) => {

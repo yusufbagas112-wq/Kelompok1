@@ -2,7 +2,8 @@
 import { Hono } from 'hono';
 import type { Context } from 'hono';
 import type { Env, Vars } from './index';
-import { canManageOrg, checkImageUrl, newId, orgAccess, writeAudit } from './auth';
+import { canManageOrg, checkImageUrl, newId, orgAccess, randomHex, writeAudit } from './auth';
+import { storeUpload } from './media';
 import type { OrgRole } from './auth';
 import { EmptyState, EventCover, Layout, fmtDate, fmtRupiah, statusChip } from './ui';
 
@@ -373,7 +374,7 @@ const EventForm = ({
     return new Date(raw * 1000).toISOString().slice(0, 16);
   };
   return (
-    <form method="post" action={action} class="card stack" data-busy>
+    <form method="post" action={action} class="card stack" enctype="multipart/form-data" data-busy>
       {error && <div class="alert alert-bad">{error}</div>}
       <div class="field">
         <label for="title">Judul event</label>
@@ -426,11 +427,16 @@ const EventForm = ({
         <span class="hint">Isi 0 untuk gratis. Kosongkan jika belum ditentukan.</span>
       </div>
       <div class="field">
-        <label for="cover_url">Poster kegiatan</label>
+        <label for="cover_file">Unggah poster</label>
+        <input id="cover_file" name="cover_file" type="file" accept="image/png,image/jpeg,image/webp,image/gif" />
+        <span class="hint">PNG, JPEG, WebP, atau GIF, maksimal 5 MB. Menggantikan tautan di bawah.</span>
+      </div>
+      <div class="field">
+        <label for="cover_url">atau tautan poster</label>
         <input id="cover_url" name="cover_url" maxlength={500} value={v('cover_url')} placeholder="/events/nama-berkas.png" />
         <span class="hint">
-          Tautan https:// ke gambar, atau jalur berkas yang Anda taruh di folder{' '}
-          <code>public/</code>. Kosongkan untuk memakai sampul otomatis.
+          Tautan https:// ke gambar, atau jalur berkas di folder <code>public/</code>. Kosongkan
+          keduanya untuk memakai sampul otomatis.
         </span>
       </div>
       {v('cover_url') && (
@@ -438,12 +444,51 @@ const EventForm = ({
           <EventCover seed={v('id')} src={v('cover_url')} alt="Pratinjau poster" />
         </div>
       )}
+      <div class="field">
+        <label for="certificate_enabled">Sertifikat</label>
+        <select id="certificate_enabled" name="certificate_enabled">
+          <option value="0" selected={v('certificate_enabled') !== '1'}>
+            Tidak menerbitkan sertifikat
+          </option>
+          <option value="1" selected={v('certificate_enabled') === '1'}>
+            Terbitkan untuk peserta yang hadir
+          </option>
+        </select>
+        <span class="hint">Sertifikat hanya terbit setelah presensi peserta tercatat.</span>
+      </div>
+      <div class="grid-2">
+        <div class="field">
+          <label for="certificate_signatory">Nama penanda tangan</label>
+          <input id="certificate_signatory" name="certificate_signatory" maxlength={120} value={v('certificate_signatory')} />
+        </div>
+        <div class="field">
+          <label for="certificate_signatory_role">Jabatan penanda tangan</label>
+          <input
+            id="certificate_signatory_role"
+            name="certificate_signatory_role"
+            maxlength={120}
+            value={v('certificate_signatory_role')}
+          />
+        </div>
+      </div>
       <button class="btn btn-dark" type="submit" data-busy="Menyimpan...">
         Simpan
       </button>
     </form>
   );
 };
+
+/** Stores the file on a multipart field, if one was actually chosen. */
+async function readUpload(
+  c: Ctx,
+  orgId: string,
+  form: FormData,
+  field: string,
+): Promise<{ url: string | null } | { error: string }> {
+  const file = form.get(field);
+  if (!(file instanceof File) || file.size === 0) return { url: null };
+  return storeUpload(c.env, orgId, c.get('user')!.id, file);
+}
 
 /** Turns the form fields into column values, keeping blanks as NULL rather than guesses. */
 function readEventForm(form: FormData) {
@@ -476,6 +521,9 @@ function readEventForm(form: FormData) {
     ends_at: stamp('ends_at'),
     cover_url: 'url' in cover ? cover.url : null,
     coverError: 'error' in cover ? cover.error : null,
+    certificate_enabled: String(form.get('certificate_enabled') ?? '0') === '1' ? 1 : 0,
+    certificate_signatory: text('certificate_signatory'),
+    certificate_signatory_role: text('certificate_signatory_role'),
   };
 }
 
@@ -494,11 +542,17 @@ orgRoutes.post('/org/:slug/events', async (c) => {
   const found = await loadOrg(c, c.req.param('slug'));
   if (!found) return c.notFound();
   const { org } = found;
-  const data = readEventForm(await c.req.formData());
+  const form = await c.req.formData();
+  const data = readEventForm(form);
   const back = (msg: string) => c.redirect(`/org/${org.slug}/events/new?error=${encodeURIComponent(msg)}`, 303);
 
   if (!data.title) return back('Judul event wajib diisi.');
   if (data.coverError) return back(data.coverError);
+  // An uploaded file wins over the pasted link, since picking one is the more
+  // deliberate action of the two.
+  const uploaded = await readUpload(c, org.id, form, 'cover_file');
+  if ('error' in uploaded) return back(uploaded.error);
+  if (uploaded.url) data.cover_url = uploaded.url;
   if (data.starts_at && data.ends_at && data.ends_at < data.starts_at) {
     return back('Waktu selesai tidak boleh lebih awal dari waktu mulai.');
   }
@@ -513,8 +567,10 @@ orgRoutes.post('/org/:slug/events', async (c) => {
   const now = Math.floor(Date.now() / 1000);
   await c.env.DB.prepare(
     `INSERT INTO events (id, org_id, slug, title, summary, description, category, status, is_demo,
-                         starts_at, ends_at, location, capacity, price_idr, cover_url, created_at, updated_at)
-     VALUES (?, ?, ?, ?, ?, ?, ?, 'draft', 0, ?, ?, ?, ?, ?, ?, ?, ?)`,
+                         starts_at, ends_at, location, capacity, price_idr, cover_url,
+                         certificate_enabled, certificate_signatory, certificate_signatory_role,
+                         created_at, updated_at)
+     VALUES (?, ?, ?, ?, ?, ?, ?, 'draft', 0, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
   )
     .bind(
       id,
@@ -530,6 +586,9 @@ orgRoutes.post('/org/:slug/events', async (c) => {
       data.capacity,
       data.price_idr,
       data.cover_url,
+      data.certificate_enabled,
+      data.certificate_signatory,
+      data.certificate_signatory_role,
       now,
       now,
     )
@@ -703,7 +762,14 @@ orgRoutes.get('/org/:slug/events/:id', async (c) => {
         </div>
       </div>
 
-      <h4 style="margin-top:12px">Peserta</h4>
+      <div class="section-head" style="margin:12px 0 0">
+        <h4>Peserta</h4>
+        {regs.results.length > 0 && (
+          <a class="btn btn-line btn-sm" href={`/org/${org.slug}/events/${event.id}/participants.csv`}>
+            Unduh CSV
+          </a>
+        )}
+      </div>
       {regs.results.length ? (
         <div class="table-wrap">
           <table>
@@ -750,19 +816,24 @@ orgRoutes.post('/org/:slug/events/:id', async (c) => {
   if (!found) return c.notFound();
   const { org } = found;
   const id = c.req.param('id');
-  const data = readEventForm(await c.req.formData());
+  const form = await c.req.formData();
+  const data = readEventForm(form);
   const back = (msg: string) =>
     c.redirect(`/org/${org.slug}/events/${id}?error=${encodeURIComponent(msg)}`, 303);
 
   if (!data.title) return back('Judul event wajib diisi.');
   if (data.coverError) return back(data.coverError);
+  const uploaded = await readUpload(c, org.id, form, 'cover_file');
+  if ('error' in uploaded) return back(uploaded.error);
+  if (uploaded.url) data.cover_url = uploaded.url;
   if (data.starts_at && data.ends_at && data.ends_at < data.starts_at) {
     return back('Waktu selesai tidak boleh lebih awal dari waktu mulai.');
   }
 
   const result = await c.env.DB.prepare(
     `UPDATE events SET title=?, summary=?, description=?, category=?, starts_at=?, ends_at=?,
-            location=?, capacity=?, price_idr=?, cover_url=?, updated_at=?
+            location=?, capacity=?, price_idr=?, cover_url=?,
+            certificate_enabled=?, certificate_signatory=?, certificate_signatory_role=?, updated_at=?
       WHERE id=? AND org_id=?`,
   )
     .bind(
@@ -776,6 +847,9 @@ orgRoutes.post('/org/:slug/events/:id', async (c) => {
       data.capacity,
       data.price_idr,
       data.cover_url,
+      data.certificate_enabled,
+      data.certificate_signatory,
+      data.certificate_signatory_role,
       Math.floor(Date.now() / 1000),
       id,
       org.id,
@@ -844,13 +918,84 @@ orgRoutes.post('/org/:slug/events/:id/checkin', async (c) => {
   if (!reg) return back('missing');
   if (reg.already) return back('duplicate');
 
+  // The certificate code is minted at check-in, so a certificate can only ever
+  // exist for someone who was actually marked present.
   await c.env.DB.prepare(
-    'INSERT INTO attendance (id, registration_id, checked_in_at, checked_in_by) VALUES (?, ?, ?, ?)',
+    `INSERT INTO attendance (id, registration_id, checked_in_at, checked_in_by, certificate_code)
+     VALUES (?, ?, ?, ?, ?)`,
   )
-    .bind(newId('att'), reg.id, Math.floor(Date.now() / 1000), c.get('user')!.id)
+    .bind(newId('att'), reg.id, Math.floor(Date.now() / 1000), c.get('user')!.id, randomHex(9))
     .run();
   await writeAudit(c.env.DB, c.get('user')!.id, 'attendance.checkin', 'registration', reg.id);
   return back('ok');
+});
+
+/**
+ * Participant list as CSV, for the attendance annex of an LPJ.
+ * Every field is quoted and inner quotes doubled, so a comma or a line break in
+ * a name cannot shift the columns. A leading =, +, - or @ is prefixed with a
+ * quote: spreadsheets treat those as formulas.
+ */
+orgRoutes.get('/org/:slug/events/:id/participants.csv', async (c) => {
+  const found = await loadOrg(c, c.req.param('slug'));
+  if (!found) return c.notFound();
+  const { org } = found;
+
+  const event = await c.env.DB.prepare('SELECT slug FROM events WHERE id=? AND org_id=?')
+    .bind(c.req.param('id'), org.id)
+    .first<{ slug: string }>();
+  if (!event) return c.notFound();
+
+  const rows = await c.env.DB.prepare(
+    `SELECT u.name, u.email, r.ticket_code, r.status, r.created_at, a.checked_in_at, a.certificate_code
+       FROM registrations r
+       JOIN users u ON u.id = r.user_id
+       LEFT JOIN attendance a ON a.registration_id = r.id
+      WHERE r.event_id = ? ORDER BY u.name`,
+  )
+    .bind(c.req.param('id'))
+    .all<{
+      name: string;
+      email: string;
+      ticket_code: string;
+      status: string;
+      created_at: number;
+      checked_in_at: number | null;
+      certificate_code: string | null;
+    }>();
+
+  const cell = (value: string | number | null) => {
+    let text = value === null || value === undefined ? '' : String(value);
+    if (/^[=+\-@]/.test(text)) text = `'${text}`;
+    return `"${text.replace(/"/g, '""')}"`;
+  };
+  const stamp = (ts: number | null) =>
+    ts ? new Date(ts * 1000).toLocaleString('id-ID', { timeZone: 'Asia/Jakarta' }) : '';
+
+  const lines = [
+    ['Nama', 'Email', 'Kode tiket', 'Status', 'Waktu daftar', 'Waktu hadir', 'Kode sertifikat']
+      .map(cell)
+      .join(','),
+    ...rows.results.map((r) =>
+      [
+        cell(r.name),
+        cell(r.email),
+        cell(r.ticket_code),
+        cell(r.status),
+        cell(stamp(r.created_at)),
+        cell(stamp(r.checked_in_at)),
+        cell(r.certificate_code),
+      ].join(','),
+    ),
+  ];
+
+  // The BOM makes Excel read the file as UTF-8 instead of the system codepage.
+  return new Response(`﻿${lines.join('\r\n')}\r\n`, {
+    headers: {
+      'content-type': 'text/csv; charset=utf-8',
+      'content-disposition': `attachment; filename="peserta-${event.slug}.csv"`,
+    },
+  });
 });
 
 /* ------------------------------------------------------- members, settings */
@@ -955,7 +1100,13 @@ orgRoutes.get('/org/:slug/settings', async (c) => {
     <Workspace c={c} org={org} active="settings">
       <h3>Profil organisasi</h3>
       {c.req.query('error') && <div class="alert alert-bad">{c.req.query('error')}</div>}
-      <form method="post" action={`/org/${org.slug}/settings`} class="card stack" data-busy>
+      <form
+        method="post"
+        action={`/org/${org.slug}/settings`}
+        class="card stack"
+        enctype="multipart/form-data"
+        data-busy
+      >
         <div class="field">
           <label for="name">Nama</label>
           <input id="name" name="name" required maxlength={140} value={org.name} />
@@ -975,7 +1126,12 @@ orgRoutes.get('/org/:slug/settings', async (c) => {
           <input id="contact_email" name="contact_email" type="email" value={org.contact_email ?? ''} />
         </div>
         <div class="field">
-          <label for="logo_url">Logo</label>
+          <label for="logo_file">Unggah logo</label>
+          <input id="logo_file" name="logo_file" type="file" accept="image/png,image/jpeg,image/webp,image/gif" />
+          <span class="hint">PNG, JPEG, WebP, atau GIF, maksimal 5 MB. Menggantikan tautan di bawah.</span>
+        </div>
+        <div class="field">
+          <label for="logo_url">atau tautan logo</label>
           <input id="logo_url" name="logo_url" maxlength={500} value={org.logo_url ?? ''} placeholder="/logos/nama-berkas.png" />
           <span class="hint">
             Tautan https:// ke gambar, atau jalur berkas di folder <code>public/</code>.
@@ -1009,12 +1165,15 @@ orgRoutes.post('/org/:slug/settings', async (c) => {
   if (!name) return back('Nama organisasi wajib diisi.');
   const logo = checkImageUrl(String(form.get('logo_url') ?? ''));
   if ('error' in logo) return back(logo.error);
+  const uploaded = await readUpload(c, org.id, form, 'logo_file');
+  if ('error' in uploaded) return back(uploaded.error);
+  const logoUrl = uploaded.url ?? logo.url;
   const opt = (key: string) => String(form.get(key) ?? '').trim() || null;
 
   await c.env.DB.prepare(
     'UPDATE organizations SET name=?, faculty=?, university=?, contact_email=?, description=?, logo_url=? WHERE id=?',
   )
-    .bind(name, opt('faculty'), opt('university'), opt('contact_email'), opt('description'), logo.url, org.id)
+    .bind(name, opt('faculty'), opt('university'), opt('contact_email'), opt('description'), logoUrl, org.id)
     .run();
   await writeAudit(c.env.DB, c.get('user')!.id, 'org.update', 'organization', org.id);
   return c.redirect(`/org/${org.slug}/settings`, 303);

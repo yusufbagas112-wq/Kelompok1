@@ -5,8 +5,10 @@ import type { Env, Vars } from './index';
 import {
   SESSION_COOKIE,
   clearedCookie,
+  createPasswordReset,
   createSession,
   destroySession,
+  redeemPasswordReset,
   hitRateLimit,
   hashPassword,
   isValidEmail,
@@ -233,6 +235,83 @@ accountRoutes.post('/bootstrap', async (c) => {
   return c.json({ ok: true, id, email, role: 'super_admin' }, 201);
 });
 
+/**
+ * Password reset.
+ *
+ * There is no mail provider wired up, so a link is never sent: a Super Admin
+ * issues one from the dashboard and hands it over, and the Founder recovers
+ * their own account with the bootstrap secret. Redeeming a link ends every
+ * session of that account.
+ */
+accountRoutes.get('/reset/:token', (c) =>
+  c.html(
+    <AuthShell
+      title="Atur ulang kata sandi"
+      intro="Tautan ini hanya bisa dipakai satu kali. Setelah berhasil, semua sesi akun ini keluar."
+      user={null}
+    >
+      {c.req.query('error') && <div class="alert alert-bad">{c.req.query('error')}</div>}
+      <form method="post" action={`/reset/${c.req.param('token')}`} class="stack" data-busy>
+        <div class="field">
+          <label for="password">Kata sandi baru</label>
+          <input id="password" name="password" type="password" required autocomplete="new-password" />
+          <span class="hint">Minimal 10 karakter, tidak boleh hanya angka.</span>
+        </div>
+        <button class="btn btn-dark" type="submit" data-busy="Menyimpan...">
+          Simpan kata sandi
+        </button>
+      </form>
+    </AuthShell>,
+  ),
+);
+
+accountRoutes.post('/reset/:token', async (c) => {
+  const token = c.req.param('token');
+  const password = String((await c.req.formData()).get('password') ?? '');
+  const fail = (msg: string) => c.redirect(`/reset/${token}?error=${encodeURIComponent(msg)}`, 303);
+
+  if (!(await hitRateLimit(c.env.DB, `reset:${c.get('ip')}`, 10, 900))) {
+    return fail('Terlalu banyak percobaan. Tunggu 15 menit.');
+  }
+  const problem = passwordProblem(password);
+  if (problem) return fail(problem);
+
+  const result = await redeemPasswordReset(c.env.DB, token, password);
+  if ('error' in result) return fail(result.error);
+
+  await writeAudit(c.env.DB, result.userId, 'auth.password_reset', 'user', result.userId);
+  return c.redirect(`/login?next=/me`, 303);
+});
+
+/**
+ * Recovers the Founder's own account. The bootstrap endpoint refuses once a
+ * Super Admin exists, so without this a forgotten password locks the owner out
+ * of their own platform for good. Same secret, same rate limit, and it only
+ * ever issues a link for an account that is already a Super Admin.
+ */
+accountRoutes.post('/bootstrap/recover', async (c) => {
+  const secret = c.env.BOOTSTRAP_SECRET;
+  if (!secret) return c.json({ error: 'BOOTSTRAP_SECRET is not configured on this deployment.' }, 503);
+  if (!(await hitRateLimit(c.env.DB, `recover:${c.get('ip')}`, 5, 3600))) {
+    return c.json({ error: 'Too many recovery attempts.' }, 429);
+  }
+  if (!timingSafeEqual(c.req.header('x-bootstrap-secret') ?? '', secret)) {
+    await writeAudit(c.env.DB, null, 'bootstrap.recover_rejected', null, null, c.get('ip'));
+    return c.json({ error: 'Invalid bootstrap secret.' }, 403);
+  }
+
+  const body: { email?: string } = await c.req.json<{ email?: string }>().catch(() => ({}));
+  const email = (body.email ?? '').trim().toLowerCase();
+  const user = await c.env.DB.prepare("SELECT id FROM users WHERE email = ? AND role = 'super_admin'")
+    .bind(email)
+    .first<{ id: string }>();
+  if (!user) return c.json({ error: 'No Super Admin with that email.' }, 404);
+
+  const token = await createPasswordReset(c.env.DB, user.id, null);
+  await writeAudit(c.env.DB, user.id, 'bootstrap.recover_issued', 'user', user.id);
+  return c.json({ ok: true, reset_path: `/reset/${token}`, expires_in_hours: 24 });
+});
+
 accountRoutes.get('/me', async (c) => {
   const user = c.get('user');
   if (!user) return c.redirect('/login?next=/me', 303);
@@ -240,6 +319,8 @@ accountRoutes.get('/me', async (c) => {
   const [tickets, orgs] = await Promise.all([
     c.env.DB.prepare(
       `SELECT r.ticket_code, r.status, e.title, e.slug, e.starts_at, o.name AS org_name, o.slug AS org_slug,
+              (SELECT a.certificate_code FROM attendance a WHERE a.registration_id = r.id) AS cert_code,
+              e.certificate_enabled,
               (SELECT 1 FROM attendance a WHERE a.registration_id = r.id) AS attended
          FROM registrations r
          JOIN events e ON e.id = r.event_id
@@ -256,6 +337,8 @@ accountRoutes.get('/me', async (c) => {
         org_name: string;
         org_slug: string;
         attended: number | null;
+        cert_code: string | null;
+        certificate_enabled: number;
       }>(),
     c.env.DB.prepare(
       `SELECT o.slug, o.name, o.status, m.org_role FROM memberships m
@@ -313,6 +396,7 @@ accountRoutes.get('/me', async (c) => {
                   <th>Tanggal</th>
                   <th>Kode tiket</th>
                   <th>Kehadiran</th>
+                  <th>Sertifikat</th>
                 </tr>
               </thead>
               <tbody>
@@ -330,6 +414,17 @@ accountRoutes.get('/me', async (c) => {
                       <span class={`chip ${t.attended ? 'chip-ok' : ''}`}>
                         {t.status === 'cancelled' ? 'dibatalkan' : t.attended ? 'hadir' : 'belum hadir'}
                       </span>
+                    </td>
+                    <td>
+                      {t.cert_code && t.certificate_enabled === 1 ? (
+                        <a class="btn btn-lime btn-sm" href={`/certificates/${t.cert_code}`}>
+                          Buka sertifikat
+                        </a>
+                      ) : (
+                        <span class="small muted">
+                          {t.attended ? 'tidak diterbitkan' : 'setelah presensi'}
+                        </span>
+                      )}
                     </td>
                   </tr>
                 ))}

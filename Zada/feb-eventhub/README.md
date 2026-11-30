@@ -88,7 +88,10 @@ dan menembaknya lewat HTTP.
 - Dashboard Super Admin dengan angka yang dihitung dari basis data.
 - Audit log untuk tindakan administratif.
 - Harga paket yang bisa diubah dari dashboard.
-- Poster event dan logo organisasi.
+- Poster event dan logo organisasi, lewat unggah berkas maupun tautan.
+- Sertifikat kehadiran dengan halaman verifikasi publik.
+- Reset kata sandi dan pemulihan akun Founder.
+- Ekspor daftar peserta ke CSV.
 
 ### Gambar
 
@@ -103,8 +106,49 @@ diterima:
 `http://` biasa, dan tautan protocol-relative `//host/x.png`. Event tanpa poster memakai
 sampul geometris yang dihasilkan dari id-nya, jadi dua event tetap tidak pernah kembar.
 
-Untuk menambah gambar baru: taruh berkasnya di `public/`, lalu tempel jalurnya di kolom
-Poster pada form event atau kolom Logo pada pengaturan organisasi.
+Cara termudah menambah gambar: pakai tombol unggah di form event atau pengaturan
+organisasi. Berkasnya masuk ke R2 dan disajikan lewat `/media/<kunci>`. Kunci dibuat
+sendiri oleh server, bukan dari nama berkas, dan tipenya ditentukan dari byte pertama
+berkas — bukan dari `Content-Type` yang dikirim peramban, karena nilai itu bisa dipalsukan
+dan gambar palsu yang disajikan ulang adalah celah XSS. Hanya PNG, JPEG, WebP, dan GIF
+yang lolos, maksimal 5 MB.
+
+Alternatifnya, taruh berkas di `public/` lalu tempel jalurnya di kolom tautan.
+
+## Sertifikat
+
+Sertifikat bukan dokumen tersimpan, melainkan halaman yang dirender dari catatan
+presensi. Akibatnya sertifikat tidak bisa ada untuk orang yang tidak hadir, dan isinya
+tidak pernah menyimpang dari datanya.
+
+- Organisasi menyalakannya per event, lalu mengisi nama dan jabatan penanda tangan.
+- Kodenya terbit saat presensi dicatat, terpisah dari kode tiket, supaya membagikan
+  sertifikat tidak sekaligus membagikan kode yang dipakai di pintu masuk.
+- Siapa pun bisa membuka `/certificates/<kode>` untuk memeriksa keasliannya.
+- Mematikan sertifikat menarik kembali klaimnya: halamannya berubah jadi 404.
+- Tombol cetak memakai dialog cetak peramban, termasuk simpan sebagai PDF. Tidak ada
+  pustaka PDF di dalam Worker.
+
+## Reset kata sandi
+
+Belum ada penyedia surel, jadi tidak ada tautan yang dikirim otomatis.
+
+- Super Admin membuat tautan reset untuk pengguna mana pun dari `/admin/users`. Tautannya
+  ditampilkan satu kali, lalu diserahkan langsung lewat saluran yang Anda percaya.
+- Founder memulihkan akunnya sendiri dengan `BOOTSTRAP_SECRET`:
+
+  ```bash
+  curl -X POST https://<host>/bootstrap/recover \
+    -H "x-bootstrap-secret: <secret>" \
+    -H "content-type: application/json" \
+    -d '{"email":"EMAIL_FOUNDER"}'
+  ```
+
+  Balasannya berisi `reset_path`. Tanpa ini, lupa kata sandi berarti terkunci selamanya
+  dari platform sendiri, karena `/bootstrap` menolak begitu satu Super Admin ada.
+
+Tautan berlaku 24 jam dan sekali pakai. Hanya SHA-256-nya yang disimpan. Begitu dipakai,
+seluruh sesi akun itu dikeluarkan.
 
 ### Keamanan
 
@@ -121,15 +165,14 @@ Poster pada form event atau kolom Logo pada pengaturan organisasi.
 
 Jangan anggap bagian ini selesai.
 
-- **Sertifikat.** Belum dibangun sama sekali.
-- **Unggah berkas dari dashboard (R2).** Poster dan logo diisi dengan menempel tautan,
-  bukan dengan tombol unggah. Belum ada tombol pilih berkas.
 - **Pembayaran.** Struktur paket dan langganan ada, gerbang pembayaran tidak.
-  Tidak ada uang yang berpindah.
-- **Email.** Tidak ada notifikasi, verifikasi email, atau reset kata sandi lewat email.
-- **Reset kata sandi.** Belum ada alurnya.
-- **Turnstile, Queues, KV.** Belum dipakai; belum ada kebutuhan yang jelas.
-- **Analitik lanjutan.** Hanya hitungan dasar.
+  Tidak ada uang yang berpindah. Founder memutuskan sendiri kapan ini dipasang.
+- **Pengiriman email.** Butuh akun penyedia surel dan kunci API yang hanya bisa dibuat
+  Founder, jadi belum dipasang. Akibatnya tautan reset kata sandi tidak dikirim otomatis,
+  melainkan dibuat Super Admin lalu diserahkan langsung.
+- **Turnstile.** Butuh site key dan secret dari dashboard Cloudflare milik Founder.
+- **Queues dan KV.** Belum dipakai; belum ada kebutuhan yang jelas.
+- **Analitik lanjutan.** Yang ada hitungan dasar, rekap per event, dan ekspor CSV.
 
 ## Batasan yang diketahui
 
@@ -137,11 +180,11 @@ Jangan anggap bagian ini selesai.
   Workers membatasi 10 ms per permintaan, jadi login dan registrasi butuh paket berbayar.
   Menurunkan jumlah iterasi akan melemahkan semua sandi tersimpan, jadi angkanya
   dipertahankan dan paketnya yang harus menyesuaikan.
-- **Kuota peserta bisa terlewat satu dua kursi.** Pengecekan sisa kursi dan penulisan
-  pendaftaran belum berada dalam satu transaksi.
 - **Rate limit sederhana.** Penghitung jendela tetap di D1, bukan limiter terdistribusi.
-- **Belum pernah dideploy.** Semua pengujian berjalan di D1 lokal. `database_id` di
-  `wrangler.jsonc` masih placeholder.
+- **Belum pernah dideploy.** Semua pengujian berjalan di D1 lokal dan R2 emulasi.
+  `database_id` di `wrangler.jsonc` masih placeholder, dan bucket R2 belum dibuat.
+- **Berkas yang diganti tidak dihapus dari R2.** Mengunggah poster baru meninggalkan
+  yang lama di bucket. Belum ada pembersihan.
 
 ## Deploy
 
@@ -150,6 +193,7 @@ Cloudflare berbayar.
 
 ```bash
 wrangler d1 create feb_eventhub            # salin id-nya ke wrangler.jsonc
+wrangler r2 bucket create feb-eventhub-media
 wrangler d1 migrations apply feb_eventhub  # tanpa --local
 wrangler secret put BOOTSTRAP_SECRET
 npm run deploy

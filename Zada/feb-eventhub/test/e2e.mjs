@@ -26,6 +26,9 @@ const wranglerBin = join(root, 'node_modules', 'wrangler', 'bin', 'wrangler.js')
 let server;
 let bootstrapSecret;
 
+/** Test-only credentials for this throwaway local database. */
+const FOUNDER_PASSWORD = 'kataSandiPanjang1';
+
 // CI=1 puts wrangler in non-interactive mode. Without it `d1 migrations apply`
 // stops at an "Ok to proceed?" prompt and the run hangs with no output.
 const wranglerEnv = { ...process.env, CI: '1', WRANGLER_SEND_METRICS: 'false' };
@@ -50,6 +53,10 @@ function client() {
       if (json !== undefined) {
         init.headers['content-type'] = 'application/json';
         init.body = JSON.stringify(json);
+      } else if (body instanceof FormData) {
+        // Let fetch set the multipart boundary itself.
+        init.body = body;
+        init.headers.origin = BASE;
       } else if (body) {
         init.body = new URLSearchParams(body);
         init.headers.origin = BASE;
@@ -155,14 +162,14 @@ test('bootstrap needs the secret, works once, then refuses', async () => {
 
   const noSecret = await anon.go('/bootstrap', {
     method: 'POST',
-    json: { email: 'founder@example.test', name: 'Founder', password: 'kataSandiPanjang1' },
+    json: { email: 'founder@example.test', name: 'Founder', password: FOUNDER_PASSWORD },
   });
   assert.equal(noSecret.status, 403);
 
   const ok = await anon.go('/bootstrap', {
     method: 'POST',
     headers: { 'x-bootstrap-secret': bootstrapSecret },
-    json: { email: 'founder@example.test', name: 'Founder', password: 'kataSandiPanjang1' },
+    json: { email: 'founder@example.test', name: 'Founder', password: FOUNDER_PASSWORD },
   });
   assert.equal(ok.status, 201);
   assert.equal((await ok.json()).role, 'super_admin');
@@ -190,7 +197,7 @@ test('end to end on BIZZPRENEUR 2026: publish, register, check in', async () => 
 
   const login = await founder.go('/login', {
     method: 'POST',
-    body: { email: 'founder@example.test', password: 'kataSandiPanjang1' },
+    body: { email: 'founder@example.test', password: FOUNDER_PASSWORD },
   });
   assert.equal(login.status, 303);
 
@@ -351,12 +358,230 @@ test('a student cannot open the Super Admin area', async () => {
   assert.equal(res.status, 404);
 });
 
+/** A genuine 1x1 PNG, so the sniffer is tested against real bytes. */
+const TINY_PNG = Buffer.from(
+  'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNkYPhfDwAChwGA60e6kgAAAABJRU5ErkJggg==',
+  'base64',
+);
+
+async function asFounder() {
+  const c = client();
+  await c.go('/login', { method: 'POST', body: { email: 'founder@example.test', password: FOUNDER_PASSWORD } });
+  return c;
+}
+
+test('an uploaded poster is stored and served back as an image', async () => {
+  const founder = await asFounder();
+  const form = new FormData();
+  form.set('title', 'Uji Unggah Poster');
+  form.set('cover_file', new Blob([TINY_PNG], { type: 'image/png' }), 'poster.png');
+
+  const created = await founder.go('/org/digital-business-society/events', { method: 'POST', body: form });
+  assert.equal(created.status, 303);
+  const id = /events\/(evt_[a-z0-9]+)/.exec(created.headers.get('location'))[1];
+
+  const page = await founder.text(`/org/digital-business-society/events/${id}`);
+  const mediaPath = /\/media\/med_[a-z0-9]+\.png/.exec(page.body)?.[0];
+  assert.ok(mediaPath, 'the saved event should point at the uploaded file');
+
+  const served = await fetch(`${BASE}${mediaPath}`);
+  assert.equal(served.status, 200);
+  assert.equal(served.headers.get('content-type'), 'image/png');
+  assert.equal(served.headers.get('x-content-type-options'), 'nosniff');
+  assert.equal((await served.arrayBuffer()).byteLength, TINY_PNG.byteLength);
+});
+
+test('a file that is not an image is refused however it is labelled', async () => {
+  const founder = await asFounder();
+  const form = new FormData();
+  form.set('title', 'Uji Unggah Jahat');
+  // Named .png and declared image/png, but the bytes are HTML.
+  form.set('cover_file', new Blob(['<script>alert(1)</script>'], { type: 'image/png' }), 'evil.png');
+
+  const res = await founder.go('/org/digital-business-society/events', { method: 'POST', body: form });
+  assert.match(res.headers.get('location'), /error=/);
+  assert.match(decodeURIComponent(res.headers.get('location')), /PNG, JPEG, WebP, atau GIF/);
+});
+
+test('a certificate appears only after check-in and only when the organizer enables it', async () => {
+  const founder = await asFounder();
+  const student = client();
+  await student.go('/login', {
+    method: 'POST',
+    body: { email: 'mahasiswa@example.test', password: 'kataSandiPanjang2' },
+  });
+
+  // While certificates are off, the student is told so rather than given a link.
+  const before = await student.text('/me');
+  assert.match(before.body, /tidak diterbitkan/);
+
+  // The event form replaces every field, so the ones to keep are resent.
+  const enable = await founder.go('/org/digital-business-society/events/evt_bizzpreneur_2026', {
+    method: 'POST',
+    body: {
+      title: 'BIZZPRENEUR 2026',
+      cover_url: '/events/bizzpreneur-2026.png',
+      certificate_enabled: '1',
+      certificate_signatory: 'Ketua Digital Business Society',
+      certificate_signatory_role: 'Penanggung jawab kegiatan',
+    },
+  });
+  assert.equal(enable.status, 303);
+
+  const after = await student.text('/me');
+  const code = /\/certificates\/([a-f0-9]{18})/.exec(after.body)?.[1];
+  assert.ok(code, 'the attended student should now have a certificate link');
+
+  // The certificate reads from the attendance record, and anyone can verify it.
+  const cert = await client().text(`/certificates/${code}`);
+  assert.equal(cert.status, 200);
+  assert.match(cert.body, /Mahasiswa Uji/);
+  assert.match(cert.body, /BIZZPRENEUR 2026/);
+  assert.match(cert.body, /Ketua Digital Business Society/);
+
+  const bogus = await client().text('/certificates/000000000000000000');
+  assert.equal(bogus.status, 404);
+});
+
+test('the participant CSV quotes every field and defuses formulas', async () => {
+  // A name a spreadsheet would otherwise execute.
+  const trouble = client();
+  await trouble.go('/register', {
+    method: 'POST',
+    body: { name: '=SUM(1+1)', email: 'formula@example.test', password: 'kataSandiPanjang5' },
+  });
+  await trouble.go('/events/evt_bizzpreneur_2026/register', { method: 'POST' });
+
+  const founder = await asFounder();
+  const res = await founder.go('/org/digital-business-society/events/evt_bizzpreneur_2026/participants.csv');
+  assert.equal(res.status, 200);
+  assert.match(res.headers.get('content-type'), /text\/csv/);
+  assert.match(res.headers.get('content-disposition'), /attachment; filename="peserta-bizzpreneur-2026\.csv"/);
+
+  // text() strips a leading BOM, so check the raw bytes: Excel needs it to read UTF-8.
+  const buf = Buffer.from(await res.arrayBuffer());
+  assert.deepEqual([...buf.subarray(0, 3)], [0xef, 0xbb, 0xbf], 'the file should start with a UTF-8 BOM');
+
+  const text = buf.subarray(3).toString('utf8');
+  assert.match(text, /^"Nama","Email","Kode tiket","Status","Waktu daftar","Waktu hadir","Kode sertifikat"\r\n/);
+  assert.match(text, /"mahasiswa@example\.test"/);
+  // The attended student carries a certificate code in the export.
+  assert.match(text, /"[a-f0-9]{18}"/);
+  // The formula is neutralised with a leading quote, not left to run.
+  assert.match(text, /"'=SUM\(1\+1\)"/);
+  assert.doesNotMatch(text, /(^|,)"=SUM/);
+});
+
+test('a full event refuses the next registration', async () => {
+  const founder = await asFounder();
+  const created = await founder.go('/org/digital-business-society/events', {
+    method: 'POST',
+    body: { title: 'Kelas Terbatas', capacity: '1' },
+  });
+  const id = /events\/(evt_[a-z0-9]+)/.exec(created.headers.get('location'))[1];
+  await founder.go(`/org/digital-business-society/events/${id}/status`, {
+    method: 'POST',
+    body: { status: 'published' },
+  });
+
+  const first = client();
+  await first.go('/login', {
+    method: 'POST',
+    body: { email: 'mahasiswa@example.test', password: 'kataSandiPanjang2' },
+  });
+  const second = client();
+  await second.go('/register', {
+    method: 'POST',
+    body: { name: 'Mahasiswa Kedua', email: 'kedua@example.test', password: 'kataSandiPanjang4' },
+  });
+
+  const a = await first.go(`/events/${id}/register`, { method: 'POST' });
+  assert.doesNotMatch(a.headers.get('location'), /full=1/, 'the only seat should go to the first');
+
+  const b = await second.go(`/events/${id}/register`, { method: 'POST' });
+  assert.match(b.headers.get('location'), /full=1/, 'the second must be turned away');
+
+  const page = await founder.text(`/org/digital-business-society/events/${id}`);
+  assert.match(page.body, /mahasiswa@example\.test/);
+  assert.doesNotMatch(page.body, /kedua@example\.test/);
+});
+
+test('a Super Admin can issue a one-time reset link', async () => {
+  const founder = await asFounder();
+  const users = await founder.text('/admin/users');
+  const userId = /\/admin\/users\/(usr_[a-z0-9]+)\/reset/.exec(users.body)[1];
+
+  const issued = await founder.go(`/admin/users/${userId}/reset`, { method: 'POST' });
+  const link = decodeURIComponent(/reset=([^&]+)/.exec(issued.headers.get('location'))[1]);
+  const token = new URL(link).pathname.replace('/reset/', '');
+
+  const weak = await client().go(`/reset/${token}`, { method: 'POST', body: { password: '123' } });
+  assert.match(weak.headers.get('location'), /error=/, 'a weak password must not be accepted');
+
+  const done = await client().go(`/reset/${token}`, {
+    method: 'POST',
+    body: { password: 'kataSandiBaruPanjang' },
+  });
+  assert.equal(done.status, 303);
+
+  // One use only.
+  const again = await client().go(`/reset/${token}`, {
+    method: 'POST',
+    body: { password: 'kataSandiBaruLagi' },
+  });
+  assert.match(again.headers.get('location'), /error=/, 'the link must not work twice');
+});
+
+test('the Founder can recover their own account with the bootstrap secret', async () => {
+  const anon = client();
+
+  const wrong = await anon.go('/bootstrap/recover', {
+    method: 'POST',
+    headers: { 'x-bootstrap-secret': 'salah' },
+    json: { email: 'founder@example.test' },
+  });
+  assert.equal(wrong.status, 403);
+
+  const notAdmin = await anon.go('/bootstrap/recover', {
+    method: 'POST',
+    headers: { 'x-bootstrap-secret': bootstrapSecret },
+    json: { email: 'mahasiswa@example.test' },
+  });
+  assert.equal(notAdmin.status, 404, 'recovery is only for a Super Admin account');
+
+  const ok = await anon.go('/bootstrap/recover', {
+    method: 'POST',
+    headers: { 'x-bootstrap-secret': bootstrapSecret },
+    json: { email: 'founder@example.test' },
+  });
+  assert.equal(ok.status, 200);
+  const { reset_path } = await ok.json();
+
+  const reset = await client().go(reset_path, { method: 'POST', body: { password: 'sandiFounderBaru1' } });
+  assert.equal(reset.status, 303);
+
+  // The old password is gone and the new one works.
+  const stale = await client().go('/login', {
+    method: 'POST',
+    body: { email: 'founder@example.test', password: FOUNDER_PASSWORD },
+  });
+  assert.match(stale.headers.get('location'), /error=/);
+
+  const fresh = client();
+  await fresh.go('/login', {
+    method: 'POST',
+    body: { email: 'founder@example.test', password: 'sandiFounderBaru1' },
+  });
+  const dash = await fresh.text('/admin');
+  assert.equal(dash.status, 200);
+});
+
 test('cross-site POSTs are blocked', async () => {
   const res = await fetch(`${BASE}/login`, {
     method: 'POST',
     redirect: 'manual',
     headers: { origin: 'https://evil.example', 'content-type': 'application/x-www-form-urlencoded' },
-    body: new URLSearchParams({ email: 'founder@example.test', password: 'kataSandiPanjang1' }),
+    body: new URLSearchParams({ email: 'founder@example.test', password: FOUNDER_PASSWORD }),
   });
   assert.equal(res.status, 403);
 });

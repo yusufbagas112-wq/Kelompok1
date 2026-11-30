@@ -217,6 +217,76 @@ export function checkImageUrl(raw: string): { url: string | null } | { error: st
   return { url: parsed.toString() };
 }
 
+/**
+ * The real type of an uploaded file, read from its first bytes.
+ *
+ * The browser's own `file.type` is attacker-controlled. Serving a file back
+ * under a type the uploader chose is how an "image" becomes stored XSS, so the
+ * bytes decide, and anything not on this list is refused.
+ */
+export function sniffImageType(bytes: Uint8Array): { type: string; ext: string } | null {
+  const at = (i: number) => bytes[i];
+  const starts = (...sig: number[]) => sig.every((b, i) => at(i) === b);
+  if (starts(0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a)) return { type: 'image/png', ext: 'png' };
+  if (starts(0xff, 0xd8, 0xff)) return { type: 'image/jpeg', ext: 'jpg' };
+  if (starts(0x47, 0x49, 0x46, 0x38)) return { type: 'image/gif', ext: 'gif' };
+  // RIFF....WEBP
+  if (starts(0x52, 0x49, 0x46, 0x46) && at(8) === 0x57 && at(9) === 0x45 && at(10) === 0x42 && at(11) === 0x50) {
+    return { type: 'image/webp', ext: 'webp' };
+  }
+  return null;
+}
+
+export const MAX_UPLOAD_BYTES = 5 * 1024 * 1024;
+
+/**
+ * Issues a one-time password reset. Only the hash is stored, so the returned
+ * token is the single copy and has to be handed over right away.
+ */
+export async function createPasswordReset(
+  db: D1Database,
+  userId: string,
+  issuedBy: string | null,
+  ttlSeconds = 60 * 60 * 24,
+): Promise<string> {
+  const token = randomHex(32);
+  const now = Math.floor(Date.now() / 1000);
+  await db
+    .prepare(
+      `INSERT INTO password_resets (id, user_id, issued_by, expires_at, used_at, created_at)
+       VALUES (?, ?, ?, ?, NULL, ?)`,
+    )
+    .bind(await sha256Hex(token), userId, issuedBy, now + ttlSeconds, now)
+    .run();
+  return token;
+}
+
+/** Spends a reset token and sets the new password. Every session of that user ends. */
+export async function redeemPasswordReset(
+  db: D1Database,
+  token: string,
+  newPassword: string,
+): Promise<{ userId: string } | { error: string }> {
+  const id = await sha256Hex(token);
+  const now = Math.floor(Date.now() / 1000);
+  const row = await db
+    .prepare('SELECT user_id FROM password_resets WHERE id = ? AND used_at IS NULL AND expires_at > ?')
+    .bind(id, now)
+    .first<{ user_id: string }>();
+  if (!row) return { error: 'Tautan reset tidak berlaku atau sudah dipakai.' };
+
+  const salt = randomHex(16);
+  await db.batch([
+    db.prepare('UPDATE password_resets SET used_at = ? WHERE id = ?').bind(now, id),
+    db
+      .prepare('UPDATE users SET password_hash = ?, password_salt = ? WHERE id = ?')
+      .bind(await hashPassword(newPassword, salt), salt, row.user_id),
+    // Anyone holding an old session of this account is signed out.
+    db.prepare('DELETE FROM sessions WHERE user_id = ?').bind(row.user_id),
+  ]);
+  return { userId: row.user_id };
+}
+
 /** Rejects the passwords that break in a dictionary run, without pretending to be a strength meter. */
 export function passwordProblem(value: string): string | null {
   if (value.length < 10) return 'Kata sandi minimal 10 karakter.';
