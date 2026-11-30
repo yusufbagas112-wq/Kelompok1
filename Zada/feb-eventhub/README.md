@@ -88,6 +88,23 @@ dan menembaknya lewat HTTP.
 - Dashboard Super Admin dengan angka yang dihitung dari basis data.
 - Audit log untuk tindakan administratif.
 - Harga paket yang bisa diubah dari dashboard.
+- Poster event dan logo organisasi.
+
+### Gambar
+
+Poster dan logo disimpan sebagai tautan, bukan berkas di basis data. Dua bentuk yang
+diterima:
+
+- Jalur berkas yang ada di folder `public/`, misalnya `/events/bizzpreneur-2026.png`.
+  Isi folder itu disajikan langsung oleh Worker lewat binding `assets`.
+- Alamat `https://` ke gambar di tempat lain.
+
+`checkImageUrl` di `src/auth.ts` menolak selain itu, termasuk `javascript:`, `data:`,
+`http://` biasa, dan tautan protocol-relative `//host/x.png`. Event tanpa poster memakai
+sampul geometris yang dihasilkan dari id-nya, jadi dua event tetap tidak pernah kembar.
+
+Untuk menambah gambar baru: taruh berkasnya di `public/`, lalu tempel jalurnya di kolom
+Poster pada form event atau kolom Logo pada pengaturan organisasi.
 
 ### Keamanan
 
@@ -105,8 +122,8 @@ dan menembaknya lewat HTTP.
 Jangan anggap bagian ini selesai.
 
 - **Sertifikat.** Belum dibangun sama sekali.
-- **Unggah berkas (R2).** Logo organisasi dan sampul event masih kosong; sampul
-  digambar otomatis sebagai bentuk geometris dari id event.
+- **Unggah berkas dari dashboard (R2).** Poster dan logo diisi dengan menempel tautan,
+  bukan dengan tombol unggah. Belum ada tombol pilih berkas.
 - **Pembayaran.** Struktur paket dan langganan ada, gerbang pembayaran tidak.
   Tidak ada uang yang berpindah.
 - **Email.** Tidak ada notifikasi, verifikasi email, atau reset kata sandi lewat email.
@@ -147,9 +164,17 @@ Satu organisasi dan satu event, keduanya bertanda `DEMO` di antarmuka:
 
 - **Digital Business Society** — Fakultas Ekonomika dan Bisnis, Universitas Diponegoro.
   Logo, alamat, kontak, dan kepengurusan sengaja dibiarkan kosong.
-- **BIZZPRENEUR 2026** — Program Kerja Organisasi, status draft. Tanggal, lokasi, kuota,
-  biaya, pembicara, dan sponsor belum ditentukan dan tampil sebagai
-  "Belum ditentukan".
+- **BIZZPRENEUR 2026** — Webinar, dipublikasikan, dengan poster resminya di
+  `public/events/bizzpreneur-2026.png`.
+
+Isi event diambil dari poster yang diberikan Founder: tema "Sustainable Mindset,
+Balanced Student Life", topik "Bisnis Jalan: Rahasia Jadi Entrepreneur Muda Tanpa
+Mengorbankan Akademik", tanggal 24 Oktober 2026, format daring, didukung Drizzle dan
+SungPrinting.
+
+Yang tidak tertulis di poster tetap kosong dan tampil "Belum ditentukan": jam mulai,
+tautan ruang daring, pembicara, kuota peserta, dan biaya pendaftaran. Jangan mengisinya
+dengan tebakan.
 
 Tidak ada peserta, presensi, transaksi, atau statistik palsu di basis data.
 

@@ -192,6 +192,31 @@ export function isValidEmail(value: string): boolean {
   return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value) && value.length <= 254;
 }
 
+/**
+ * Posters and logos are pasted in by organizers, so the value is untrusted.
+ * Only two shapes are allowed into an `src`: a path this Worker serves itself,
+ * and an https address. That rules out `javascript:`, `data:` and plain http.
+ * Returns the cleaned value, or an error message.
+ */
+export function checkImageUrl(raw: string): { url: string | null } | { error: string } {
+  const value = raw.trim();
+  if (value === '') return { url: null };
+  if (value.length > 500) return { error: 'Tautan gambar terlalu panjang.' };
+  if (value.startsWith('/')) {
+    // A second slash would be a protocol-relative URL pointing off-site.
+    if (value.startsWith('//')) return { error: 'Tautan gambar tidak valid.' };
+    return { url: value };
+  }
+  let parsed: URL;
+  try {
+    parsed = new URL(value);
+  } catch {
+    return { error: 'Tautan gambar harus diawali https:// atau / untuk berkas di situs ini.' };
+  }
+  if (parsed.protocol !== 'https:') return { error: 'Tautan gambar harus memakai https://.' };
+  return { url: parsed.toString() };
+}
+
 /** Rejects the passwords that break in a dictionary run, without pretending to be a strength meter. */
 export function passwordProblem(value: string): string | null {
   if (value.length < 10) return 'Kata sandi minimal 10 karakter.';

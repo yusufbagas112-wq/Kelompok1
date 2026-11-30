@@ -17,6 +17,7 @@ export interface EventRow {
   location: string | null;
   capacity: number | null;
   price_idr: number | null;
+  cover_url: string | null;
   org_name: string;
   org_slug: string;
 }
@@ -31,6 +32,7 @@ export interface OrgRow {
   is_demo: number;
   description: string | null;
   contact_email: string | null;
+  logo_url: string | null;
   event_count?: number;
 }
 
@@ -46,7 +48,7 @@ const DemoBadge = () => <span class="chip chip-demo">DEMO</span>;
 const EventCard = ({ e }: { e: EventRow }) => (
   <a class="ev reveal" href={`/events/${e.org_slug}/${e.slug}`}>
     <div class="ev-cover">
-      <EventCover seed={e.id} />
+      <EventCover seed={e.id} src={e.cover_url} alt={`Poster ${e.title}`} />
     </div>
     <div class="ev-body">
       <div class="chips">
@@ -120,18 +122,23 @@ publicRoutes.get('/', async (c) => {
             <>
               <div class="float-card" style="display:flex;gap:13px;align-items:center">
                 <div style="width:64px;height:64px;border-radius:16px;overflow:hidden;flex:none">
-                  <EventCover seed={featured.id} />
+                  <EventCover seed={featured.id} src={featured.cover_url} alt="" />
                 </div>
                 <div style="min-width:0">
                   <div class="chips" style="margin-bottom:4px">
                     {featured.is_demo === 1 && <DemoBadge />}
                   </div>
                   <h4>{featured.title}</h4>
+                  {featured.summary && <p class="small">{featured.summary}</p>}
                   <p class="small muted">{featured.org_name}</p>
                 </div>
               </div>
               <div style="flex:1;border-radius:20px;overflow:clip;position:relative;min-height:150px">
-                <EventCover seed={`${featured.id}-wide`} />
+                <EventCover
+                  seed={`${featured.id}-wide`}
+                  src={featured.cover_url}
+                  alt={`Poster ${featured.title}`}
+                />
                 <span class="tagpin" style="left:14px;top:14px">
                   {featured.category ?? 'Program Kerja'}
                 </span>
@@ -239,6 +246,7 @@ publicRoutes.get('/', async (c) => {
           <div class="grid-3">
             {orgs.results.map((o) => (
               <a class="card reveal" href={`/organizations/${o.slug}`}>
+                {o.logo_url && <img class="org-logo" src={o.logo_url} alt="" />}
                 <div class="chips">
                   {o.is_demo === 1 && <DemoBadge />}
                   <span class={statusChip(o.status)}>{o.status}</span>
@@ -429,7 +437,7 @@ publicRoutes.get('/events/:orgSlug/:slug', async (c) => {
       <section class="section" style="padding-top:20px">
         <div class="grid-2" style="align-items:start">
           <div style="border-radius:var(--r-lg);overflow:clip">
-            <EventCover seed={event.id} />
+            <EventCover seed={event.id} src={event.cover_url} alt={`Poster ${event.title}`} />
           </div>
           <div class="stack">
             <div class="chips">
@@ -550,6 +558,7 @@ publicRoutes.get('/organizations', async (c) => {
           <div class="grid-3">
             {orgs.results.map((o) => (
               <a class="card reveal" href={`/organizations/${o.slug}`}>
+                {o.logo_url && <img class="org-logo" src={o.logo_url} alt="" />}
                 <div class="chips">
                   {o.is_demo === 1 && <DemoBadge />}
                   <span class={statusChip(o.status)}>{o.status}</span>
@@ -589,6 +598,7 @@ publicRoutes.get('/organizations/:slug', async (c) => {
     <Layout title={org.name} user={c.get('user')} active="orgs">
       <section class="section" style="padding-top:20px">
         <div class="hero-left" style="border-radius:var(--r-lg);min-height:0;align-items:flex-start">
+          {org.logo_url && <img class="org-logo" src={org.logo_url} alt={`Logo ${org.name}`} />}
           <div class="chips">
             {org.is_demo === 1 && <DemoBadge />}
             <span class={statusChip(org.status)}>{org.status}</span>

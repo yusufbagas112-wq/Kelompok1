@@ -86,7 +86,7 @@ img{max-width:100%;display:block}
 .strip .s-lime{background:var(--lime)}
 .strip .s-art{position:relative;overflow:clip;color:var(--bg)}
 .strip .s-art span{position:relative;z-index:1}
-.strip .s-art svg{position:absolute;inset:0;width:100%;height:100%}
+.strip .s-art svg,.strip .s-art img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 
 /* ---- cards ---- */
 .grid-3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
@@ -100,7 +100,9 @@ img{max-width:100%;display:block}
   display:flex;flex-direction:column;min-width:0;transition:border-color .18s ease}
 .ev:hover{border-color:var(--ink)}
 .ev-cover{aspect-ratio:4/3;position:relative;overflow:clip}
-.ev-cover svg{width:100%;height:100%;display:block}
+.ev-cover svg,.ev-cover img{width:100%;height:100%;display:block;object-fit:cover}
+.cover-fill{width:100%;height:100%;display:block;object-fit:cover}
+.org-logo{width:56px;height:56px;border-radius:14px;object-fit:cover;flex:none;background:var(--bg-2)}
 .ev-body{padding:16px 17px 18px;display:flex;flex-direction:column;gap:7px;flex:1}
 .ev-foot{margin-top:auto;padding-top:12px;display:flex;align-items:center;justify-content:space-between;gap:9px}
 
@@ -183,8 +185,14 @@ footer{padding:40px 0 48px;border-top:1px solid var(--line);margin-top:40px;
 }
 `;
 
-/** Deterministic cover art, so two events never get the same picture. */
-export const EventCover: FC<{ seed: string }> = ({ seed }) => {
+/**
+ * The event's own poster when it has one, otherwise deterministic generated art
+ * so two events without a picture still never look alike.
+ */
+export const EventCover: FC<{ seed: string; src?: string | null; alt?: string }> = ({ seed, src, alt }) => {
+  if (src) {
+    return <img class="cover-fill" src={src} alt={alt ?? 'Poster kegiatan'} loading="lazy" />;
+  }
   let h = 2166136261;
   for (let i = 0; i < seed.length; i++) h = Math.imul(h ^ seed.charCodeAt(i), 16777619) >>> 0;
   const pick = (n: number, salt: number) => Math.floor(((h >>> salt) % 1000) / 1000 * n);
@@ -355,7 +363,10 @@ for (const f of document.querySelectorAll('form[data-busy]')) {
 /** Dates the Founder has not set stay visibly unset instead of being invented. */
 export function fmtDate(ts: number | null): string {
   if (!ts) return 'Belum ditentukan';
+  // Workers run in UTC, so name the zone or an evening event in Jakarta can
+  // print the day before.
   return new Date(ts * 1000).toLocaleDateString('id-ID', {
+    timeZone: 'Asia/Jakarta',
     weekday: 'short',
     day: 'numeric',
     month: 'short',

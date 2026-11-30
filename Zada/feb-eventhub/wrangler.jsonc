@@ -5,6 +5,10 @@
   "compatibility_date": "2025-04-01",
   "compatibility_flags": ["nodejs_compat"],
   "observability": { "enabled": true },
+  // Static files (event posters, organization logos) are served straight from
+  // ./public. Assets win over the Worker for matching paths; everything else
+  // falls through to it, so no route here needs changing.
+  "assets": { "directory": "./public" },
   "d1_databases": [
     {
       "binding": "DB",

@@ -37,7 +37,9 @@ app.use(
       styleSrc: ["'self'", "'unsafe-inline'", 'https://fonts.googleapis.com'],
       scriptSrc: ["'self'", "'unsafe-inline'", 'https://cdnjs.cloudflare.com'],
       fontSrc: ["'self'", 'https://fonts.gstatic.com'],
-      imgSrc: ["'self'", 'data:'],
+      // https: lets an organizer point a poster at an image host. Only https
+      // passes checkImageUrl, so no http or javascript URL can reach an <img>.
+      imgSrc: ["'self'", 'data:', 'https:'],
       frameAncestors: ["'none'"],
       baseUri: ["'self'"],
       formAction: ["'self'"],

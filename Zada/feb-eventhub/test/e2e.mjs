@@ -126,13 +126,22 @@ test('public homepage renders and counts come from the database', async () => {
   assert.equal(status, 200);
   assert.match(body, /Every Campus Event, One Connected Ecosystem/);
   assert.match(body, /BIZZPRENEUR 2026/);
-  // Nothing has been published, so the upcoming list shows its empty state.
-  assert.match(body, /No events have been published yet/);
+  assert.match(body, /Sustainable Mindset, Balanced Student Life/);
+  // The seeded event carries a real poster, so the generated fallback art is
+  // not what the card shows.
+  assert.match(body, /\/events\/bizzpreneur-2026\.png/);
 });
 
-test('a draft event is not reachable from the public site', async () => {
-  const { status } = await client().text('/events/digital-business-society/bizzpreneur-2026');
-  assert.equal(status, 404);
+test('the event poster is served as a static asset', async () => {
+  const res = await fetch(`${BASE}/events/bizzpreneur-2026.png`);
+  assert.equal(res.status, 200);
+  assert.match(res.headers.get('content-type') ?? '', /^image\/png/);
+  assert.ok(Number(res.headers.get('content-length')) > 10_000, 'poster should be a real file');
+});
+
+test('the poster date is shown in Jakarta time, not UTC', async () => {
+  const { body } = await client().text('/events/digital-business-society/bizzpreneur-2026');
+  assert.match(body, /24 Okt 2026/, 'the poster says 24 Oktober 2026');
 });
 
 test('unset fields read as "Belum ditentukan", never as invented data', async () => {
@@ -199,6 +208,15 @@ test('end to end on BIZZPRENEUR 2026: publish, register, check in', async () => 
   assert.equal(workspace.status, 200);
   const eventId = /\/org\/digital-business-society\/events\/(evt_[a-z0-9_]+)/.exec(workspace.body)[1];
   assert.equal(eventId, 'evt_bizzpreneur_2026');
+
+  // Pulled back to draft, the public page disappears even for a verified org.
+  const unpublish = await founder.go(`/org/digital-business-society/events/${eventId}/status`, {
+    method: 'POST',
+    body: { status: 'draft' },
+  });
+  assert.equal(unpublish.status, 303);
+  const whileDraft = await client().text('/events/digital-business-society/bizzpreneur-2026');
+  assert.equal(whileDraft.status, 404, 'a draft must not be reachable from the public site');
 
   const publish = await founder.go(`/org/digital-business-society/events/${eventId}/status`, {
     method: 'POST',
@@ -297,6 +315,30 @@ test('an unverified organization cannot publish', async () => {
 
   const stillHidden = await client().text('/events/organisasi-uji-lain/coba-publikasi');
   assert.equal(stillHidden.status, 404);
+});
+
+test('only https and same-site paths are accepted as a poster URL', async () => {
+  const outsider = client();
+  await outsider.go('/login', {
+    method: 'POST',
+    body: { email: 'lain@example.test', password: 'kataSandiPanjang3' },
+  });
+
+  for (const bad of ['javascript:alert(1)', 'http://example.test/x.png', '//example.test/x.png']) {
+    const res = await outsider.go('/org/organisasi-uji-lain/events', {
+      method: 'POST',
+      body: { title: `Poster ${bad}`, cover_url: bad },
+    });
+    assert.match(res.headers.get('location'), /error=/, `${bad} should be rejected`);
+  }
+
+  const ok = await outsider.go('/org/organisasi-uji-lain/events', {
+    method: 'POST',
+    body: { title: 'Poster Benar', cover_url: '/events/bizzpreneur-2026.png' },
+  });
+  const id = /events\/(evt_[a-z0-9]+)/.exec(ok.headers.get('location'))[1];
+  const page = await outsider.text(`/org/organisasi-uji-lain/events/${id}`);
+  assert.match(page.body, /\/events\/bizzpreneur-2026\.png/);
 });
 
 test('a student cannot open the Super Admin area', async () => {
