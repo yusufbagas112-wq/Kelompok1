@@ -19,7 +19,8 @@ function publicUser(row) {
     skills: safeJson(row.skills),
     cities: safeJson(row.cities),
     remote_only: !!row.remote_only,
-    bio: row.bio || ''
+    bio: row.bio || '',
+    plan: row.plan || 'free'
   };
 }
 
@@ -104,6 +105,10 @@ function register(req, res) {
       role === 'employer' ? String(company_website || '').trim() : null,
       new Date().toISOString()
     );
+    if (role === 'student') {
+      db.prepare('INSERT OR IGNORE INTO billing_usage (user_id,free_used,updated_at) VALUES (?,0,?)')
+        .run(info.lastInsertRowid, new Date().toISOString());
+    }
     setSession(res, info.lastInsertRowid);
     const user = db.prepare('SELECT * FROM users WHERE id = ?').get(info.lastInsertRowid);
     res.status(201).json({ user: publicUser(user) });

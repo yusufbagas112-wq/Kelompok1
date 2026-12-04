@@ -14,6 +14,17 @@ app.use(csrfGuard);
 app.use(attachUser);
 
 constiso = () => new Date().toISOString();
+const FREE_APPLY_LIMIT = 2;
+const PLUS_PRICE = 3000;
+
+function billingStatus(userId) {
+  const row = db.prepare('SELECT plan FROM users WHERE id = ?').get(userId);
+  const used = db.prepare("SELECT COUNT(*) AS n FROM applications WHERE student_id = ? AND status != 'withdrawn'").get(userId).n;
+  const plan = row?.plan || 'free';
+  const limit = plan === 'plus' ? null : FREE_APPLY_LIMIT;
+  const remaining = plan === 'plus' ? null : Math.max(0, FREE_APPLY_LIMIT - used);
+  return { plan, free_limit: FREE_APPLY_LIMIT, used, remaining, price: PLUS_PRICE, can_apply: plan === 'plus' || used < FREE_APPLY_LIMIT };
+}
 
 function jobView(row, user) {
   const { score, reasons } = scoreJob(user, row);
@@ -149,12 +160,21 @@ app.post('/api/applications', requireAuth('student'), (req, res) => {
   const duplicate = db.prepare('SELECT 1 FROM applications WHERE job_id = ? AND student_id = ?').get(jobId, req.user.id);
   if (duplicate) return res.status(409).json({ error: 'Kamu sudah melamar lowongan ini.' });
 
+  const billing = billingStatus(req.user.id);
+  if (!billing.can_apply) {
+    return res.status(402).json({
+      error: `Kuota gratis habis (${billing.used}/${billing.free_limit}). Upgrade ke MagangMatch Plus Rp${PLUS_PRICE.toLocaleString('id-ID')} untuk lanjut melamar.`,
+      code: 'PAYWALL',
+      billing
+    });
+  }
+
   const now = constiso();
   const info = db.prepare(`
     INSERT INTO applications (job_id,student_id,status,note,created_at,updated_at)
     VALUES (?,?, 'applied', ?, ?, ?)
   `).run(jobId, req.user.id, String(req.body?.note || '').slice(0, 500), now, now);
-  res.status(201).json({ id: Number(info.lastInsertRowid) });
+  res.status(201).json({ id: Number(info.lastInsertRowid), billing: billingStatus(req.user.id) });
 });
 
 app.patch('/api/applications/:id/status', requireAuth('employer'), (req, res) => {
@@ -175,6 +195,27 @@ app.delete('/api/applications/:id', requireAuth('student'), (req, res) => {
     .run(constiso(), Number(req.params.id), req.user.id);
   if (!info.changes) return res.status(404).json({ error: 'Lamaran tidak ditemukan.' });
   res.json({ ok: true });
+});
+
+/* ---------- Billing ---------- */
+app.get('/api/billing/status', requireAuth('student'), (req, res) => {
+  res.json({ billing: billingStatus(req.user.id) });
+});
+
+app.post('/api/billing/upgrade', requireAuth('student'), (req, res) => {
+  const { product = 'plus', method = 'simulasi' } = req.body || {};
+  if (product !== 'plus') return res.status(400).json({ error: 'Produk tidak dikenal.' });
+  const now = constiso();
+  db.prepare('UPDATE users SET plan = ?, plan_updated_at = ? WHERE id = ?').run('plus', now, req.user.id);
+  db.prepare('INSERT INTO payments (user_id,product,amount,method,status,created_at) VALUES (?,?,?,?,?,?)')
+    .run(req.user.id, 'MagangMatch Plus', PLUS_PRICE, String(method).slice(0, 40), 'paid', now);
+  const user = db.prepare('SELECT * FROM users WHERE id = ?').get(req.user.id);
+  res.json({
+    ok: true,
+    message: 'Pembayaran simulasi berhasil. Akun kamu sekarang MagangMatch Plus.',
+    billing: billingStatus(req.user.id),
+    user: require('./auth').publicUser(user)
+  });
 });
 
 /* ---------- Bookmarks ---------- */

@@ -25,6 +25,8 @@ CREATE TABLE IF NOT EXISTS users (
   cities TEXT NOT NULL DEFAULT '[]',
   remote_only INTEGER NOT NULL DEFAULT 0,
   bio TEXT,
+  plan TEXT NOT NULL DEFAULT 'free',
+  plan_updated_at TEXT,
   created_at TEXT NOT NULL
 );
 
@@ -80,6 +82,22 @@ CREATE TABLE IF NOT EXISTS cvs (
   experience TEXT,
   projects TEXT,
   skills TEXT,
+  updated_at TEXT NOT NULL
+);
+
+CREATE TABLE IF NOT EXISTS payments (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  user_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+  product TEXT NOT NULL,
+  amount INTEGER NOT NULL,
+  method TEXT NOT NULL,
+  status TEXT NOT NULL DEFAULT 'paid',
+  created_at TEXT NOT NULL
+);
+
+CREATE TABLE IF NOT EXISTS billing_usage (
+  user_id INTEGER PRIMARY KEY REFERENCES users(id) ON DELETE CASCADE,
+  free_used INTEGER NOT NULL DEFAULT 0,
   updated_at TEXT NOT NULL
 );
 
@@ -200,6 +218,14 @@ function seed() {
     throw err;
   }
 }
+
+// Migrasi ringan untuk database yang dibuat sebelum kolom plan/payments ditambahkan.
+try {
+  db.exec('ALTER TABLE users ADD COLUMN plan TEXT NOT NULL DEFAULT "free"');
+} catch { /* kolom sudah ada */ }
+try {
+  db.exec('ALTER TABLE users ADD COLUMN plan_updated_at TEXT');
+} catch { /* kolom sudah ada */ }
 
 seed();
 

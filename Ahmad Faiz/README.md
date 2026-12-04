@@ -18,7 +18,8 @@ MagangMatch membantu mahasiswa mencari magang yang cocok dan melacak seluruh pip
 - Katalog lowongan terverifikasi dengan filter kota, kategori, jenis, remote, uang saku, dan pencarian teks.
 - Match score 0–100 dari skill, kota, preferensi remote, jurusan, dan kompensasi (disertai alasan skor).
 - Bookmark lowongan dan lamaran sekali klik (anti-duplikat).
-- Dashboard pipeline: `Dikirim → Ditinjau → Interview → Offer`, lengkap dengan statistik dan tombol batalkan lamaran.
+- **Produk digital yang dijual:** 2 lamaran gratis, lalu paywall **MagangMatch Plus Rp3.000** (pembayaran simulasi) untuk lamaran tanpa batas.
+- Dashboard pipeline: `Dikirim → Ditinjau → Interview → Offer`, lengkap dengan statistik, kartu kuota/Plus, dan tombol batalkan lamaran.
 - Profile editor (skill & kota dipakai ulang untuk menghitung skor).
 - CV builder dengan preview langsung dan unduh `.txt`.
 

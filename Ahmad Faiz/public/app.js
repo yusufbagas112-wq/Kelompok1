@@ -1,7 +1,7 @@
 (() => {
   'use strict';
 
-  const state = { user: null, jobs: [], applications: [], view: 'jobs' };
+  const state = { user: null, jobs: [], applications: [], view: 'jobs', billing: null };
   const $ = (sel) => document.querySelector(sel);
   const $$ = (sel) => [...document.querySelectorAll(sel)];
   const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -18,7 +18,12 @@
     const res = await fetch(path, opts);
     let data = {};
     try { data = await res.json(); } catch { /* empty */ }
-    if (!res.ok) throw new Error(data.error || `Permintaan gagal (${res.status})`);
+    if (!res.ok) {
+      const err = new Error(data.error || `Permintaan gagal (${res.status})`);
+      err.code = data.code;
+      err.data = data;
+      throw err;
+    }
     return data;
   }
 
@@ -51,8 +56,14 @@
     $('#userChip').classList.toggle('hidden', !logged);
     $('#userName').textContent = state.user?.name || '';
     $('#avatar').textContent = (state.user?.name || 'M').charAt(0).toUpperCase();
+    const planBadge = $('#planBadge');
+    if (planBadge) {
+      const isPlus = state.user?.role === 'student' && state.user?.plan === 'plus';
+      planBadge.classList.toggle('hidden', !isPlus);
+    }
     $$('[data-nav="employer"]').forEach((b) => b.classList.toggle('hidden', state.user?.role !== 'employer'));
     $('#matchTip').classList.toggle('hidden', state.user?.role === 'student');
+    renderBilling();
   }
 
   /* ---------- Jobs ---------- */
@@ -156,15 +167,73 @@
     } catch (err) { toast(err.message, true); }
   }
 
+  async function loadBilling() {
+    if (!state.user || state.user.role !== 'student') { state.billing = null; renderBilling(); return; }
+    try {
+      const { billing } = await api('/api/billing/status');
+      state.billing = billing;
+      renderBilling();
+    } catch { /* ignore */ }
+  }
+
+  function renderBilling() {
+    const el = $('#billingCard');
+    if (!el) return;
+    if (!state.user || state.user.role !== 'student' || !state.billing) { el.innerHTML = ''; return; }
+    const b = state.billing;
+    const isPlus = b.plan === 'plus';
+    el.innerHTML = `
+      <div class="billing-box ${isPlus ? 'plus' : ''}">
+        <div class="billing-top">
+          <div>
+            <div class="billing-label">${isPlus ? '✨ MagangMatch Plus aktif' : 'Paket Gratis'}</div>
+            <div class="muted tiny">${isPlus ? 'Lamaran tanpa batas sudah terbuka.' : `${b.used}/${b.free_limit} kuota lamaran gratis terpakai.`}</div>
+          </div>
+          ${isPlus ? '<span class="chip verified">PLUS</span>' : '<button class="btn primary sm" id="btnUpgrade">Upgrade Rp3.000</button>'}
+        </div>
+        ${!isPlus ? `<div class="usage-bar"><div style="width:${Math.min(100,(b.used/b.free_limit)*100)}%"></div></div>
+        <div class="muted tiny">Sisa ${b.remaining} lamaran gratis. Setelah itu bayar <b>Rp3.000</b> sekali untuk unlock Plus.</div>` : ''}
+      </div>`;
+  }
+
+  function openPaywall(data) {
+    const b = data?.billing || state.billing || { used: 2, free_limit: 2, price: 3000 };
+    $('#paywallMsg').textContent = data?.error || `Kuota gratis habis (${b.used}/${b.free_limit}).`;
+    $('#paywallModal').classList.remove('hidden');
+  }
+
+  async function doUpgrade() {
+    const btn = $('#btnPaySim');
+    if (btn) { btn.disabled = true; btn.textContent = 'Memproses...'; }
+    try {
+      const { billing, user, message } = await api('/api/billing/upgrade', { method: 'POST', body: { product: 'plus', method: 'simulasi_qris' } });
+      state.billing = billing;
+      if (user) state.user = user;
+      renderAuth();
+      renderBilling();
+      $('#paywallModal').classList.add('hidden');
+      toast(message || 'Pembayaran berhasil. Plus aktif!');
+      await loadJobs();
+    } catch (err) {
+      toast(err.message, true);
+    } finally {
+      if (btn) { btn.disabled = false; btn.textContent = 'Bayar Rp3.000 (Simulasi)'; }
+    }
+  }
+
   async function applyJob(id) {
     if (!state.user) { openAuth('login'); return; }
     if (state.user.role !== 'student') { toast('Akun perusahaan tidak bisa melamar.', true); return; }
     try {
-      await api('/api/applications', { method: 'POST', body: { jobId: Number(id), note: 'Melamar lewat MagangMatch.' } });
+      const res = await api('/api/applications', { method: 'POST', body: { jobId: Number(id), note: 'Melamar lewat MagangMatch.' } });
+      if (res.billing) { state.billing = res.billing; renderBilling(); }
       toast('Lamaran terkirim! Cek progresnya di Dashboard.');
       $('#jobDrawer').classList.add('hidden');
-      await Promise.all([loadJobs(), loadDashboard()]);
-    } catch (err) { toast(err.message, true); }
+      await Promise.all([loadJobs(), loadDashboard(), loadBilling()]);
+    } catch (err) {
+      if (err.code === 'PAYWALL') { openPaywall(err.data); return; }
+      toast(err.message, true);
+    }
   }
 
   async function toggleBookmark(id) {
@@ -295,9 +364,11 @@ ${esc(v('skills') || '-')}`;
     if (e.target.closest('#heroCta')) return show('jobs');
     if (e.target.closest('#heroDemo')) {
       return api('/api/auth/login', { method: 'POST', body: { email: 'mahasiswa@magangmatch.id', password: 'Mahasiswa123!' } })
-        .then(({ user }) => { state.user = user; renderAuth(); $('#authModal').classList.add('hidden'); toast('Akun demo mahasiswa aktif.'); show('jobs'); loadJobs(); loadDashboard(); })
+        .then(({ user }) => { state.user = user; renderAuth(); $('#authModal').classList.add('hidden'); toast('Akun demo mahasiswa aktif.'); show('jobs'); loadJobs(); loadDashboard(); loadBilling(); })
         .catch((err) => toast(err.message, true));
     }
+    if (e.target.closest('#btnUpgrade') || e.target.closest('#openPaywall')) return openPaywall({ error: 'Upgrade ke MagangMatch Plus untuk melamar tanpa batas.' });
+    if (e.target.closest('#btnPaySim')) return doUpgrade();
     if (e.target.closest('#userMenu')) return $('#userDropdown').classList.toggle('hidden');
     if (e.target.closest('#btnLogout')) {
       return api('/api/auth/logout', { method: 'POST' }).then(() => {
@@ -357,7 +428,7 @@ ${esc(v('skills') || '-')}`;
     api('/api/auth/login', { method: 'POST', body: { email: f.elements.email.value, password: f.elements.password.value } })
       .then(({ user }) => {
         state.user = user; renderAuth(); $('#authModal').classList.add('hidden');
-        toast(`Selamat datang, ${user.name}!`); loadJobs(); show('jobs');
+        toast(`Selamat datang, ${user.name}!`); loadJobs(); show('jobs'); loadBilling();
       }).catch((err) => toast(err.message, true));
   });
 
@@ -368,7 +439,7 @@ ${esc(v('skills') || '-')}`;
     api('/api/auth/register', { method: 'POST', body })
       .then(({ user }) => {
         state.user = user; renderAuth(); $('#authModal').classList.add('hidden');
-        toast('Akun berhasil dibuat!'); loadJobs(); show(user.role === 'employer' ? 'employer' : 'profile');
+        toast('Akun berhasil dibuat!'); loadJobs(); show(user.role === 'employer' ? 'employer' : 'profile'); loadBilling();
       }).catch((err) => toast(err.message, true));
   });
 
@@ -419,6 +490,6 @@ ${esc(v('skills') || '-')}`;
       renderAuth();
     } catch { /* unauthenticated */ }
     await loadJobs();
-    if (state.user) await loadDashboard();
+    if (state.user) { await loadDashboard(); await loadBilling(); }
   })();
 })();
