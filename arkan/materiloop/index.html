@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MateriLoop — Asisten Belajar Ujian Anti-Halusinasi Berbasis Materi Dosen</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Top Navigation -->
+  <header class="navbar">
+    <div class="nav-left">
+      <div class="logo">
+        <span class="logo-mark" aria-hidden="true">ML</span>
+        <div>
+          <div class="logo-title">MateriLoop</div>
+          <div class="logo-sub">Closed-Loop Course Study SaaS</div>
+        </div>
+      </div>
+
+      <div class="view-switch" role="tablist" aria-label="Tampilan utama">
+        <button class="view-btn active" data-view="workspace" type="button">Workspace Belajar</button>
+        <button class="view-btn" data-view="pricing" type="button">Produk &amp; Semester Pass</button>
+      </div>
+    </div>
+
+    <div class="nav-right">
+      <div class="grounding-pill" title="AI hanya menjawab dari materi mata kuliah yang diunggah">
+        <span class="dot-live"></span>
+        <span>Zero-Hallucination Mode</span>
+      </div>
+      <button class="btn-outline" id="btnShareDeck" type="button">Bagikan Deck (WA)</button>
+      <button class="btn-outline" id="btnTheme" type="button">Mode Terang</button>
+      <button class="btn-outline btn-danger-soft" id="btnResetDemo" type="button" title="Kembalikan data contoh bawaan">Reset Demo</button>
+    </div>
+  </header>
+
+  <!-- WORKSPACE VIEW -->
+  <main class="workspace" id="viewWorkspace">
+    <!-- Left Sidebar: Courses & Materials -->
+    <aside class="sidebar">
+      <section class="sidebar-block">
+        <div class="block-head">
+          <h2>Mata Kuliah</h2>
+          <button class="btn-mini" id="btnAddCourse" type="button">+ Matkul</button>
+        </div>
+        <div class="course-list" id="courseList"></div>
+      </section>
+
+      <section class="sidebar-block sidebar-materials">
+        <div class="block-head">
+          <h2>Sumber Materi Dosen</h2>
+          <button class="btn-mini" id="btnAddMaterial" type="button">+ Upload</button>
+        </div>
+        <p class="hint-text">Klik sumber untuk membaca isi asli, atau unggah slide/catatan/transkrip baru.</p>
+        <div class="material-list" id="materialList"></div>
+      </section>
+
+      <section class="readiness-card">
+        <div class="readiness-top">
+          <span>Kesiapan Ujian</span>
+          <strong id="readinessPct">0%</strong>
+        </div>
+        <div class="progress-bar">
+          <div class="progress-fill" id="readinessFill" style="width:0%"></div>
+        </div>
+        <div class="readiness-stats" id="readinessStats">0 kartu dikuasai &bull; 0 kuis selesai</div>
+      </section>
+    </aside>
+
+    <!-- Center Stage: Q&A, Flashcards, Exam Quiz -->
+    <section class="center-stage">
+      <div class="course-banner">
+        <div>
+          <span class="course-code" id="activeCourseCode">IF2120</span>
+          <h1 id="activeCourseName">Sistem Basis Data</h1>
+          <p id="activeCourseMeta">Dosen: Dr. Hendra Wijaya &bull; 3 sumber materi terindeks</p>
+        </div>
+        <div class="study-tabs" role="tablist">
+          <button class="tab-btn active" data-tab="qa" type="button">Tanya Materi</button>
+          <button class="tab-btn" data-tab="flashcards" type="button">Flashcard</button>
+          <button class="tab-btn" data-tab="quiz" type="button">Kuis Ujian</button>
+        </div>
+      </div>
+
+      <!-- TAB 1: Closed-Loop Q&A -->
+      <div class="tab-pane active" id="tab-qa">
+        <div class="qa-toolbar">
+          <label class="toggle-wrap">
+            <input type="checkbox" id="strictModeCheck" checked />
+            <span>Kunci 100% pada materi dosen (tolak info luar konteks)</span>
+          </label>
+          <button class="btn-mini" id="btnClearChat" type="button">Bersihkan Chat</button>
+        </div>
+
+        <div class="chat-feed" id="chatFeed"></div>
+
+        <div class="quick-prompts" id="quickPrompts"></div>
+
+        <form class="chat-form" id="chatForm">
+          <input
+            type="text"
+            id="chatInput"
+            placeholder="Tanyakan definisi, rumus, atau konsep dari slide/audio dosen..."
+            autocomplete="off"
+            required
+          />
+          <button class="btn-primary" type="submit">Cari &amp; Sitasi</button>
+        </form>
+      </div>
+
+      <!-- TAB 2: Flashcards -->
+      <div class="tab-pane" id="tab-flashcards">
+        <div class="fc-toolbar">
+          <div class="fc-filters">
+            <button class="chip active" data-fcfilter="all" type="button">Semua Kartu</button>
+            <button class="chip" data-fcfilter="review" type="button">Perlu Diulang</button>
+            <button class="chip" data-fcfilter="mastered" type="button">Sudah Kuasai</button>
+          </div>
+          <button class="btn-mini" id="btnAutoFlashcards" type="button">+ Ekstrak dari Materi</button>
+        </div>
+
+        <div class="fc-stage" id="fcStage"></div>
+      </div>
+
+      <!-- TAB 3: Exam Quiz -->
+      <div class="tab-pane" id="tab-quiz">
+        <div class="quiz-toolbar">
+          <div>
+            <strong>Simulasi Ujian Terkunci Kurikulum</strong>
+            <span class="quiz-sub" id="quizMeta">Soal disusun dari materi mata kuliah aktif</span>
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button class="btn-mini" id="btnGenerateQuiz" type="button">+ Buat Soal Baru</button>
+            <button class="btn-mini" id="btnRestartQuiz" type="button">Ulangi Kuis</button>
+          </div>
+        </div>
+        <div class="quiz-container" id="quizContainer"></div>
+      </div>
+    </section>
+
+    <!-- Right Panel: Source Grounding Viewer -->
+    <aside class="source-panel">
+      <div class="source-header">
+        <div>
+          <span class="source-badge">Source Grounding Viewer</span>
+          <h3 id="viewerTitle">Pilih sumber materi</h3>
+        </div>
+        <span class="viewer-meta" id="viewerMeta">-</span>
+      </div>
+      <div class="source-body" id="sourceBody">
+        <p class="empty-note">Klik salah satu sitasi di jawaban atau pilih materi di panel kiri untuk memverifikasi sumber slide/timestamp aslinya.</p>
+      </div>
+    </aside>
+  </main>
+
+  <!-- PRICING / PRODUCT VIEW -->
+  <section class="pricing-view hidden" id="viewPricing">
+    <div class="pricing-hero">
+      <span class="course-code">EdTech Micro-SaaS Mahasiswa Indonesia</span>
+      <h1>Belajar UTS &amp; UAS Tanpa Takut AI Ngawur</h1>
+      <p>
+        Chatbot AI umum sering berhalusinasi di luar definisi dosen. <strong>MateriLoop</strong> mengunci setiap jawaban, flashcard, dan soal latihan 100% pada slide PPT, rekaman kuliah, dan catatan kelas Anda—lengkap dengan rujukan halaman slide dan menit audio.
+      </p>
+      <button class="btn-primary" id="btnBackToApp" type="button">Coba Workspace Belajar Sekarang</button>
+    </div>
+
+    <div class="features-3">
+      <div class="info-card">
+        <h3>1. Sitasi Presisi Slide &amp; Audio</h3>
+        <p>Setiap jawaban menyertakan tag seperti <code>Slide #4</code> atau <code>Audio 18:40</code>. Sekali klik, paragraf asli dosen langsung tersorot.</p>
+      </div>
+      <div class="info-card">
+        <h3>2. Zero-Hallucination Guard</h3>
+        <p>Jika pertanyaan tidak ada di materi dosen, MateriLoop jujur menolak menebak—melindungi mahasiswa dari rumus atau definisi keliru saat ujian.</p>
+      </div>
+      <div class="info-card">
+        <h3>3. Anti-Semester Churn</h3>
+        <p>Harga dirancang mengikuti kalender akademik mahasiswa: bayar per semester aktif tanpa tagihan saat libur kuliah.</p>
+      </div>
+    </div>
+
+    <div class="pricing-grid">
+      <div class="price-card">
+        <div class="price-tier">Gratis (Starter)</div>
+        <div class="price-amt">Rp 0 <span>/ selamanya</span></div>
+        <ul>
+          <li>1 Mata Kuliah aktif</li>
+          <li>Maksimal 3 sumber materi (slide/catatan)</li>
+          <li>Mode Tanya Materi anti-halusinasi</li>
+          <li>15 Flashcard + 1 Kuis UTS</li>
+        </ul>
+        <button class="btn-outline" onclick="window.MateriLoopApp.switchView('workspace')" type="button">Pakai Gratis</button>
+      </div>
+
+      <div class="price-card price-featured">
+        <div class="price-badge">Paling Populer</div>
+        <div class="price-tier">Semester Pass</div>
+        <div class="price-amt">Rp 149.000 <span>/ semester (6 bln)</span></div>
+        <ul>
+          <li>Mata Kuliah tanpa batas (unlimited)</li>
+          <li>Upload slide, transkrip audio &amp; catatan tanpa batas</li>
+          <li>Generator Flashcard Spaced Repetition otomatis</li>
+          <li>Simulasi UTS/UAS + Share Study Deck ke grup kelas</li>
+        </ul>
+        <button class="btn-primary" onclick="window.MateriLoopApp.switchView('workspace')" type="button">Aktifkan Demo Semester Pass</button>
+      </div>
+
+      <div class="price-card">
+        <div class="price-tier">Paket Angkatan / HIMA</div>
+        <div class="price-amt">Rp 25.000 <span>/ mahasiswa / sem</span></div>
+        <ul>
+          <li>Minimal 20 mahasiswa satu prodi/HIMA</li>
+          <li>Bank soal &amp; deck flashcard bersama seangkatan</li>
+          <li>Admin panel pengurus akademik HIMA</li>
+          <li>Dukungan onboarding grup WhatsApp kelas</li>
+        </ul>
+        <button class="btn-outline" onclick="window.MateriLoopApp.switchView('workspace')" type="button">Ajukan Lisensi HIMA</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- MODAL: Add Course -->
+  <div class="modal-backdrop hidden" id="modalCourse">
+    <div class="modal">
+      <div class="modal-head">
+        <h3>Tambah Mata Kuliah Baru</h3>
+        <button class="btn-close" data-close="modalCourse" type="button">&times;</button>
+      </div>
+      <form id="formCourse" class="modal-form">
+        <label>Kode Mata Kuliah
+          <input type="text" id="inCourseCode" placeholder="Contoh: TI3012" required />
+        </label>
+        <label>Nama Mata Kuliah
+          <input type="text" id="inCourseName" placeholder="Contoh: Jaringan Komputer" required />
+        </label>
+        <label>Nama Dosen
+          <input type="text" id="inCourseLecturer" placeholder="Contoh: Ibu Rina Kusuma, M.T." required />
+        </label>
+        <div class="modal-actions">
+          <button class="btn-outline" data-close="modalCourse" type="button">Batal</button>
+          <button class="btn-primary" type="submit">Simpan Matkul</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: Add / Upload Material -->
+  <div class="modal-backdrop hidden" id="modalMaterial">
+    <div class="modal modal-lg">
+      <div class="modal-head">
+        <h3>Unggah / Tambah Materi Dosen</h3>
+        <button class="btn-close" data-close="modalMaterial" type="button">&times;</button>
+      </div>
+      <form id="formMaterial" class="modal-form">
+        <div class="form-row-2">
+          <label>Judul Materi
+            <input type="text" id="inMatTitle" placeholder="Contoh: Pertemuan 5 - TCP/IP & Subnetting" required />
+          </label>
+          <label>Jenis Sumber
+            <select id="inMatType">
+              <option value="Slide PPT">Slide PPT Dosen</option>
+              <option value="Transkrip Audio">Transkrip Rekaman Kuliah</option>
+              <option value="Catatan Kelas">Catatan / Ringkasan Pribadi</option>
+            </select>
+          </label>
+        </div>
+
+        <label class="dropzone" id="dropzone">
+          <input type="file" id="inMatFile" accept=".txt,.md,.csv,.json" hidden />
+          <span>Klik untuk pilih file (.txt / .md / .csv) atau tempel teks materi di bawah</span>
+        </label>
+
+        <label>Isi Materi (pisahkan antar slide/bagian dengan baris kosong atau diawali <code>Slide X:</code> / <code>[12:30]</code>)
+          <textarea id="inMatContent" rows="8" placeholder="Contoh:
+Slide 1: Definisi Subnetting
+Subnetting adalah teknik memecah satu jaringan IP besar menjadi beberapa subjaringan (subnet) yang lebih kecil untuk efisiensi alamat IP dan keamanan lalu lintas data.
+
+Slide 2: Rumus Jumlah Subnet
+Jumlah subnet valid dihitung dengan rumus 2^n, di mana n adalah jumlah bit host yang dipinjam untuk network ID." required></textarea>
+        </label>
+
+        <div class="modal-actions">
+          <button class="btn-outline" data-close="modalMaterial" type="button">Batal</button>
+          <button class="btn-primary" type="submit">Indeks ke MateriLoop</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: Share Study Deck -->
+  <div class="modal-backdrop hidden" id="modalShare">
+    <div class="modal">
+      <div class="modal-head">
+        <h3>Bagikan Study Deck ke Grup Kelas</h3>
+        <button class="btn-close" data-close="modalShare" type="button">&times;</button>
+      </div>
+      <div class="modal-form">
+        <p class="hint-text">Salin ringkasan materi &amp; flashcard di bawah ini untuk dikirim langsung ke grup WhatsApp angkatan atau unduh sebagai file JSON.</p>
+        <textarea id="sharePreview" rows="9" readonly></textarea>
+        <div class="modal-actions">
+          <button class="btn-outline" id="btnDownloadDeck" type="button">Unduh JSON</button>
+          <button class="btn-primary" id="btnCopyDeck" type="button">Salin Teks WA</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast hidden" id="toast"></div>
+
+  <script defer src="data.js"></script>
+  <script defer src="app.js"></script>
+</body>
+</html>
